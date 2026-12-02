@@ -1,0 +1,129 @@
+name: agentrun
+run-name: "agentrun | ${{ github.event_name }} | ${{ github.sha }}"
+
+# Benchmark of Parcha-ai/agentrun's own CI steps (the `build` job and one `test`
+# shard from ci.yml, and the macOS `build and test` steps from computer-macos.yml)
+# on GitHub-hosted runners vs Groundbox runners. Same steps on every runner; only
+# `runs-on` changes. Artifact upload/download and secrets are left out.
+
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: Parcha-ai/agentrun
+  PROJECT_REF: dc2e899174b86953512ecda10b9d984076d3285e
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  linux-ci:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-ubuntu-latest
+            runner: ubuntu-latest
+          - name: groundbox-4vcpu
+            runner: groundbox-4vcpu
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+      - name: Checkout project
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            apps/console/pnpm-lock.yaml
+      - run: npm install --global npm@11.21.0 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: packages/computer/daemon/go.mod
+          cache: false
+      - run: pnpm --filter @parcha/agentrun-computer run build:daemon
+      - run: pnpm run typecheck
+      - name: Install poppler, Ghostscript and ffmpeg
+        # agentrun-serve's pdf_pages draws pages with poppler, and its tests make their PDFs with Ghostscript and a wide
+        # PNG with ffmpeg: serve's suite runs in the any pool's shards.
+        # The mirror is sometimes unreachable for a moment ("Network is unreachable"): apt retries each download three
+        # times, and the update and install are tried three times in all, 10 s then 30 s apart, failing after the third.
+        run: |
+          printf '%s\n' 'https://archive.ubuntu.com/ubuntu/' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+          for try in 1 2 3; do
+            if sudo apt-get -o Acquire::Retries=3 update && sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends poppler-utils ghostscript ffmpeg; then
+              break
+            fi
+            if [ "$try" = 3 ]; then
+              echo "apt-get failed three times" >&2
+              exit 1
+            fi
+            pause=$([ "$try" = 1 ] && echo 10 || echo 30)
+            echo "apt-get failed (try $try of 3); trying again in ${pause} s" >&2
+            sleep "$pause"
+          done
+          pdftoppm -v && gs --version && ffmpeg -version | head -1
+      - name: Test shard any-1
+        env:
+          AGENTRUN_CLAUDE_AGENT_REQUIRE_BINARY: '1'
+          AGENTRUN_CODEX_REQUIRE_BINARY: '1'
+          CI_SHARD_UNTIMED_RUNNER: '1'
+        run: node scripts/ci-shard.mjs any-1
+
+  macos-swift:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-macos-latest
+            runner: macos-latest
+          - name: groundbox-macos
+            runner: groundbox-macos
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info cpu=$(sysctl -n machdep.cpu.brand_string)"
+          echo "bench-info ncpu=$(sysctl -n hw.ncpu)"
+          echo "bench-info mem_bytes=$(sysctl -n hw.memsize)"
+          sw_vers | sed 's/^/bench-info /'
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+          swift --version 2>&1 | sed 's/^/bench-info /'
+      - name: Checkout project
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Build
+        working-directory: packages/computer/daemon-macos
+        run: swift build --build-tests -Xswiftc -continue-building-after-errors 2>&1 | tee build.log
+      - name: Unit tests
+        working-directory: packages/computer/daemon-macos
+        run: swift test --skip-build 2>&1 | tee test.log
