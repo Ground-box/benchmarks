@@ -1,5 +1,5 @@
 name: bench-yogurt
-run-name: "yogurt | ${{ inputs.tag || github.event_name }} | ${{ github.sha }}"
+run-name: "yogurt | ${{ inputs.tag || github.event.head_commit.message || github.event_name }}"
 
 # Benchmark of FrigadeHQ/yogurt's own CI (.github/workflows/ci.yml at the pinned commit) on GitHub-hosted runners vs
 # Groundbox runners. The same steps run on every runner; only `runs-on` changes.
@@ -10,7 +10,13 @@ run-name: "yogurt | ${{ inputs.tag || github.event_name }} | ${{ github.sha }}"
 # Left out: artifact uploads, the concurrency group, and the Windows job. The e2e step is continue-on-error so a
 # flaky spec does not hide the timing (Playwright runs the whole shard either way); each job's e2e outcome is recorded.
 
+# workflow_dispatch only works for workflows on the default branch, and this one must stay off main, so each benchmark
+# run is started by a push to bench/yogurt that changes this file (the `bench-run` line below).
+# bench-run: 1 (cold)
 on:
+  push:
+    branches: [bench/yogurt]
+    paths: ['.github/workflows/bench-yogurt.yml']
   workflow_dispatch:
     inputs:
       tag:
