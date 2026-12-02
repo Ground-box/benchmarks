@@ -13,7 +13,7 @@ run-name: "yogurt | ${{ inputs.tag || github.event.head_commit.message || github
 
 # workflow_dispatch only works for workflows on the default branch, and this one must stay off main, so each benchmark
 # run is started by a push to bench/yogurt that changes this file (the `bench-run` line below).
-# bench-run: 1 (cold, after setup fixes)
+# bench-run: 1 (cold, after setup fixes: Electron binary installed once before tests)
 on:
   push:
     branches: [bench/yogurt]
@@ -90,6 +90,11 @@ jobs:
             pnpm-lock.yaml
             pnpm-workspace.yaml
       - run: pnpm install --frozen-lockfile
+      - name: Install the Electron binary
+        # Electron 44 downloads its binary the first time it is required. With several Playwright workers (6 on a
+        # 12-core Mac) the workers all start that download at once and corrupt it ("File exists"; "Library not loaded:
+        # Electron Framework"). Done once here, before any test, on every runner.
+        run: pnpm -C app exec install-electron && pnpm -C app exec electron --version
       - name: Typecheck
         if: matrix.shard == 1
         run: pnpm -r typecheck
