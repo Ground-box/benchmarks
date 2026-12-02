@@ -1,0 +1,82 @@
+name: bench-earendel
+run-name: "earendel | ${{ inputs.run_label }}"
+
+# Paired benchmark: formray/earendel's Rust host workspace (macOS app backend),
+# built the way the project builds it, on GitHub-hosted macos-latest vs
+# Groundbox's groundbox-macos. Same pinned commit, same steps, same cache setup.
+# Actions caches are scoped to the branch: the first run on a new branch is cold.
+#
+# Steps mirror the project's docs/scripts:
+#   - release build: `cargo build --release --locked` (scripts/build-mac-app.sh)
+#   - test build:    `cargo test --release --workspace --locked --no-run`
+#     (scripts/check.sh runs `cargo test --release --workspace`; test *execution*
+#     is left out because several of its tests spawn sandboxed processes and bind
+#     sockets, and the project itself retries them, so they are not a stable timing.)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_label:
+        description: "cold, warm-1, warm-2 ..."
+        required: false
+        default: manual
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: formray/earendel
+  PROJECT_REF: e8bd26c3394feb09c69ca090d3372ecbb7f1db0c
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  bench:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-macos-latest
+            runner: macos-latest
+          - name: groundbox-macos
+            runner: groundbox-macos
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }} label=${{ inputs.run_label }}"
+          echo "bench-info cpu=$(sysctl -n machdep.cpu.brand_string)"
+          echo "bench-info ncpu=$(sysctl -n hw.ncpu)"
+          echo "bench-info mem_bytes=$(sysctl -n hw.memsize)"
+          sw_vers | sed 's/^/bench-info /'
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+          xcodebuild -version 2>&1 | sed 's/^/bench-info /' || true
+      - name: Checkout project
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Setup Rust
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
+          rustc --version | sed 's/^/bench-info /'
+          cargo --version | sed 's/^/bench-info /'
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: host
+      - name: Build (release)
+        working-directory: host
+        run: |
+          start=$(date +%s)
+          cargo build --release --locked
+          echo "bench-info step=build_release seconds=$(( $(date +%s) - start ))"
+      - name: Build tests (release, no run)
+        working-directory: host
+        run: |
+          start=$(date +%s)
+          cargo test --release --workspace --locked --no-run
+          echo "bench-info step=build_tests seconds=$(( $(date +%s) - start ))"
