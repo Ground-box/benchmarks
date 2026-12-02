@@ -1,0 +1,178 @@
+name: bench-yogurt
+run-name: "yogurt | ${{ inputs.tag || github.event_name }} | ${{ github.sha }}"
+
+# Benchmark of FrigadeHQ/yogurt's own CI (.github/workflows/ci.yml at the pinned commit) on GitHub-hosted runners vs
+# Groundbox runners. The same steps run on every runner; only `runs-on` changes.
+#   - test (N/4): their macOS job, all 4 shards (pnpm install, typecheck + unit tests on shard 1, native helpers +
+#     electron-vite build + Playwright e2e shard N/4). GitHub `macos-26` vs Groundbox `groundbox-macos`.
+#   - other (ubuntu): their Linux job (apt, Rust cache, typecheck, unit tests, Rust helper build, helpers smoke,
+#     Playwright deps, e2e @everywhere under xvfb). GitHub `ubuntu-latest` vs Groundbox `groundbox-4vcpu`.
+# Left out: artifact uploads, the concurrency group, and the Windows job. The e2e step is continue-on-error so a
+# flaky spec does not hide the timing (Playwright runs the whole shard either way); each job's e2e outcome is recorded.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Free text to find this run (run-1-cold, run-2-warm, ...)
+        required: false
+        default: manual
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: FrigadeHQ/yogurt
+  PROJECT_REF: c79da6cb9eb6cb14446310a8c8ba5458c1a4bdbb
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: ${{ matrix.name }} test (${{ matrix.shard }}/4)
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+        target:
+          - github
+          - groundbox
+        include:
+          - target: github
+            name: github-macos-26
+            runner: macos-26
+          - target: groundbox
+            name: groundbox-macos
+            runner: groundbox-macos
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} shard=${{ matrix.shard }} runner=${{ matrix.runner }}"
+          echo "bench-info cpu=$(sysctl -n machdep.cpu.brand_string)"
+          echo "bench-info ncpu=$(sysctl -n hw.ncpu)"
+          echo "bench-info mem_bytes=$(sysctl -n hw.memsize)"
+          sw_vers | sed 's/^/bench-info /'
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+          ls -d /Applications/Xcode*.app | sed 's/^/bench-info xcode-installed=/'
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Xcode
+        # theirs: sudo xcode-select -s /Applications/Xcode_26.4.1.app. Same Xcode where the image has it; otherwise the
+        # newest Xcode 26 on the image (logged, so a version difference is visible).
+        run: |
+          x=/Applications/Xcode_26.4.1.app
+          if [ ! -d "$x" ]; then x=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); fi
+          if [ -z "$x" ] || [ ! -d "$x" ]; then x=/Applications/Xcode.app; fi
+          echo "bench-info xcode-selected=$x"
+          sudo xcode-select -s "$x" && xcodebuild -version
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        if: matrix.shard == 1
+        run: pnpm -r typecheck
+      - name: Unit tests
+        if: matrix.shard == 1
+        run: pnpm -r test
+      - name: Prepare CI motion capture
+        run: pnpm -C app exec playwright install ffmpeg
+      - name: End-to-end tests
+        id: e2e
+        continue-on-error: true
+        env:
+          YOGURT_BACKGROUND: '0'
+        run: pnpm -C app e2e --shard=${{ matrix.shard }}/4
+      - name: e2e outcome
+        if: always()
+        run: echo "bench-info e2e_outcome=${{ steps.e2e.outcome }}"
+
+  other:
+    name: ${{ matrix.name }} other (ubuntu)
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-ubuntu-latest
+            runner: ubuntu-latest
+          - name: groundbox-4vcpu
+            runner: groundbox-4vcpu
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+          . /etc/os-release && echo "bench-info os=$PRETTY_NAME"
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Linux build and test packages
+        run: |
+          get() { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libpulse-dev pkg-config pulseaudio >/dev/null; }
+          for i in 1 2 3; do
+            get && exit 0
+            echo "::warning::apt try $i failed; switching to archive.ubuntu.com"
+            echo 'http://archive.ubuntu.com/ubuntu/' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+            sudo sed -i 's#http://azure.archive.ubuntu.com#http://archive.ubuntu.com#g' /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
+            sleep 10
+          done
+          exit 1
+      - name: Rust build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            app/native/*/target
+          key: helpers-ci-${{ matrix.runner }}-${{ hashFiles('app/native/*/Cargo.lock', 'app/native/*/rust-toolchain.toml') }}
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm -r typecheck
+      - name: Unit tests
+        run: pnpm -r test
+      - name: Build
+        env:
+          YOGURT_NO_WHISPER: '1'
+        run: pnpm -C app build
+      - name: The helpers run
+        run: |
+          pulseaudio --start --exit-idle-time=-1
+          node app/scripts/helpers-smoke.mjs --resources app/resources --no-whisper
+      - name: Install Playwright
+        run: pnpm -C app exec playwright install-deps
+      - name: Let Electron start (Linux)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: End-to-end tests
+        id: e2e
+        continue-on-error: true
+        env:
+          YOGURT_BACKGROUND: '0'
+        run: |
+          cd app
+          xvfb-run -a pnpm exec playwright test --grep @everywhere
+      - name: e2e outcome
+        if: always()
+        run: echo "bench-info e2e_outcome=${{ steps.e2e.outcome }}"
