@@ -1,0 +1,171 @@
+name: bench-compozy
+run-name: "bench-compozy | ${{ github.event_name }} | ${{ github.sha }}"
+
+# Benchmark of compozy/compozy's own CI steps on GitHub-hosted runners vs
+# Groundbox runners. Same steps on every runner; only `runs-on` changes.
+#
+# - go-race-shard: ci.yml `go-test` job, shard 2/8 (shard_index 1), the slowest
+#   job in compozy's ci.yml on recent main pushes (~40 min on ubuntu-latest).
+#   Steps copied verbatim: setup-go (+gotestsum), ACP mock driver build,
+#   setup-bun (bun install), zsh install, `make test`, report-flakes.
+# - go-peer-darwin: ci.yml `go-peer-darwin` job (macos-latest).
+#
+# Left out: the `changes` gate, the Turborepo remote cache env
+# (TURBO_TEAM / TURBO_REMOTE_CACHE_SIGNATURE_KEY, unused by these jobs) and
+# the gotestsum timing artifact upload. No secrets are used.
+#
+# Cache protocol: the push run (run 1, cold) saves the Go caches like a
+# compozy main push does; workflow_dispatch runs restore them, like a
+# compozy pull request does.
+
+on:
+  push:
+    branches: [bench/compozy]
+    paths: [.github/workflows/bench-compozy.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: compozy/compozy
+  PROJECT_REF: c9908231640c6ba2e3e07db599ca683ce7c4d70f
+  CGO_ENABLED: 0
+  GO_VERSION: "1.27.3"
+  COMPOZY_GO_TEST_JSONFILE_DIR: /tmp/gotest-json
+  SAVE_CACHE: ${{ github.event_name == 'push' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  go-race-shard:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-ubuntu-latest
+            runner: ubuntu-latest
+          - name: groundbox-4vcpu
+            runner: groundbox-4vcpu
+          - name: groundbox-8vcpu
+            runner: groundbox-8vcpu
+    env:
+      COMPOZY_GO_TEST_P: "1"
+      COMPOZY_GO_TEST_SHARD_INDEX: "1"
+      COMPOZY_GO_TEST_SHARD_TOTAL: "8"
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+          . /etc/os-release && echo "bench-info os=$PRETTY_NAME"
+
+      - name: Checkout project
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: ./.github/actions/setup-go
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          install-gotestsum: "true"
+          cache-key-suffix: -1-${{ matrix.name }}
+          save-cache: ${{ env.SAVE_CACHE }}
+
+      - name: Build ACP mock fixture driver
+        timeout-minutes: 5
+        env:
+          CGO_ENABLED: "1"
+          COMPOZY_TEST_ACPMOCK_DRIVER_BIN: ${{ runner.temp }}/acpmock-driver
+        run: |
+          go build -o "$COMPOZY_TEST_ACPMOCK_DRIVER_BIN" ./internal/testutil/acpmock/cmd/acpmock-driver
+          printf 'COMPOZY_TEST_ACPMOCK_DRIVER_BIN=%s\n' "$COMPOZY_TEST_ACPMOCK_DRIVER_BIN" >> "$GITHUB_ENV"
+
+      - name: Set up Bun for codegen contract tests
+        uses: ./.github/actions/setup-bun
+        with:
+          install-playwright: "false"
+
+      - name: Install zsh for terminal contracts
+        run: |
+          test -f /etc/apt/sources.list.d/ubuntu.sources
+          apt_sources=(-o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          bash .github/scripts/apt-mirror-fallback.sh
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install --no-install-recommends --yes zsh
+          mapfile -t insecure_paths < <(zsh -fc 'autoload -Uz compaudit; compaudit' 2>/dev/null)
+          if (( ${#insecure_paths[@]} > 0 )); then
+            sudo chmod go-w -- "${insecure_paths[@]}"
+          fi
+          zsh -fc 'autoload -Uz compaudit; compaudit'
+          zsh --version
+
+      - name: Run Go runtime verification
+        run: make test
+
+      - uses: ./.github/actions/report-flakes
+        if: always()
+        with:
+          job: go-test-1-${{ matrix.name }}
+
+  go-peer-darwin:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-macos-latest
+            runner: macos-latest
+          - name: groundbox-macos
+            runner: groundbox-macos
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info cpu=$(sysctl -n machdep.cpu.brand_string)"
+          echo "bench-info ncpu=$(sysctl -n hw.ncpu)"
+          echo "bench-info mem_bytes=$(sysctl -n hw.memsize)"
+          sw_vers | sed 's/^/bench-info /'
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+
+      - name: Checkout project
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: ./.github/actions/setup-go
+        with:
+          install-gotestsum: "true"
+          go-version: ${{ env.GO_VERSION }}
+          cache-key-suffix: -${{ matrix.name }}
+          save-cache: ${{ env.SAVE_CACHE }}
+
+      - name: Verify Darwin hosted MCP peer identity
+        run: |
+          mkdir -p /tmp/gotest-json
+          gotestsum --rerun-fails=1 --rerun-fails-max-failures=5 \
+            --jsonfile /tmp/gotest-json/gotest-darwin.json --packages ./internal/mcp -- \
+            -run '^TestPeerInfoFromUnixConnIdentifiesLocalPeer$' -count=1
+        env:
+          CGO_ENABLED: 0
+
+      - uses: ./.github/actions/report-flakes
+        if: always()
+        with:
+          job: go-peer-darwin-${{ matrix.name }}
