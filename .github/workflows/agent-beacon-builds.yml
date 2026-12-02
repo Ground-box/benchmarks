@@ -1,0 +1,271 @@
+name: agent-beacon-builds
+run-name: "agent-beacon-builds | ${{ github.event_name }} | ${{ github.sha }}"
+
+# Benchmark of Asymptote-Labs/agent-beacon's `release-check` workflow and the
+# macOS `go-test` job from ci.yml on GitHub-hosted runners vs Groundbox runners.
+
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: Asymptote-Labs/agent-beacon
+  PROJECT_REF: 7cb5ddf7828b9acc280dd3c39537abfe7c318f28
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release-check:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-ubuntu-latest
+            runner: ubuntu-latest
+          - name: groundbox-4vcpu
+            runner: groundbox-4vcpu
+          - name: groundbox-8vcpu
+            runner: groundbox-8vcpu
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+      - name: Checkout project
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-go
+        with:
+          modules: |
+            cli/beacon
+            cli/beacon-hooks
+            collector-builder/exporter/beaconjsonexporter
+      - uses: goreleaser/goreleaser-action@v7
+        with:
+          # Keep formulas working until we intentionally migrate the tap to casks.
+          version: "v2.13.3"
+          install-only: true
+
+      - name: Install OpenTelemetry Collector Builder
+        run: go install go.opentelemetry.io/collector/cmd/builder@v0.165.0
+
+      - name: Build collector distributions
+        run: bash collector-builder/build-release-collectors.sh
+
+      - name: Validate native collector binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          collector=collector-builder/dist/beacon-otelcol/linux_amd64/beacon-otelcol
+          test -x "$collector"
+          "$collector" components | awk '
+            /name: beaconjson/ { beaconjson = 1 }
+            /name: falcon_hec/ { falcon_hec = 1 }
+            END { exit !(beaconjson && falcon_hec) }
+          '
+
+      - name: Download Vector for the Linux packages
+        run: sh packaging/linux/fetch-vector.sh
+
+      - name: Check GoReleaser config
+        working-directory: cli/beacon
+        env:
+          HOMEBREW_TAP_TOKEN: snapshot
+        run: goreleaser check
+
+      - name: Build snapshot release
+        working-directory: cli/beacon
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          HOMEBREW_TAP_TOKEN: snapshot
+        # --snapshot does not imply --skip=sign, and the checksums `signs` entry needs the release
+        # key this job does not have, so gpg would fail on an empty keyring.
+        run: goreleaser release --snapshot --clean --skip=sign --parallelism 1
+
+      - name: Assert release archives
+        working-directory: cli/beacon
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          archives=(dist/*.tar.gz)
+          if [ "${#archives[@]}" -eq 0 ]; then
+            echo "no release archives produced"
+            exit 1
+          fi
+
+          linux_archive=""
+          for archive in "${archives[@]}"; do
+            echo "Checking $archive"
+            tar -tzf "$archive" | awk '
+              /(^|\/)beacon$/ { beacon = 1 }
+              /(^|\/)beacon-otelcol$/ { collector = 1 }
+              END {
+                if (!beacon || !collector) {
+                  print "archive is missing beacon or beacon-otelcol"
+                  exit 1
+                }
+              }
+            '
+
+            # Vector ships in the Linux archives only, as beacon-vector.
+            has_vector=0
+            if tar -tzf "$archive" | awk '/(^|\/)beacon-vector$/ { found = 1 } END { exit !found }'; then
+              has_vector=1
+            fi
+            case "$archive" in
+              *_linux_*.tar.gz)
+                [ "$has_vector" = 1 ] || { echo "$archive is missing beacon-vector"; exit 1; } ;;
+              *)
+                [ "$has_vector" = 0 ] || { echo "$archive should not carry beacon-vector"; exit 1; } ;;
+            esac
+
+            case "$archive" in
+              *linux_amd64.tar.gz)
+                linux_archive="$archive"
+                ;;
+            esac
+          done
+
+          if [ -z "$linux_archive" ]; then
+            echo "linux_amd64 archive not found"
+            exit 1
+          fi
+
+          extract_dir="$(mktemp -d)"
+          tar -xzf "$linux_archive" -C "$extract_dir"
+          "$extract_dir/beacon" version
+          "$extract_dir/beacon-vector" --version
+
+  macos-go-test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-macos-latest
+            runner: macos-latest
+          - name: groundbox-macos
+            runner: groundbox-macos
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info cpu=$(sysctl -n machdep.cpu.brand_string)"
+          echo "bench-info ncpu=$(sysctl -n hw.ncpu)"
+          echo "bench-info mem_bytes=$(sysctl -n hw.memsize)"
+          sw_vers | sed 's/^/bench-info /'
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+      - name: Checkout project
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: ./.github/actions/setup-go
+        with:
+          modules: |
+            cli/beacon
+            cli/beacon-hooks
+            collector-builder/exporter/beaconjsonexporter
+            pkg/asymptoteobserve
+      - name: Check the plugins' shared serializer
+        working-directory: plugins/shared
+        run: bun run check && bun test
+      - name: Check OpenCode plugin
+        working-directory: plugins/opencode-beacon
+        run: bun run check && bun test
+      - name: Check Cline plugin
+        working-directory: plugins/cline-beacon
+        run: bun run check && bun test
+      - name: Check Pi extension
+        working-directory: plugins/pi-beacon
+        run: bun run check && bun test
+      - name: Check Oh My Pi extension
+        working-directory: plugins/omp-beacon
+        run: bun run check && bun test
+      - name: Check OpenClaw plugin
+        working-directory: plugins/openclaw-beacon
+        run: bun run check && bun test
+      - name: Check Prime Agent extension
+        working-directory: plugins/prime-beacon
+        run: bun run check && bun test
+      - name: Check Senpi extension
+        working-directory: plugins/omo-beacon
+        run: bun run check && bun test
+      - name: Keep enterprise-only files out of this repository
+        run: |
+          if git grep -n -e '^//go:build.*enterprise' -e '^// +build.*enterprise' -- '*.go'; then
+            echo "Files built only with the enterprise tag live in the private overlay, not here." >&2
+            exit 1
+          fi
+      - name: Build embedded hooks binary
+        working-directory: cli/beacon
+        # hooks.bin is gitignored (build-time artifact). The CLI embeds it via
+        # //go:embed, so build the real binary for this runner before testing —
+        # a placeholder is not enough (InstallFactory requires a real binary).
+        run: make build-hooks-current
+      - name: Test CLI
+        working-directory: cli/beacon
+        run: go test ./...
+      - name: Test CLI race-sensitive packages
+        working-directory: cli/beacon
+        run: go test -race ./internal/endpoint/...
+      - name: Test hooks
+        working-directory: cli/beacon-hooks
+        run: go test ./...
+      - name: Test collector exporter
+        working-directory: collector-builder/exporter/beaconjsonexporter
+        run: go test ./...
+      - name: Test observe SDK + threat-rules conformance
+        working-directory: pkg/asymptoteobserve
+        run: go test ./...
+      - name: Public CLI command tree smoke test
+        working-directory: cli/beacon
+        run: |
+          make build
+          ./beacon --help > /tmp/beacon-help.txt
+          ./beacon endpoint --help > /tmp/beacon-endpoint-help.txt
+          ./beacon endpoint hooks --help > /tmp/beacon-hooks-help.txt
+          ./beacon endpoint onboarding --help > /tmp/beacon-onboarding-help.txt
+          ./beacon endpoint integrations claude-cowork --help > /tmp/beacon-cowork-help.txt
+          ./beacon endpoint fx --help > /tmp/beacon-fx-help.txt
+          ./beacon endpoint fx sync --help > /tmp/beacon-fx-sync-help.txt
+          ./beacon endpoint wazuh --help > /tmp/beacon-wazuh-help.txt
+          ./beacon endpoint rapid7 --help > /tmp/beacon-rapid7-help.txt
+          ./beacon scan --help > /tmp/beacon-scan-help.txt
+          ./beacon rules --help > /tmp/beacon-rules-help.txt
+          ./beacon rules lint --help > /tmp/beacon-rules-lint-help.txt
+          ./beacon lenses --help > /tmp/beacon-lenses-help.txt
+          ./beacon pricing --help > /tmp/beacon-pricing-help.txt
+          ./beacon pricing info > /tmp/beacon-pricing-info.txt
+          ./beacon intel --help > /tmp/beacon-intel-help.txt
+          ./beacon intel check --help > /tmp/beacon-intel-check-help.txt
+          for forbidden in init update claude cursor dep-scan config; do
+            if grep -E "^[[:space:]]+$forbidden([[:space:]]|$)" /tmp/beacon-help.txt; then
+              echo "forbidden command exposed: $forbidden"
+              exit 1
+            fi
+          done
