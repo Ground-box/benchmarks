@@ -1,5 +1,5 @@
 name: bench-earendel
-run-name: "earendel | ${{ inputs.run_label }}"
+run-name: "earendel | ${{ inputs.run_label || 'cold' }}"
 
 # Paired benchmark: formray/earendel's Rust host workspace (macOS app backend),
 # built the way the project builds it, on GitHub-hosted macos-latest vs
@@ -14,6 +14,11 @@ run-name: "earendel | ${{ inputs.run_label }}"
 #     sockets, and the project itself retries them, so they are not a stable timing.)
 
 on:
+  # A push to the bench branch starts the first (cold) run and registers the
+  # workflow so later runs can be started with workflow_dispatch.
+  push:
+    branches: [bench/earendel]
+    paths: [.github/workflows/bench-earendel.yml]
   workflow_dispatch:
     inputs:
       run_label:
@@ -46,7 +51,7 @@ jobs:
     steps:
       - name: Runner info
         run: |
-          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }} label=${{ inputs.run_label }}"
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }} label=${{ inputs.run_label || 'cold' }}"
           echo "bench-info cpu=$(sysctl -n machdep.cpu.brand_string)"
           echo "bench-info ncpu=$(sysctl -n hw.ncpu)"
           echo "bench-info mem_bytes=$(sysctl -n hw.memsize)"
