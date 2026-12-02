@@ -1,0 +1,270 @@
+name: coolify
+run-name: "coolify | ${{ github.event_name }} | ${{ github.sha }}"
+
+# Coolify's production image build (coollabsio/coolify build.yaml, "Build image" job),
+# run in parallel on GitHub-hosted and Groundbox runners. Same Dockerfile, context, build
+# args, OCI zstd output, provenance and sbom as upstream; push: false, no registry login,
+# no secrets, no cache-from/cache-to (upstream uses cache-mode none), so any warm-run gain
+# on Groundbox comes from its on-box Docker layer cache.
+
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: coollabsio/coolify
+  PROJECT_REF: 73926f20db14b46b64d8aa08ec26125c71819207
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  github-amd64:
+    name: github-amd64
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=github-amd64 runner=ubuntu-26.04 platform=linux/amd64"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+      - name: Checkout project
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Read the commit date and hash
+        id: args
+        run: |
+          {
+            echo "epoch=$(git log -1 --format=%ct)"
+            echo "created=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ)"
+            echo "sha=$(git rev-parse HEAD)"
+          } >> "$GITHUB_OUTPUT"
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v4.4.1
+        with:
+          cache-binary: false
+      - name: Build the image
+        uses: docker/build-push-action@v7.4.0
+        env:
+          DOCKER_BUILD_SUMMARY: false
+        with:
+          context: .
+          file: docker/production/Dockerfile
+          platforms: linux/amd64
+          push: false
+          tags: coollabsio/coolify:test
+          outputs: type=oci,dest=${{ runner.temp }}/image,tar=false,rewrite-timestamp=true,compression=zstd,compression-level=11,force-compression=true
+          build-args: |
+            COOLIFY_VERSION=benchmark
+            SOURCE_DATE_EPOCH=${{ steps.args.outputs.epoch }}
+            CREATED=${{ steps.args.outputs.created }}
+            GIT_SHA=${{ steps.args.outputs.sha }}
+          provenance: mode=max
+          sbom: true
+
+  groundbox-4vcpu-amd64:
+    name: groundbox-4vcpu-amd64
+    runs-on: groundbox-4vcpu-ubuntu-2604
+    timeout-minutes: 60
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=groundbox-4vcpu-amd64 runner=groundbox-4vcpu-ubuntu-2604 platform=linux/amd64"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+      - name: Checkout project
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Read the commit date and hash
+        id: args
+        run: |
+          {
+            echo "epoch=$(git log -1 --format=%ct)"
+            echo "created=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ)"
+            echo "sha=$(git rev-parse HEAD)"
+          } >> "$GITHUB_OUTPUT"
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v4.4.1
+        with:
+          cache-binary: false
+      - name: Build the image
+        uses: docker/build-push-action@v7.4.0
+        env:
+          DOCKER_BUILD_SUMMARY: false
+        with:
+          context: .
+          file: docker/production/Dockerfile
+          platforms: linux/amd64
+          push: false
+          tags: coollabsio/coolify:test
+          outputs: type=oci,dest=${{ runner.temp }}/image,tar=false,rewrite-timestamp=true,compression=zstd,compression-level=11,force-compression=true
+          build-args: |
+            COOLIFY_VERSION=benchmark
+            SOURCE_DATE_EPOCH=${{ steps.args.outputs.epoch }}
+            CREATED=${{ steps.args.outputs.created }}
+            GIT_SHA=${{ steps.args.outputs.sha }}
+          provenance: mode=max
+          sbom: true
+
+  groundbox-8vcpu-amd64:
+    name: groundbox-8vcpu-amd64
+    runs-on: groundbox-8vcpu-ubuntu-2604
+    timeout-minutes: 60
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=groundbox-8vcpu-amd64 runner=groundbox-8vcpu-ubuntu-2604 platform=linux/amd64"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+      - name: Checkout project
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Read the commit date and hash
+        id: args
+        run: |
+          {
+            echo "epoch=$(git log -1 --format=%ct)"
+            echo "created=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ)"
+            echo "sha=$(git rev-parse HEAD)"
+          } >> "$GITHUB_OUTPUT"
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v4.4.1
+        with:
+          cache-binary: false
+      - name: Build the image
+        uses: docker/build-push-action@v7.4.0
+        env:
+          DOCKER_BUILD_SUMMARY: false
+        with:
+          context: .
+          file: docker/production/Dockerfile
+          platforms: linux/amd64
+          push: false
+          tags: coollabsio/coolify:test
+          outputs: type=oci,dest=${{ runner.temp }}/image,tar=false,rewrite-timestamp=true,compression=zstd,compression-level=11,force-compression=true
+          build-args: |
+            COOLIFY_VERSION=benchmark
+            SOURCE_DATE_EPOCH=${{ steps.args.outputs.epoch }}
+            CREATED=${{ steps.args.outputs.created }}
+            GIT_SHA=${{ steps.args.outputs.sha }}
+          provenance: mode=max
+          sbom: true
+
+  github-arm64:
+    name: github-arm64
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 60
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=github-arm64 runner=ubuntu-26.04-arm platform=linux/arm64"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+      - name: Checkout project
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Read the commit date and hash
+        id: args
+        run: |
+          {
+            echo "epoch=$(git log -1 --format=%ct)"
+            echo "created=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ)"
+            echo "sha=$(git rev-parse HEAD)"
+          } >> "$GITHUB_OUTPUT"
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v4.4.1
+        with:
+          cache-binary: false
+      - name: Build the image
+        uses: docker/build-push-action@v7.4.0
+        env:
+          DOCKER_BUILD_SUMMARY: false
+        with:
+          context: .
+          file: docker/production/Dockerfile
+          platforms: linux/arm64
+          push: false
+          tags: coollabsio/coolify:test
+          outputs: type=oci,dest=${{ runner.temp }}/image,tar=false,rewrite-timestamp=true,compression=zstd,compression-level=11,force-compression=true
+          build-args: |
+            COOLIFY_VERSION=benchmark
+            SOURCE_DATE_EPOCH=${{ steps.args.outputs.epoch }}
+            CREATED=${{ steps.args.outputs.created }}
+            GIT_SHA=${{ steps.args.outputs.sha }}
+          provenance: mode=max
+          sbom: true
+
+  groundbox-4vcpu-arm64:
+    name: groundbox-4vcpu-arm64
+    runs-on: groundbox-4vcpu-arm
+    timeout-minutes: 60
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=groundbox-4vcpu-arm64 runner=groundbox-4vcpu-arm platform=linux/arm64"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+      - name: Checkout project
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Read the commit date and hash
+        id: args
+        run: |
+          {
+            echo "epoch=$(git log -1 --format=%ct)"
+            echo "created=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ)"
+            echo "sha=$(git rev-parse HEAD)"
+          } >> "$GITHUB_OUTPUT"
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v4.4.1
+        with:
+          cache-binary: false
+      - name: Build the image
+        uses: docker/build-push-action@v7.4.0
+        env:
+          DOCKER_BUILD_SUMMARY: false
+        with:
+          context: .
+          file: docker/production/Dockerfile
+          platforms: linux/arm64
+          push: false
+          tags: coollabsio/coolify:test
+          outputs: type=oci,dest=${{ runner.temp }}/image,tar=false,rewrite-timestamp=true,compression=zstd,compression-level=11,force-compression=true
+          build-args: |
+            COOLIFY_VERSION=benchmark
+            SOURCE_DATE_EPOCH=${{ steps.args.outputs.epoch }}
+            CREATED=${{ steps.args.outputs.created }}
+            GIT_SHA=${{ steps.args.outputs.sha }}
+          provenance: mode=max
+          sbom: true
