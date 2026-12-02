@@ -1,5 +1,5 @@
 name: bench-rawmakase
-run-name: "rawmakase | ${{ inputs.tag }} | ${{ github.sha }}"
+run-name: "rawmakase | ${{ github.event_name }} | ${{ inputs.tag || 'run-1-cold' }} | ${{ github.sha }}"
 
 # Benchmark of pch/rawmakase's own CI jobs on GitHub-hosted runners vs Groundbox
 # runners. Same steps on every runner; only `runs-on` changes. Zero secrets.
@@ -14,7 +14,13 @@ run-name: "rawmakase | ${{ inputs.tag }} | ${{ github.sha }}"
 # The only change to the cache steps: Swatinem/rust-cache is allowed to save on
 # this branch (upstream saves only on main), so runs 2+ are warm.
 
+# The push trigger registers this workflow (it is not on the default branch, so
+# workflow_dispatch alone cannot be called) and gives run 1 (cold). Runs 2+ are
+# workflow_dispatch on the same branch. Results commits do not trigger a run.
 on:
+  push:
+    branches: [bench/rawmakase]
+    paths-ignore: ['results/**']
   workflow_dispatch:
     inputs:
       tag:
