@@ -1,0 +1,82 @@
+name: agent-beacon
+run-name: "agent-beacon | ${{ github.event_name }} | ${{ github.sha }}"
+
+# Benchmark of Asymptote-Labs/agent-beacon's `linux-test` job from ci.yml
+# on GitHub-hosted ubuntu-latest vs Groundbox 4vcpu and 8vcpu runners.
+
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: Asymptote-Labs/agent-beacon
+  PROJECT_REF: 7cb5ddf7828b9acc280dd3c39537abfe7c318f28
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  bench:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-ubuntu-latest
+            runner: ubuntu-latest
+          - name: groundbox-4vcpu
+            runner: groundbox-4vcpu
+          - name: groundbox-8vcpu
+            runner: groundbox-8vcpu
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+      - name: Checkout project
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-go
+        with:
+          modules: |
+            cli/beacon
+            cli/beacon-hooks
+            collector-builder/exporter/beaconjsonexporter
+            pkg/asymptoteobserve
+      - name: Build platform-matched hooks binary
+        working-directory: cli/beacon
+        run: make build-hooks-current
+      - name: Test beacon CLI on Linux
+        working-directory: cli/beacon
+        run: go test ./...
+      - name: Test endpoint packages with the race detector
+        working-directory: cli/beacon
+        run: go test -race ./internal/endpoint/...
+      - name: Run the Sentinel forwarder against real Vector
+        run: |
+          sh packaging/linux/fetch-vector.sh "$RUNNER_TEMP/vector" amd64
+          cd cli/beacon
+          BEACON_TEST_VECTOR_BIN="$RUNNER_TEMP/vector/linux_amd64/beacon-vector" \
+            go test -count=1 -run TestForwarderConfigDeliversThroughRealVector -v ./internal/endpoint/sentinel/
+      - name: Test hook adapter on Linux
+        working-directory: cli/beacon-hooks
+        run: go test ./...
+      - name: Test collector exporter on Linux
+        working-directory: collector-builder/exporter/beaconjsonexporter
+        run: go test ./...
+      - name: Test observe SDK and threat rules on Linux
+        working-directory: pkg/asymptoteobserve
+        run: go test ./...
