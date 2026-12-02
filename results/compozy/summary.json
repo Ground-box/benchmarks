@@ -1,0 +1,446 @@
+{
+  "project": "compozy/compozy",
+  "pinned_sha": "c9908231640c6ba2e3e07db599ca683ce7c4d70f",
+  "pinned_url": "https://github.com/compozy/compozy/commit/c9908231640c6ba2e3e07db599ca683ce7c4d70f",
+  "workflow": ".github/workflows/bench-compozy.yml",
+  "branch": "bench/compozy",
+  "jobs_benchmarked": [
+    "go-test shard 2/8 (shard_index 1) from ci.yml, secret-free: setup-go, ACP mock driver, setup-bun, zsh install, make test, report-flakes",
+    "go-peer-darwin from ci.yml: setup-go, gotestsum TestPeerInfoFromUnixConnIdentifiesLocalPeer, report-flakes"
+  ],
+  "protocol": "n=1 cold (run 1, commit message [cold], SAVE_CACHE=true) and n=1 warm (run 2, caches restore-only). A first push (46987556363) was cancelled after Groundbox zsh/apt sources failed; it is not counted.",
+  "generated_at": "2026-12-02T23:57:54Z",
+  "runs": [
+    {
+      "run_number_in_series": 1,
+      "kind": "cold",
+      "run_id": 46989164978,
+      "url": "https://github.com/Ground-box/benchmarks/actions/runs/46989164978",
+      "head_sha": "5073f5f1f29f19834c06d5b0db799de92089169a",
+      "created_at": "2026-12-02T22:51:43Z",
+      "created_at_pt": "2026-12-02 2:51:43 PM PT",
+      "jobs": [
+        {
+          "name": "github-macos-latest",
+          "id": 143851074694,
+          "conclusion": "success",
+          "created_at": "2026-12-02T22:51:44Z",
+          "started_at": "2026-12-02T23:08:18Z",
+          "completed_at": "2026-12-02T23:12:17Z",
+          "queue_s": 994.0,
+          "duration_s": 239.0,
+          "test_s": 107.0,
+          "setup_go_s": 39.0,
+          "acpmock_s": null,
+          "zsh_s": null,
+          "runner_name": "GitHub Actions 1000001002",
+          "labels": [
+            "macos-latest"
+          ],
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46989164978/job/143851074694",
+          "machine": {
+            "cpu": "Apple M1 (Virtual)",
+            "nproc": 3,
+            "mem_gb": 7.5,
+            "os": "macOS 26.7.2 (25G332)",
+            "kernel": "25.6.0",
+            "host": "GitHub",
+            "setup_layer": null,
+            "caches": {
+              "gomod": "miss (saved at end)",
+              "gobuild": "miss (saved at end)"
+            }
+          }
+        },
+        {
+          "name": "groundbox-macos",
+          "id": 143851075023,
+          "conclusion": "success",
+          "created_at": "2026-12-02T22:51:44Z",
+          "started_at": "2026-12-02T22:52:03Z",
+          "completed_at": "2026-12-02T22:53:09Z",
+          "queue_s": 19.0,
+          "duration_s": 66.0,
+          "test_s": 20.0,
+          "setup_go_s": 13.0,
+          "acpmock_s": null,
+          "zsh_s": null,
+          "runner_name": "gbx-macos-yctqsfz0en",
+          "labels": [
+            "groundbox-macos"
+          ],
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46989164978/job/143851075023",
+          "machine": {
+            "cpu": "Apple M6 (Virtual)",
+            "nproc": 12,
+            "mem_gb": 12.0,
+            "os": "macOS 26.6.2 (25G83)",
+            "kernel": "25.6.0",
+            "host": "Groundbox",
+            "setup_layer": null,
+            "caches": {
+              "gomod": "miss (saved at end)",
+              "gobuild": "miss (saved at end)"
+            }
+          }
+        },
+        {
+          "name": "github-ubuntu-latest",
+          "id": 143851075027,
+          "conclusion": "success",
+          "created_at": "2026-12-02T22:51:44Z",
+          "started_at": "2026-12-02T22:51:46Z",
+          "completed_at": "2026-12-02T23:22:44Z",
+          "queue_s": 2.0,
+          "duration_s": 1858.0,
+          "test_s": 1713.0,
+          "setup_go_s": 10.0,
+          "acpmock_s": 73.0,
+          "zsh_s": 18.0,
+          "runner_name": "GitHub Actions 1000000998",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46989164978/job/143851075027",
+          "machine": {
+            "cpu": "AMD EPYC 9V74 80-Core Processor",
+            "nproc": 4,
+            "mem_gb": 16.4,
+            "os": "Ubuntu 26.04.1 LTS",
+            "kernel": "7.0.0-1020-azure",
+            "host": "Azure",
+            "setup_layer": null,
+            "caches": {
+              "gomod": "miss",
+              "gobuild": "miss (saved at end)",
+              "bun": "miss"
+            }
+          }
+        },
+        {
+          "name": "groundbox-4vcpu",
+          "id": 143851075095,
+          "conclusion": "success",
+          "created_at": "2026-12-02T22:51:44Z",
+          "started_at": "2026-12-02T22:51:45Z",
+          "completed_at": "2026-12-02T23:13:49Z",
+          "queue_s": 1.0,
+          "duration_s": 1324.0,
+          "test_s": 1229.0,
+          "setup_go_s": 6.0,
+          "acpmock_s": 38.0,
+          "zsh_s": 3.0,
+          "runner_name": "gbx-4vcpu-suvbokhyv8",
+          "labels": [
+            "groundbox-4vcpu"
+          ],
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46989164978/job/143851075095",
+          "machine": {
+            "cpu": "AMD EPYC",
+            "nproc": 4,
+            "mem_gb": 16.4,
+            "os": "Ubuntu 24.04.5 LTS",
+            "kernel": "6.18.63",
+            "host": "Groundbox",
+            "setup_layer": "none yet for this repo and branch",
+            "caches": {
+              "gomod": "miss",
+              "gobuild": "miss (saved at end)",
+              "bun": "miss"
+            }
+          }
+        },
+        {
+          "name": "groundbox-8vcpu",
+          "id": 143851075180,
+          "conclusion": "success",
+          "created_at": "2026-12-02T22:51:44Z",
+          "started_at": "2026-12-02T22:51:48Z",
+          "completed_at": "2026-12-02T23:07:31Z",
+          "queue_s": 4.0,
+          "duration_s": 943.0,
+          "test_s": 910.0,
+          "setup_go_s": 1.0,
+          "acpmock_s": 2.0,
+          "zsh_s": 4.0,
+          "runner_name": "gbx-8vcpu-uyqz9iyymu",
+          "labels": [
+            "groundbox-8vcpu"
+          ],
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46989164978/job/143851075180",
+          "machine": {
+            "cpu": "AMD EPYC",
+            "nproc": 8,
+            "mem_gb": 32.9,
+            "os": "Ubuntu 24.04.5 LTS",
+            "kernel": "6.18.63",
+            "host": "Groundbox",
+            "setup_layer": "restored gbx-setup-51a68457e0a7b698f9435ff461645f940f683350 (4.39 GB unpacked in 5884 ms) from the cancelled first attempt",
+            "caches": {
+              "gomod": "miss",
+              "gobuild": "miss (saved at end)",
+              "bun": "miss"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_number_in_series": 2,
+      "kind": "warm",
+      "run_id": 46995265054,
+      "url": "https://github.com/Ground-box/benchmarks/actions/runs/46995265054",
+      "head_sha": "9d2811dbe81cf9a88f9e4ae8f6069a45c08ef575",
+      "created_at": "2026-12-02T23:30:37Z",
+      "created_at_pt": "2026-12-02 3:30:37 PM PT",
+      "jobs": [
+        {
+          "name": "groundbox-macos",
+          "id": 143872818537,
+          "conclusion": "success",
+          "created_at": "2026-12-02T23:30:37Z",
+          "started_at": "2026-12-02T23:33:34Z",
+          "completed_at": "2026-12-02T23:34:30Z",
+          "queue_s": 177.0,
+          "duration_s": 56.0,
+          "test_s": 17.0,
+          "setup_go_s": 14.0,
+          "acpmock_s": null,
+          "zsh_s": null,
+          "runner_name": "gbx-macos-6hchouy41g",
+          "labels": [
+            "groundbox-macos"
+          ],
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46995265054/job/143872818537",
+          "machine": {
+            "cpu": "Apple M6 (Virtual)",
+            "nproc": 12,
+            "mem_gb": 12.0,
+            "os": "macOS 26.6.2 (25G83)",
+            "kernel": "25.6.0",
+            "host": "Groundbox",
+            "setup_layer": null,
+            "caches": {
+              "gomod": "hit",
+              "gobuild": "miss (lookup for macOS-ARM64-gobuild-1.27.3-go-peer-darwin-groundbox-macos-v2- did not restore the cold key, unlike GitHub macOS)"
+            }
+          }
+        },
+        {
+          "name": "groundbox-4vcpu",
+          "id": 143872818715,
+          "conclusion": "success",
+          "created_at": "2026-12-02T23:30:38Z",
+          "started_at": "2026-12-02T23:30:38Z",
+          "completed_at": "2026-12-02T23:40:42Z",
+          "queue_s": 0.0,
+          "duration_s": 604.0,
+          "test_s": 548.0,
+          "setup_go_s": 25.0,
+          "acpmock_s": 1.0,
+          "zsh_s": 3.0,
+          "runner_name": "gbx-4vcpu-1jr134e5ch",
+          "labels": [
+            "groundbox-4vcpu"
+          ],
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46995265054/job/143872818715",
+          "machine": {
+            "cpu": "AMD EPYC",
+            "nproc": 4,
+            "mem_gb": 16.4,
+            "os": "Ubuntu 24.04.5 LTS",
+            "kernel": "6.18.63",
+            "host": "Groundbox",
+            "setup_layer": "restored gbx-setup-29d3548f1c4bc4d3aa722120d27b0e5510a9ea4f (4.39 GB unpacked in 6096 ms)",
+            "caches": {
+              "gomod": "miss",
+              "gobuild": "hit (restore-key from run 1)",
+              "bun": "partial hit (bun tool cache; workspace bun.lock cache miss)"
+            }
+          }
+        },
+        {
+          "name": "github-macos-latest",
+          "id": 143872818842,
+          "conclusion": "success",
+          "created_at": "2026-12-02T23:30:38Z",
+          "started_at": "2026-12-02T23:44:33Z",
+          "completed_at": "2026-12-02T23:45:16Z",
+          "queue_s": 835.0,
+          "duration_s": 43.0,
+          "test_s": 1.0,
+          "setup_go_s": 22.0,
+          "acpmock_s": null,
+          "zsh_s": null,
+          "runner_name": "GitHub Actions 1000001018",
+          "labels": [
+            "macos-latest"
+          ],
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46995265054/job/143872818842",
+          "machine": {
+            "cpu": "Apple M2 Pro (Virtual)",
+            "nproc": 5,
+            "mem_gb": 14.0,
+            "os": "macOS 26.7.2",
+            "kernel": "25.6.0",
+            "host": "GitHub",
+            "setup_layer": null,
+            "caches": {
+              "gomod": "hit",
+              "gobuild": "hit (restore-key from run 1)"
+            }
+          }
+        },
+        {
+          "name": "groundbox-8vcpu",
+          "id": 143872818955,
+          "conclusion": "success",
+          "created_at": "2026-12-02T23:30:38Z",
+          "started_at": "2026-12-02T23:30:43Z",
+          "completed_at": "2026-12-02T23:40:39Z",
+          "queue_s": 5.0,
+          "duration_s": 596.0,
+          "test_s": 535.0,
+          "setup_go_s": 24.0,
+          "acpmock_s": 2.0,
+          "zsh_s": 3.0,
+          "runner_name": "gbx-8vcpu-od4ptyrwqr",
+          "labels": [
+            "groundbox-8vcpu"
+          ],
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46995265054/job/143872818955",
+          "machine": {
+            "cpu": "AMD EPYC",
+            "nproc": 8,
+            "mem_gb": 32.9,
+            "os": "Ubuntu 24.04.5 LTS",
+            "kernel": "6.18.63",
+            "host": "Groundbox",
+            "setup_layer": "none yet for this repo and branch (the cancelled first attempt's layer was consumed by the cold 8vcpu job and not re-saved here)",
+            "caches": {
+              "gomod": "miss",
+              "gobuild": "hit (restore-key from run 1)",
+              "bun": "partial hit (bun tool cache; workspace bun.lock cache miss)"
+            }
+          }
+        },
+        {
+          "name": "github-ubuntu-latest",
+          "id": 143872819008,
+          "conclusion": "success",
+          "created_at": "2026-12-02T23:30:38Z",
+          "started_at": "2026-12-02T23:30:40Z",
+          "completed_at": "2026-12-02T23:49:02Z",
+          "queue_s": 2.0,
+          "duration_s": 1102.0,
+          "test_s": 1000.0,
+          "setup_go_s": 29.0,
+          "acpmock_s": 7.0,
+          "zsh_s": 25.0,
+          "runner_name": "GitHub Actions 1000001015",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46995265054/job/143872819008",
+          "machine": {
+            "cpu": "Intel Xeon 6975P-C",
+            "nproc": 4,
+            "mem_gb": 16.1,
+            "os": "Ubuntu 26.04.1 LTS",
+            "kernel": "7.0.0-1018-aws",
+            "host": "AWS",
+            "setup_layer": null,
+            "caches": {
+              "gomod": "miss",
+              "gobuild": "hit (restore-key from run 1)",
+              "bun": "partial hit (bun tool cache; workspace bun.lock cache miss)"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "job": "go-race-shard (shard 2/8)",
+      "baseline": "github-ubuntu-latest",
+      "candidate": "groundbox-4vcpu",
+      "same_size": true,
+      "cold": {
+        "baseline_duration_s": 1858.0,
+        "candidate_duration_s": 1324.0,
+        "baseline_queue_s": 2.0,
+        "candidate_queue_s": 1.0,
+        "baseline_test_s": 1713.0,
+        "candidate_test_s": 1229.0,
+        "duration_ratio": 1.4,
+        "test_ratio": 1.39
+      },
+      "warm": {
+        "baseline_duration_s": 1102.0,
+        "candidate_duration_s": 604.0,
+        "baseline_queue_s": 2.0,
+        "candidate_queue_s": 0.0,
+        "baseline_test_s": 1000.0,
+        "candidate_test_s": 548.0,
+        "duration_ratio": 1.82,
+        "test_ratio": 1.82
+      }
+    },
+    {
+      "job": "go-race-shard (shard 2/8)",
+      "baseline": "github-ubuntu-latest",
+      "candidate": "groundbox-8vcpu",
+      "same_size": false,
+      "note": "8 vCPU / 32.9 GB vs GitHub 4 vCPU / ~16 GB",
+      "cold": {
+        "baseline_duration_s": 1858.0,
+        "candidate_duration_s": 943.0,
+        "baseline_queue_s": 2.0,
+        "candidate_queue_s": 4.0,
+        "baseline_test_s": 1713.0,
+        "candidate_test_s": 910.0,
+        "duration_ratio": 1.97,
+        "test_ratio": 1.88
+      },
+      "warm": {
+        "baseline_duration_s": 1102.0,
+        "candidate_duration_s": 596.0,
+        "baseline_queue_s": 2.0,
+        "candidate_queue_s": 5.0,
+        "baseline_test_s": 1000.0,
+        "candidate_test_s": 535.0,
+        "duration_ratio": 1.85,
+        "test_ratio": 1.87
+      }
+    },
+    {
+      "job": "go-peer-darwin",
+      "baseline": "github-macos-latest",
+      "candidate": "groundbox-macos",
+      "same_size": false,
+      "note": "Groundbox is 12 CPU / 12 GB M6; GitHub was 3 CPU / 7.5 GB M1 (cold) and 5 CPU / 14 GB M2 Pro (warm)",
+      "cold": {
+        "baseline_duration_s": 239.0,
+        "candidate_duration_s": 66.0,
+        "baseline_queue_s": 994.0,
+        "candidate_queue_s": 19.0,
+        "baseline_test_s": 107.0,
+        "candidate_test_s": 20.0,
+        "duration_ratio": 3.62,
+        "test_ratio": 5.35
+      },
+      "warm": {
+        "baseline_duration_s": 43.0,
+        "candidate_duration_s": 56.0,
+        "baseline_queue_s": 835.0,
+        "candidate_queue_s": 177.0,
+        "baseline_test_s": 1.0,
+        "candidate_test_s": 17.0,
+        "duration_ratio": 0.77,
+        "test_ratio": 0.06
+      }
+    }
+  ],
+  "pr_url": "https://github.com/Ground-box/benchmarks/pull/new/bench/compozy"
+}

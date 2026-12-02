@@ -1,0 +1,756 @@
+{
+  "run_number_in_series": 2,
+  "run_id": 46995265054,
+  "url": "https://github.com/Ground-box/benchmarks/actions/runs/46995265054",
+  "event": "push",
+  "head_sha": "9d2811dbe81cf9a88f9e4ae8f6069a45c08ef575",
+  "head_branch": "bench/compozy",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-02T23:30:37Z",
+  "updated_at": "2026-12-02T23:49:03Z",
+  "run_started_at": "2026-12-02T23:30:37Z",
+  "jobs": [
+    {
+      "id": 143872818537,
+      "name": "groundbox-macos",
+      "labels": [
+        "groundbox-macos"
+      ],
+      "runner_name": "gbx-macos-6hchouy41g",
+      "runner_group_name": "default",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T23:30:37Z",
+      "started_at": "2026-12-02T23:33:34Z",
+      "completed_at": "2026-12-02T23:34:30Z",
+      "queue_s": 177.0,
+      "duration_s": 56.0,
+      "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46995265054/job/143872818537",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:33:35Z",
+          "completed_at": "2026-12-02T23:33:36Z",
+          "duration_s": 1.0
+        },
+        {
+          "number": 2,
+          "name": "Set up runner",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:33:36Z",
+          "completed_at": "2026-12-02T23:33:36Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 3,
+          "name": "Runner info",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:33:36Z",
+          "completed_at": "2026-12-02T23:33:36Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 4,
+          "name": "Checkout project",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:33:36Z",
+          "completed_at": "2026-12-02T23:33:51Z",
+          "duration_s": 15.0
+        },
+        {
+          "number": 5,
+          "name": "Set up Go",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:33:51Z",
+          "completed_at": "2026-12-02T23:34:05Z",
+          "duration_s": 14.0
+        },
+        {
+          "number": 6,
+          "name": "Verify Darwin hosted MCP peer identity",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:34:05Z",
+          "completed_at": "2026-12-02T23:34:22Z",
+          "duration_s": 17.0
+        },
+        {
+          "number": 7,
+          "name": "Run ./.github/actions/report-flakes",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:34:22Z",
+          "completed_at": "2026-12-02T23:34:26Z",
+          "duration_s": 4.0
+        },
+        {
+          "number": 13,
+          "name": "Post Set up Go",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:34:26Z",
+          "completed_at": "2026-12-02T23:34:26Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 14,
+          "name": "Post Checkout project",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:34:26Z",
+          "completed_at": "2026-12-02T23:34:26Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 15,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:34:26Z",
+          "completed_at": "2026-12-02T23:34:27Z",
+          "duration_s": 1.0
+        }
+      ],
+      "machine": {
+        "cpu": "Apple M6 (Virtual)",
+        "nproc": 12,
+        "mem_gb": 12.0,
+        "os": "macOS 26.6.2 (25G83)",
+        "kernel": "25.6.0",
+        "host": "Groundbox",
+        "setup_layer": null,
+        "caches": {
+          "gomod": "hit",
+          "gobuild": "miss (lookup for macOS-ARM64-gobuild-1.27.3-go-peer-darwin-groundbox-macos-v2- did not restore the cold key, unlike GitHub macOS)"
+        }
+      },
+      "test_s": 17.0,
+      "setup_go_s": 14.0,
+      "acpmock_s": null,
+      "zsh_s": null
+    },
+    {
+      "id": 143872818715,
+      "name": "groundbox-4vcpu",
+      "labels": [
+        "groundbox-4vcpu"
+      ],
+      "runner_name": "gbx-4vcpu-1jr134e5ch",
+      "runner_group_name": "default",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T23:30:38Z",
+      "started_at": "2026-12-02T23:30:38Z",
+      "completed_at": "2026-12-02T23:40:42Z",
+      "queue_s": 0.0,
+      "duration_s": 604.0,
+      "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46995265054/job/143872818715",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:30:39Z",
+          "completed_at": "2026-12-02T23:30:39Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 2,
+          "name": "Set up runner",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:30:39Z",
+          "completed_at": "2026-12-02T23:30:45Z",
+          "duration_s": 6.0
+        },
+        {
+          "number": 3,
+          "name": "Runner info",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:30:45Z",
+          "completed_at": "2026-12-02T23:30:45Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 4,
+          "name": "Checkout project",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:30:45Z",
+          "completed_at": "2026-12-02T23:30:59Z",
+          "duration_s": 14.0
+        },
+        {
+          "number": 5,
+          "name": "Set up Go",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:30:59Z",
+          "completed_at": "2026-12-02T23:31:24Z",
+          "duration_s": 25.0
+        },
+        {
+          "number": 6,
+          "name": "Build ACP mock fixture driver",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:31:24Z",
+          "completed_at": "2026-12-02T23:31:25Z",
+          "duration_s": 1.0
+        },
+        {
+          "number": 7,
+          "name": "Set up Bun for codegen contract tests",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:31:25Z",
+          "completed_at": "2026-12-02T23:31:28Z",
+          "duration_s": 3.0
+        },
+        {
+          "number": 8,
+          "name": "Install zsh for terminal contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:31:28Z",
+          "completed_at": "2026-12-02T23:31:31Z",
+          "duration_s": 3.0
+        },
+        {
+          "number": 9,
+          "name": "Run Go runtime verification",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:31:31Z",
+          "completed_at": "2026-12-02T23:40:39Z",
+          "duration_s": 548.0
+        },
+        {
+          "number": 10,
+          "name": "Run ./.github/actions/report-flakes",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:40:39Z",
+          "completed_at": "2026-12-02T23:40:40Z",
+          "duration_s": 1.0
+        },
+        {
+          "number": 17,
+          "name": "Post Set up Bun for codegen contract tests",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:40:40Z",
+          "completed_at": "2026-12-02T23:40:40Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 18,
+          "name": "Post Set up Go",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:40:40Z",
+          "completed_at": "2026-12-02T23:40:40Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 19,
+          "name": "Post Checkout project",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:40:40Z",
+          "completed_at": "2026-12-02T23:40:40Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 20,
+          "name": "Complete runner",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:40:40Z",
+          "completed_at": "2026-12-02T23:40:40Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 21,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:40:40Z",
+          "completed_at": "2026-12-02T23:40:40Z",
+          "duration_s": 0.0
+        }
+      ],
+      "machine": {
+        "cpu": "AMD EPYC",
+        "nproc": 4,
+        "mem_gb": 16.4,
+        "os": "Ubuntu 24.04.5 LTS",
+        "kernel": "6.18.63",
+        "host": "Groundbox",
+        "setup_layer": "restored gbx-setup-29d3548f1c4bc4d3aa722120d27b0e5510a9ea4f (4.39 GB unpacked in 6096 ms)",
+        "caches": {
+          "gomod": "miss",
+          "gobuild": "hit (restore-key from run 1)",
+          "bun": "partial hit (bun tool cache; workspace bun.lock cache miss)"
+        }
+      },
+      "test_s": 548.0,
+      "setup_go_s": 25.0,
+      "acpmock_s": 1.0,
+      "zsh_s": 3.0
+    },
+    {
+      "id": 143872818842,
+      "name": "github-macos-latest",
+      "labels": [
+        "macos-latest"
+      ],
+      "runner_name": "GitHub Actions 1000001018",
+      "runner_group_name": "GitHub Actions",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T23:30:38Z",
+      "started_at": "2026-12-02T23:44:33Z",
+      "completed_at": "2026-12-02T23:45:16Z",
+      "queue_s": 835.0,
+      "duration_s": 43.0,
+      "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46995265054/job/143872818842",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:44:33Z",
+          "completed_at": "2026-12-02T23:44:34Z",
+          "duration_s": 1.0
+        },
+        {
+          "number": 2,
+          "name": "Runner info",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:44:34Z",
+          "completed_at": "2026-12-02T23:44:34Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 3,
+          "name": "Checkout project",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:44:34Z",
+          "completed_at": "2026-12-02T23:44:48Z",
+          "duration_s": 14.0
+        },
+        {
+          "number": 4,
+          "name": "Set up Go",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:44:48Z",
+          "completed_at": "2026-12-02T23:45:10Z",
+          "duration_s": 22.0
+        },
+        {
+          "number": 5,
+          "name": "Verify Darwin hosted MCP peer identity",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:45:10Z",
+          "completed_at": "2026-12-02T23:45:11Z",
+          "duration_s": 1.0
+        },
+        {
+          "number": 6,
+          "name": "Run ./.github/actions/report-flakes",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:45:11Z",
+          "completed_at": "2026-12-02T23:45:13Z",
+          "duration_s": 2.0
+        },
+        {
+          "number": 11,
+          "name": "Post Set up Go",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:45:13Z",
+          "completed_at": "2026-12-02T23:45:13Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 12,
+          "name": "Post Checkout project",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:45:13Z",
+          "completed_at": "2026-12-02T23:45:13Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:45:14Z",
+          "completed_at": "2026-12-02T23:45:14Z",
+          "duration_s": 0.0
+        }
+      ],
+      "machine": {
+        "cpu": "Apple M2 Pro (Virtual)",
+        "nproc": 5,
+        "mem_gb": 14.0,
+        "os": "macOS 26.7.2",
+        "kernel": "25.6.0",
+        "host": "GitHub",
+        "setup_layer": null,
+        "caches": {
+          "gomod": "hit",
+          "gobuild": "hit (restore-key from run 1)"
+        }
+      },
+      "test_s": 1.0,
+      "setup_go_s": 22.0,
+      "acpmock_s": null,
+      "zsh_s": null
+    },
+    {
+      "id": 143872818955,
+      "name": "groundbox-8vcpu",
+      "labels": [
+        "groundbox-8vcpu"
+      ],
+      "runner_name": "gbx-8vcpu-od4ptyrwqr",
+      "runner_group_name": "default",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T23:30:38Z",
+      "started_at": "2026-12-02T23:30:43Z",
+      "completed_at": "2026-12-02T23:40:39Z",
+      "queue_s": 5.0,
+      "duration_s": 596.0,
+      "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46995265054/job/143872818955",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:30:43Z",
+          "completed_at": "2026-12-02T23:30:43Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 2,
+          "name": "Set up runner",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:30:43Z",
+          "completed_at": "2026-12-02T23:30:52Z",
+          "duration_s": 9.0
+        },
+        {
+          "number": 3,
+          "name": "Runner info",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:30:52Z",
+          "completed_at": "2026-12-02T23:30:52Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 4,
+          "name": "Checkout project",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:30:52Z",
+          "completed_at": "2026-12-02T23:31:08Z",
+          "duration_s": 16.0
+        },
+        {
+          "number": 5,
+          "name": "Set up Go",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:31:08Z",
+          "completed_at": "2026-12-02T23:31:32Z",
+          "duration_s": 24.0
+        },
+        {
+          "number": 6,
+          "name": "Build ACP mock fixture driver",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:31:32Z",
+          "completed_at": "2026-12-02T23:31:34Z",
+          "duration_s": 2.0
+        },
+        {
+          "number": 7,
+          "name": "Set up Bun for codegen contract tests",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:31:34Z",
+          "completed_at": "2026-12-02T23:31:37Z",
+          "duration_s": 3.0
+        },
+        {
+          "number": 8,
+          "name": "Install zsh for terminal contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:31:37Z",
+          "completed_at": "2026-12-02T23:31:40Z",
+          "duration_s": 3.0
+        },
+        {
+          "number": 9,
+          "name": "Run Go runtime verification",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:31:40Z",
+          "completed_at": "2026-12-02T23:40:35Z",
+          "duration_s": 535.0
+        },
+        {
+          "number": 10,
+          "name": "Run ./.github/actions/report-flakes",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:40:35Z",
+          "completed_at": "2026-12-02T23:40:37Z",
+          "duration_s": 2.0
+        },
+        {
+          "number": 17,
+          "name": "Post Set up Bun for codegen contract tests",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:40:37Z",
+          "completed_at": "2026-12-02T23:40:37Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 18,
+          "name": "Post Set up Go",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:40:37Z",
+          "completed_at": "2026-12-02T23:40:37Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 19,
+          "name": "Post Checkout project",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:40:37Z",
+          "completed_at": "2026-12-02T23:40:37Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 20,
+          "name": "Complete runner",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:40:37Z",
+          "completed_at": "2026-12-02T23:40:37Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 21,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:40:37Z",
+          "completed_at": "2026-12-02T23:40:37Z",
+          "duration_s": 0.0
+        }
+      ],
+      "machine": {
+        "cpu": "AMD EPYC",
+        "nproc": 8,
+        "mem_gb": 32.9,
+        "os": "Ubuntu 24.04.5 LTS",
+        "kernel": "6.18.63",
+        "host": "Groundbox",
+        "setup_layer": "none yet for this repo and branch (the cancelled first attempt's layer was consumed by the cold 8vcpu job and not re-saved here)",
+        "caches": {
+          "gomod": "miss",
+          "gobuild": "hit (restore-key from run 1)",
+          "bun": "partial hit (bun tool cache; workspace bun.lock cache miss)"
+        }
+      },
+      "test_s": 535.0,
+      "setup_go_s": 24.0,
+      "acpmock_s": 2.0,
+      "zsh_s": 3.0
+    },
+    {
+      "id": 143872819008,
+      "name": "github-ubuntu-latest",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_name": "GitHub Actions 1000001015",
+      "runner_group_name": "GitHub Actions",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T23:30:38Z",
+      "started_at": "2026-12-02T23:30:40Z",
+      "completed_at": "2026-12-02T23:49:02Z",
+      "queue_s": 2.0,
+      "duration_s": 1102.0,
+      "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46995265054/job/143872819008",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:30:41Z",
+          "completed_at": "2026-12-02T23:30:43Z",
+          "duration_s": 2.0
+        },
+        {
+          "number": 2,
+          "name": "Runner info",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:30:43Z",
+          "completed_at": "2026-12-02T23:30:44Z",
+          "duration_s": 1.0
+        },
+        {
+          "number": 3,
+          "name": "Checkout project",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:30:44Z",
+          "completed_at": "2026-12-02T23:30:59Z",
+          "duration_s": 15.0
+        },
+        {
+          "number": 4,
+          "name": "Set up Go",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:30:59Z",
+          "completed_at": "2026-12-02T23:31:28Z",
+          "duration_s": 29.0
+        },
+        {
+          "number": 5,
+          "name": "Build ACP mock fixture driver",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:31:28Z",
+          "completed_at": "2026-12-02T23:31:35Z",
+          "duration_s": 7.0
+        },
+        {
+          "number": 6,
+          "name": "Set up Bun for codegen contract tests",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:31:35Z",
+          "completed_at": "2026-12-02T23:31:52Z",
+          "duration_s": 17.0
+        },
+        {
+          "number": 7,
+          "name": "Install zsh for terminal contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:31:52Z",
+          "completed_at": "2026-12-02T23:32:17Z",
+          "duration_s": 25.0
+        },
+        {
+          "number": 8,
+          "name": "Run Go runtime verification",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:32:17Z",
+          "completed_at": "2026-12-02T23:48:57Z",
+          "duration_s": 1000.0
+        },
+        {
+          "number": 9,
+          "name": "Run ./.github/actions/report-flakes",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:48:57Z",
+          "completed_at": "2026-12-02T23:48:59Z",
+          "duration_s": 2.0
+        },
+        {
+          "number": 16,
+          "name": "Post Set up Bun for codegen contract tests",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:48:59Z",
+          "completed_at": "2026-12-02T23:48:59Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 17,
+          "name": "Post Set up Go",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:48:59Z",
+          "completed_at": "2026-12-02T23:48:59Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 18,
+          "name": "Post Checkout project",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:48:59Z",
+          "completed_at": "2026-12-02T23:48:59Z",
+          "duration_s": 0.0
+        },
+        {
+          "number": 19,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T23:48:59Z",
+          "completed_at": "2026-12-02T23:48:59Z",
+          "duration_s": 0.0
+        }
+      ],
+      "machine": {
+        "cpu": "Intel Xeon 6975P-C",
+        "nproc": 4,
+        "mem_gb": 16.1,
+        "os": "Ubuntu 26.04.1 LTS",
+        "kernel": "7.0.0-1018-aws",
+        "host": "AWS",
+        "setup_layer": null,
+        "caches": {
+          "gomod": "miss",
+          "gobuild": "hit (restore-key from run 1)",
+          "bun": "partial hit (bun tool cache; workspace bun.lock cache miss)"
+        }
+      },
+      "test_s": 1000.0,
+      "setup_go_s": 29.0,
+      "acpmock_s": 7.0,
+      "zsh_s": 25.0
+    }
+  ]
+}
