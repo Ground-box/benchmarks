@@ -1,4 +1,29 @@
-# CI runner benchmark
+<p align="center">
+  <a href="https://groundbox.dev/benchmark?utm_source=github&utm_medium=readme&utm_campaign=benchmarks">
+    <img alt="Groundbox" src="https://groundbox.dev/brand/mark.svg" width="64" height="64">
+  </a>
+</p>
+
+<h1 align="center">CI runner benchmark</h1>
+
+<p align="center">
+  The same GitHub Actions jobs from 10 open-source projects, run on Groundbox and on GitHub-hosted runners.<br>
+  Every raw timing, and the harness to rerun it yourself.
+</p>
+
+<p align="center">
+  <img alt="Warm cache: 2.4x faster" src="https://img.shields.io/badge/warm%20cache-2.4%C3%97%20faster-e27d4e">
+  <img alt="Cold cache: 2.1x faster" src="https://img.shields.io/badge/cold%20cache-2.1%C3%97%20faster-23211f">
+  <a href="results/raw"><img alt="243 runs" src="https://img.shields.io/badge/runs-243-d2cdc6"></a>
+</p>
+
+<p align="center">
+  <a href="https://groundbox.dev/benchmark?utm_source=github&utm_medium=readme&utm_campaign=benchmarks">Results page</a> ·
+  <a href="https://app.groundbox.dev/signup?utm_source=github&utm_medium=readme&utm_campaign=benchmarks">Get a free account</a> ·
+  <a href="https://groundbox.dev?utm_source=github&utm_medium=readme&utm_campaign=benchmarks">groundbox.dev</a>
+</p>
+
+---
 
 The same GitHub Actions jobs, run on Groundbox runners and on GitHub-hosted runners, and timed from the GitHub API. This repository holds the workflows, the harness that starts and records the runs, and every raw result.
 
@@ -6,6 +31,29 @@ The same GitHub Actions jobs, run on Groundbox runners and on GitHub-hosted runn
 - Raw data, one file per run: [results/raw](results/raw)
 
 Groundbox ran this benchmark on its own service. Read the method, and rerun it if you doubt a number.
+
+## The result
+
+`groundbox-2vcpu` against GitHub's `ubuntu-latest`, 2 vCPUs each, median job time per project (series `2026-11-16`):
+
+| Project | GitHub, warm | Groundbox, warm | GitHub, cold | Groundbox, cold |
+| --- | --- | --- | --- | --- |
+| Vue core | 2m 31s | 1m 03s | 2m 38s | 1m 08s |
+| react.dev | 2m 53s | 58s | 3m 32s | 1m 24s |
+| pytest | 3m 31s | 1m 31s | 3m 27s | 1m 40s |
+| ripgrep | 58s | 23s | 1m 35s | 45s |
+| GitHub CLI | 2m 08s | 52s | 4m 59s | 2m 30s |
+| Spring PetClinic | 2m 00s | 48s | 2m 17s | 1m 05s |
+| Example Voting App | 31s | 11s | 1m 37s | 36s |
+| {fmt} | 28s | 1m 04s* | 3m 29s | 1m 17s |
+| Jekyll | 1m 29s | 50s | 2m 14s | 1m 11s |
+| Excalidraw | 10m 52s | 5m 09s | 9m 53s | 5m 57s |
+
+Across the ten projects, the median speed-up was **2.4× with a warm cache** and **2.1× with a cold cache**. Each cell is a median of 5 warm or 3 cold runs; the fastest and slowest runs are in [results/summary.md](results/summary.md).
+
+\* {fmt} warm on Groundbox was slower because of a cache bug, since fixed. Measured again after the fix: 7 s on Groundbox against 29 s on GitHub. See [Limits](#limits). The 2.4× median above counts the slower, pre-fix number.
+
+Want this on your own CI? Install the Groundbox GitHub App and change `runs-on: ubuntu-latest` to `runs-on: groundbox-2vcpu`. Free: 3,000 CI minutes a month, no card. [Start here](https://groundbox.dev/docs/ci?utm_source=github&utm_medium=readme&utm_campaign=benchmarks).
 
 ## What is compared
 
@@ -91,3 +139,13 @@ You need Node 20 or later, the GitHub CLI (`gh`) logged in, and a GitHub reposit
 To move a project to a newer commit, change it in `projects.json` and in the project's workflow file. To add a project, add a workflow with the same two inputs (`runner` and `tag`) and the same `run-name`, and list it in `projects.json`.
 
 If your numbers differ from ours, open an issue and attach your `results/raw` files.
+
+## About Groundbox
+
+[Groundbox](https://groundbox.dev?utm_source=github&utm_medium=readme&utm_campaign=benchmarks) runs CI for GitHub Actions and GitLab CI at 70% less than GitHub runners, billed by the second, and Linux sandboxes for coding agents, on one API key and one bill.
+
+| | |
+|---|---|
+| [skills](https://github.com/Ground-box/skills) | `ci-tuneup`: an agent skill that makes your GitHub Actions faster and cheaper |
+| [setup-build](https://github.com/Ground-box/setup-build) | GitHub Action: Docker builds on a Groundbox builder with a layer cache kept per project |
+| [groundbox-integrations](https://github.com/Ground-box/groundbox-integrations) | Groundbox sandboxes for OpenCode, Mastra, Pydantic AI, the OpenAI Agents SDK and more |
