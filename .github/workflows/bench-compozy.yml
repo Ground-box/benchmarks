@@ -14,14 +14,15 @@ run-name: "bench-compozy | ${{ github.event_name }} | ${{ github.sha }}"
 # (TURBO_TEAM / TURBO_REMOTE_CACHE_SIGNATURE_KEY, unused by these jobs) and
 # the gotestsum timing artifact upload. No secrets are used.
 #
-# Cache protocol: the push run (run 1, cold) saves the Go caches like a
-# compozy main push does; workflow_dispatch runs restore them, like a
-# compozy pull request does.
+# Cache protocol: run 1 (cold, commit message has [cold]) saves the Go caches
+# like a compozy main push does; runs 2-3 restore them, like a compozy pull
+# request does. Runs are started by pushes to bench/compozy (the token used
+# here cannot call workflow_dispatch).
 
 on:
   push:
     branches: [bench/compozy]
-    paths: [.github/workflows/bench-compozy.yml]
+    paths: [.github/workflows/bench-compozy.yml, bench-runs/compozy.txt]
   workflow_dispatch:
 
 permissions:
@@ -33,7 +34,8 @@ env:
   CGO_ENABLED: 0
   GO_VERSION: "1.27.3"
   COMPOZY_GO_TEST_JSONFILE_DIR: /tmp/gotest-json
-  SAVE_CACHE: ${{ github.event_name == 'push' }}
+  # Only the cold run (commit message contains [cold]) saves Go caches.
+  SAVE_CACHE: ${{ contains(github.event.head_commit.message, '[cold]') }}
 
 defaults:
   run:
@@ -80,7 +82,7 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           install-gotestsum: "true"
-          cache-key-suffix: -1-${{ matrix.name }}
+          cache-key-suffix: -1-${{ matrix.name }}-v2
           save-cache: ${{ env.SAVE_CACHE }}
 
       - name: Build ACP mock fixture driver
@@ -99,8 +101,15 @@ jobs:
 
       - name: Install zsh for terminal contracts
         run: |
-          test -f /etc/apt/sources.list.d/ubuntu.sources
-          apt_sources=(-o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          # compozy's step requires the deb822 ubuntu.sources file (present on
+          # GitHub's image). The Groundbox image keeps its Ubuntu sources in
+          # sources.list instead, so fall back to the default apt sources there.
+          if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then
+            apt_sources=(-o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          else
+            echo "bench-info no /etc/apt/sources.list.d/ubuntu.sources; using default apt sources"
+            apt_sources=()
+          fi
           bash .github/scripts/apt-mirror-fallback.sh
           sudo apt-get "${apt_sources[@]}" update
           sudo apt-get "${apt_sources[@]}" install --no-install-recommends --yes zsh
@@ -153,7 +162,7 @@ jobs:
         with:
           install-gotestsum: "true"
           go-version: ${{ env.GO_VERSION }}
-          cache-key-suffix: -${{ matrix.name }}
+          cache-key-suffix: -${{ matrix.name }}-v2
           save-cache: ${{ env.SAVE_CACHE }}
 
       - name: Verify Darwin hosted MCP peer identity
