@@ -1,0 +1,133 @@
+name: bench-rawmakase
+run-name: "rawmakase | ${{ inputs.tag }} | ${{ github.sha }}"
+
+# Benchmark of pch/rawmakase's own CI jobs on GitHub-hosted runners vs Groundbox
+# runners. Same steps on every runner; only `runs-on` changes. Zero secrets.
+#
+# - linux: the steps of rawmakase's ci.yml `check-arm64` job ("Test on aarch64",
+#   the Ubuntu Rust job), run on x86_64 Ubuntu, plus the workspace clippy from
+#   its lint job: apt deps, `cargo clippy --workspace --all-targets`, build the
+#   extension programs, workspace tests and doctests.
+# - macos: rawmakase's ci.yml `check-macos` job ("Test on macOS", macos-15)
+#   step for step: clippy, build, workspace tests and doctests, iOS checks.
+#
+# The only change to the cache steps: Swatinem/rust-cache is allowed to save on
+# this branch (upstream saves only on main), so runs 2+ are warm.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Free text to find this run (e.g. run-1-cold)
+        required: false
+        default: manual
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: pch/rawmakase
+  PROJECT_REF: 7523abea727db10ef09515df6f941fb2d3a157d9
+  CARGO_TERM_COLOR: always
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  linux:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-ubuntu-latest
+            runner: ubuntu-latest
+          - name: groundbox-4vcpu
+            runner: groundbox-4vcpu
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+      - name: Checkout project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libvulkan1 libxkbcommon-dev libwayland-dev
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy
+          rustup default stable
+          rustc --version | sed 's/^/bench-info /'
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Clippy (workspace)
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Test
+        run: |
+          cargo build --locked -p rawmakase-mcp -p rawmakase-midi -p rawmakase-ai-masks
+          cargo test --locked --workspace --lib --bins --tests
+          cargo test --locked --workspace --doc
+
+  macos:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-macos-15
+            runner: macos-15
+          - name: groundbox-macos
+            runner: groundbox-macos
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info cpu=$(sysctl -n machdep.cpu.brand_string)"
+          echo "bench-info ncpu=$(sysctl -n hw.ncpu)"
+          echo "bench-info mem_bytes=$(sysctl -n hw.memsize)"
+          sw_vers | sed 's/^/bench-info /'
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+          xcodebuild -version 2>&1 | sed 's/^/bench-info /' || true
+      - name: Checkout project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy
+          rustup default stable
+          rustc --version | sed 's/^/bench-info /'
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Clippy (workspace)
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Test
+        run: |
+          cargo build --locked -p rawmakase-mcp -p rawmakase-midi -p rawmakase-ai-masks
+          cargo test --locked --workspace --lib --bins --tests
+          cargo test --locked --workspace --doc
+      - name: The library for iOS
+        run: |
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+          for target in aarch64-apple-ios aarch64-apple-ios-sim; do
+            cargo check --locked --target "$target" -p rawmakase-core --all-targets
+            cargo check --locked --target "$target" -p rawmakase-core --all-targets --no-default-features
+            cargo check --locked --target "$target" -p rawmakase-core --all-targets --features gpu-metal,ai-denoise
+            cargo check --locked --target "$target" -p rawmakase-denoise
+            cargo check --locked --target "$target" -p rawmakase-catalog -p rawmakase-selection -p rawmakase-install
+          done
