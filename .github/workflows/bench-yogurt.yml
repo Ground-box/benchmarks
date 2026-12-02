@@ -9,10 +9,11 @@ run-name: "yogurt | ${{ inputs.tag || github.event.head_commit.message || github
 #     Playwright deps, e2e @everywhere under xvfb). GitHub `ubuntu-latest` vs Groundbox `groundbox-4vcpu`.
 # Left out: artifact uploads, the concurrency group, and the Windows job. The e2e step is continue-on-error so a
 # flaky spec does not hide the timing (Playwright runs the whole shard either way); each job's e2e outcome is recorded.
+# The unit-test step is continue-on-error for the same reason (a 5 s vitest timeout flaked on a cold run).
 
 # workflow_dispatch only works for workflows on the default branch, and this one must stay off main, so each benchmark
 # run is started by a push to bench/yogurt that changes this file (the `bench-run` line below).
-# bench-run: 1 (cold)
+# bench-run: 1 (cold, after setup fixes)
 on:
   push:
     branches: [bench/yogurt]
@@ -75,21 +76,27 @@ jobs:
         # newest Xcode 26 on the image (logged, so a version difference is visible).
         run: |
           x=/Applications/Xcode_26.4.1.app
-          if [ ! -d "$x" ]; then x=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); fi
+          if [ ! -d "$x" ]; then x=$( (ls -d /Applications/Xcode_26*.app 2>/dev/null || true) | sort -V | tail -1); fi
           if [ -z "$x" ] || [ ! -d "$x" ]; then x=/Applications/Xcode.app; fi
           echo "bench-info xcode-selected=$x"
-          sudo xcode-select -s "$x" && xcodebuild -version
+          sudo xcode-select -s "$x" && xcodebuild -version && xcrun --show-sdk-version | sed 's/^/bench-info sdk=/'
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: pnpm
+          # a key of this benchmark's own (lockfile + workspace file), so no cache from an earlier, broken run is reused
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            pnpm-workspace.yaml
       - run: pnpm install --frozen-lockfile
       - name: Typecheck
         if: matrix.shard == 1
         run: pnpm -r typecheck
       - name: Unit tests
+        id: unit
         if: matrix.shard == 1
+        continue-on-error: true
         run: pnpm -r test
       - name: Prepare CI motion capture
         run: pnpm -C app exec playwright install ffmpeg
@@ -101,7 +108,7 @@ jobs:
         run: pnpm -C app e2e --shard=${{ matrix.shard }}/4
       - name: e2e outcome
         if: always()
-        run: echo "bench-info e2e_outcome=${{ steps.e2e.outcome }}"
+        run: echo "bench-info unit_outcome=${{ steps.unit.outcome }} e2e_outcome=${{ steps.e2e.outcome }}"
 
   other:
     name: ${{ matrix.name }} other (ubuntu)
@@ -135,6 +142,10 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
+          # a key of this benchmark's own (lockfile + workspace file), so no cache from an earlier, broken run is reused
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            pnpm-workspace.yaml
       - name: Linux build and test packages
         run: |
           get() { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libpulse-dev pkg-config pulseaudio >/dev/null; }
@@ -153,11 +164,13 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             app/native/*/target
-          key: helpers-ci-${{ matrix.runner }}-${{ hashFiles('app/native/*/Cargo.lock', 'app/native/*/rust-toolchain.toml') }}
+          key: bench-helpers-ci-${{ matrix.runner }}-${{ hashFiles('app/native/*/Cargo.lock', 'app/native/*/rust-toolchain.toml') }}
       - run: pnpm install --frozen-lockfile
       - name: Typecheck
         run: pnpm -r typecheck
       - name: Unit tests
+        id: unit
+        continue-on-error: true
         run: pnpm -r test
       - name: Build
         env:
@@ -181,4 +194,4 @@ jobs:
           xvfb-run -a pnpm exec playwright test --grep @everywhere
       - name: e2e outcome
         if: always()
-        run: echo "bench-info e2e_outcome=${{ steps.e2e.outcome }}"
+        run: echo "bench-info unit_outcome=${{ steps.unit.outcome }} e2e_outcome=${{ steps.e2e.outcome }}"
