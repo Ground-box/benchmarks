@@ -1,0 +1,75 @@
+name: bench-earendel-ci
+run-name: "earendel proposed ci | ${{ inputs.run_label || 'cold' }}"
+
+# The CI proposed for formray/earendel, run against its main: release build, the Rust SDK
+# tests, the Node suites and the Rust test build, on groundbox-macos.
+
+on:
+  push:
+    branches: [bench/earendel-linux]
+    paths: [.github/workflows/bench-earendel-ci.yml]
+  workflow_dispatch:
+    inputs:
+      run_label:
+        required: false
+        default: manual
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  host:
+    name: host (macOS)
+    runs-on: groundbox-macos
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: formray/earendel
+          ref: a7a76c23c4b8ced58a8fbd0c17e073b485f02344
+          persist-credentials: false
+      - name: Set up Rust
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: host
+      - name: Build (release)
+        working-directory: host
+        run: cargo build --release --locked
+      - name: Build tests (release, no run)
+        working-directory: host
+        run: cargo test --release --workspace --locked --no-run
+
+  web:
+    name: Node suites and Rust SDK (macOS)
+    runs-on: groundbox-macos
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: formray/earendel
+          ref: a7a76c23c4b8ced58a8fbd0c17e073b485f02344
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Node suites
+        shell: bash
+        run: |
+          fail=0
+          for t in tests/test_*.cjs; do
+            echo "::group::$t"
+            node "$t" || fail=1
+            echo "::endgroup::"
+          done
+          exit $fail
+      - name: Rust SDK tests
+        run: |
+          rustc --edition=2021 --test -o "$RUNNER_TEMP/sdk-tests" scripts/developer-support/earendel_macos.rs
+          "$RUNNER_TEMP/sdk-tests"
