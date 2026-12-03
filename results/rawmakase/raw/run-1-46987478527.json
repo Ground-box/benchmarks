@@ -1,0 +1,569 @@
+{
+ "run": {
+  "id": 46987478527,
+  "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46987478527",
+  "event": "push",
+  "display_title": "rawmakase | push | run-1-cold | c8d4f9caf12f183c6fadab49bd23054e91aa98e8",
+  "head_sha": "c8d4f9caf12f183c6fadab49bd23054e91aa98e8",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-02T22:41:23Z",
+  "updated_at": "2026-12-02T23:26:56Z"
+ },
+ "jobs": [
+  {
+   "id": 143845060810,
+   "run_id": 46987478527,
+   "workflow_name": "rawmakase | push | run-1-cold | c8d4f9caf12f183c6fadab49bd23054e91aa98e8",
+   "head_branch": "bench/rawmakase",
+   "run_url": "https://api.github.com/repos/Ground-box/benchmarks/actions/runs/46987478527",
+   "run_attempt": 1,
+   "node_id": "CR_kwDOVw8LGc8AAAAhfdVwyg",
+   "head_sha": "c8d4f9caf12f183c6fadab49bd23054e91aa98e8",
+   "url": "https://api.github.com/repos/Ground-box/benchmarks/actions/jobs/143845060810",
+   "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46987478527/job/143845060810",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-02T22:41:24Z",
+   "started_at": "2026-12-02T22:41:27Z",
+   "completed_at": "2026-12-02T23:26:56Z",
+   "name": "github-macos-15",
+   "steps": [
+    {
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 1,
+     "started_at": "2026-12-02T22:41:28Z",
+     "completed_at": "2026-12-02T22:41:29Z"
+    },
+    {
+     "name": "Runner info",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 2,
+     "started_at": "2026-12-02T22:41:29Z",
+     "completed_at": "2026-12-02T22:41:29Z"
+    },
+    {
+     "name": "Checkout project",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 3,
+     "started_at": "2026-12-02T22:41:29Z",
+     "completed_at": "2026-12-02T22:41:34Z"
+    },
+    {
+     "name": "Rust",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 4,
+     "started_at": "2026-12-02T22:41:34Z",
+     "completed_at": "2026-12-02T22:41:35Z"
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 5,
+     "started_at": "2026-12-02T22:41:35Z",
+     "completed_at": "2026-12-02T22:41:36Z"
+    },
+    {
+     "name": "Clippy (workspace)",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 6,
+     "started_at": "2026-12-02T22:41:36Z",
+     "completed_at": "2026-12-02T22:45:10Z"
+    },
+    {
+     "name": "Test",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 7,
+     "started_at": "2026-12-02T22:45:10Z",
+     "completed_at": "2026-12-02T23:20:37Z"
+    },
+    {
+     "name": "The library for iOS",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 8,
+     "started_at": "2026-12-02T23:20:37Z",
+     "completed_at": "2026-12-02T23:25:59Z"
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 15,
+     "started_at": "2026-12-02T23:25:59Z",
+     "completed_at": "2026-12-02T23:26:49Z"
+    },
+    {
+     "name": "Post Checkout project",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 16,
+     "started_at": "2026-12-02T23:26:49Z",
+     "completed_at": "2026-12-02T23:26:51Z"
+    },
+    {
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 17,
+     "started_at": "2026-12-02T23:26:51Z",
+     "completed_at": "2026-12-02T23:26:53Z"
+    }
+   ],
+   "check_run_url": "https://api.github.com/repos/Ground-box/benchmarks/check-runs/143845060810",
+   "labels": [
+    "macos-15"
+   ],
+   "runner_id": 1000000987,
+   "runner_name": "GitHub Actions 1000000987",
+   "runner_group_id": 0,
+   "runner_group_name": "GitHub Actions"
+  },
+  {
+   "id": 143845061296,
+   "run_id": 46987478527,
+   "workflow_name": "rawmakase | push | run-1-cold | c8d4f9caf12f183c6fadab49bd23054e91aa98e8",
+   "head_branch": "bench/rawmakase",
+   "run_url": "https://api.github.com/repos/Ground-box/benchmarks/actions/runs/46987478527",
+   "run_attempt": 1,
+   "node_id": "CR_kwDOVw8LGc8AAAAhfdVysA",
+   "head_sha": "c8d4f9caf12f183c6fadab49bd23054e91aa98e8",
+   "url": "https://api.github.com/repos/Ground-box/benchmarks/actions/jobs/143845061296",
+   "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46987478527/job/143845061296",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-02T22:41:24Z",
+   "started_at": "2026-12-02T22:41:31Z",
+   "completed_at": "2026-12-02T23:11:11Z",
+   "name": "github-ubuntu-latest",
+   "steps": [
+    {
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 1,
+     "started_at": "2026-12-02T22:41:32Z",
+     "completed_at": "2026-12-02T22:41:34Z"
+    },
+    {
+     "name": "Runner info",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 2,
+     "started_at": "2026-12-02T22:41:34Z",
+     "completed_at": "2026-12-02T22:41:34Z"
+    },
+    {
+     "name": "Checkout project",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 3,
+     "started_at": "2026-12-02T22:41:34Z",
+     "completed_at": "2026-12-02T22:41:37Z"
+    },
+    {
+     "name": "Install dependencies",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 4,
+     "started_at": "2026-12-02T22:41:37Z",
+     "completed_at": "2026-12-02T22:42:00Z"
+    },
+    {
+     "name": "Rust",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 5,
+     "started_at": "2026-12-02T22:42:00Z",
+     "completed_at": "2026-12-02T22:42:02Z"
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 6,
+     "started_at": "2026-12-02T22:42:02Z",
+     "completed_at": "2026-12-02T22:42:05Z"
+    },
+    {
+     "name": "Clippy (workspace)",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 7,
+     "started_at": "2026-12-02T22:42:05Z",
+     "completed_at": "2026-12-02T22:44:57Z"
+    },
+    {
+     "name": "Test",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 8,
+     "started_at": "2026-12-02T22:44:57Z",
+     "completed_at": "2026-12-02T23:10:49Z"
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 15,
+     "started_at": "2026-12-02T23:10:49Z",
+     "completed_at": "2026-12-02T23:11:08Z"
+    },
+    {
+     "name": "Post Checkout project",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 16,
+     "started_at": "2026-12-02T23:11:08Z",
+     "completed_at": "2026-12-02T23:11:08Z"
+    },
+    {
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 17,
+     "started_at": "2026-12-02T23:11:08Z",
+     "completed_at": "2026-12-02T23:11:08Z"
+    }
+   ],
+   "check_run_url": "https://api.github.com/repos/Ground-box/benchmarks/check-runs/143845061296",
+   "labels": [
+    "ubuntu-latest"
+   ],
+   "runner_id": 1000000988,
+   "runner_name": "GitHub Actions 1000000988",
+   "runner_group_id": 0,
+   "runner_group_name": "GitHub Actions"
+  },
+  {
+   "id": 143845061312,
+   "run_id": 46987478527,
+   "workflow_name": "rawmakase | push | run-1-cold | c8d4f9caf12f183c6fadab49bd23054e91aa98e8",
+   "head_branch": "bench/rawmakase",
+   "run_url": "https://api.github.com/repos/Ground-box/benchmarks/actions/runs/46987478527",
+   "run_attempt": 1,
+   "node_id": "CR_kwDOVw8LGc8AAAAhfdVywA",
+   "head_sha": "c8d4f9caf12f183c6fadab49bd23054e91aa98e8",
+   "url": "https://api.github.com/repos/Ground-box/benchmarks/actions/jobs/143845061312",
+   "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46987478527/job/143845061312",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-02T22:41:24Z",
+   "started_at": "2026-12-02T22:41:29Z",
+   "completed_at": "2026-12-02T22:53:31Z",
+   "name": "groundbox-4vcpu",
+   "steps": [
+    {
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 1,
+     "started_at": "2026-12-02T22:41:29Z",
+     "completed_at": "2026-12-02T22:41:30Z"
+    },
+    {
+     "name": "Set up runner",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 2,
+     "started_at": "2026-12-02T22:41:30Z",
+     "completed_at": "2026-12-02T22:41:31Z"
+    },
+    {
+     "name": "Runner info",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 3,
+     "started_at": "2026-12-02T22:41:31Z",
+     "completed_at": "2026-12-02T22:41:31Z"
+    },
+    {
+     "name": "Checkout project",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 4,
+     "started_at": "2026-12-02T22:41:31Z",
+     "completed_at": "2026-12-02T22:41:34Z"
+    },
+    {
+     "name": "Install dependencies",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 5,
+     "started_at": "2026-12-02T22:41:34Z",
+     "completed_at": "2026-12-02T22:41:37Z"
+    },
+    {
+     "name": "Rust",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 6,
+     "started_at": "2026-12-02T22:41:37Z",
+     "completed_at": "2026-12-02T22:41:38Z"
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 7,
+     "started_at": "2026-12-02T22:41:38Z",
+     "completed_at": "2026-12-02T22:41:38Z"
+    },
+    {
+     "name": "Clippy (workspace)",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 8,
+     "started_at": "2026-12-02T22:41:38Z",
+     "completed_at": "2026-12-02T22:42:49Z"
+    },
+    {
+     "name": "Test",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 9,
+     "started_at": "2026-12-02T22:42:49Z",
+     "completed_at": "2026-12-02T22:53:20Z"
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 16,
+     "started_at": "2026-12-02T22:53:20Z",
+     "completed_at": "2026-12-02T22:53:29Z"
+    },
+    {
+     "name": "Post Checkout project",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 17,
+     "started_at": "2026-12-02T22:53:29Z",
+     "completed_at": "2026-12-02T22:53:29Z"
+    },
+    {
+     "name": "Complete runner",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 18,
+     "started_at": "2026-12-02T22:53:29Z",
+     "completed_at": "2026-12-02T22:53:29Z"
+    },
+    {
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 19,
+     "started_at": "2026-12-02T22:53:29Z",
+     "completed_at": "2026-12-02T22:53:29Z"
+    }
+   ],
+   "check_run_url": "https://api.github.com/repos/Ground-box/benchmarks/check-runs/143845061312",
+   "labels": [
+    "groundbox-4vcpu"
+   ],
+   "runner_id": 18397,
+   "runner_name": "gbx-4vcpu-en2toonx7m",
+   "runner_group_id": 1,
+   "runner_group_name": "default"
+  },
+  {
+   "id": 143845061451,
+   "run_id": 46987478527,
+   "workflow_name": "rawmakase | push | run-1-cold | c8d4f9caf12f183c6fadab49bd23054e91aa98e8",
+   "head_branch": "bench/rawmakase",
+   "run_url": "https://api.github.com/repos/Ground-box/benchmarks/actions/runs/46987478527",
+   "run_attempt": 1,
+   "node_id": "CR_kwDOVw8LGc8AAAAhfdVzSw",
+   "head_sha": "c8d4f9caf12f183c6fadab49bd23054e91aa98e8",
+   "url": "https://api.github.com/repos/Ground-box/benchmarks/actions/jobs/143845061451",
+   "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46987478527/job/143845061451",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-02T22:41:24Z",
+   "started_at": "2026-12-02T22:41:43Z",
+   "completed_at": "2026-12-02T22:50:39Z",
+   "name": "groundbox-macos",
+   "steps": [
+    {
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 1,
+     "started_at": "2026-12-02T22:41:44Z",
+     "completed_at": "2026-12-02T22:41:46Z"
+    },
+    {
+     "name": "Set up runner",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 2,
+     "started_at": "2026-12-02T22:41:46Z",
+     "completed_at": "2026-12-02T22:41:46Z"
+    },
+    {
+     "name": "Runner info",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 3,
+     "started_at": "2026-12-02T22:41:46Z",
+     "completed_at": "2026-12-02T22:41:47Z"
+    },
+    {
+     "name": "Checkout project",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 4,
+     "started_at": "2026-12-02T22:41:47Z",
+     "completed_at": "2026-12-02T22:41:52Z"
+    },
+    {
+     "name": "Rust",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 5,
+     "started_at": "2026-12-02T22:41:52Z",
+     "completed_at": "2026-12-02T22:41:53Z"
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 6,
+     "started_at": "2026-12-02T22:41:53Z",
+     "completed_at": "2026-12-02T22:41:53Z"
+    },
+    {
+     "name": "Clippy (workspace)",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 7,
+     "started_at": "2026-12-02T22:41:53Z",
+     "completed_at": "2026-12-02T22:42:36Z"
+    },
+    {
+     "name": "Test",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 8,
+     "started_at": "2026-12-02T22:42:36Z",
+     "completed_at": "2026-12-02T22:48:54Z"
+    },
+    {
+     "name": "The library for iOS",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 9,
+     "started_at": "2026-12-02T22:48:54Z",
+     "completed_at": "2026-12-02T22:50:17Z"
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 17,
+     "started_at": "2026-12-02T22:50:17Z",
+     "completed_at": "2026-12-02T22:50:34Z"
+    },
+    {
+     "name": "Post Checkout project",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 18,
+     "started_at": "2026-12-02T22:50:34Z",
+     "completed_at": "2026-12-02T22:50:34Z"
+    },
+    {
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 19,
+     "started_at": "2026-12-02T22:50:34Z",
+     "completed_at": "2026-12-02T22:50:36Z"
+    }
+   ],
+   "check_run_url": "https://api.github.com/repos/Ground-box/benchmarks/check-runs/143845061451",
+   "labels": [
+    "groundbox-macos"
+   ],
+   "runner_id": 18396,
+   "runner_name": "gbx-macos-nlwr5baczv",
+   "runner_group_id": 1,
+   "runner_group_name": "default"
+  }
+ ],
+ "bench_info": {
+  "github-macos-15": {
+   "machine": {
+    "cpu": "Apple M1 (Virtual)",
+    "ncpu": "3",
+    "mem_bytes": "7516192768",
+    "ProductName": "macOS",
+    "ProductVersion": "15.8.2",
+    "BuildVersion": "24H232",
+    "arch": "arm64",
+    "kernel": "24.6.0",
+    "xcode": "Xcode 16.4",
+    "xcode_build": "Build version 16F6",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+   },
+   "rust_cache": "cache miss",
+   "groundbox_setup_layer_log": [],
+   "cache_msgs": []
+  },
+  "github-ubuntu-latest": {
+   "machine": {
+    "nproc": "4",
+    "mem_kb": "16366632",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "arch": "x86_64",
+    "kernel": "7.0.0-1020-azure",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+   },
+   "rust_cache": "cache miss",
+   "groundbox_setup_layer_log": [],
+   "cache_msgs": []
+  },
+  "groundbox-4vcpu": {
+   "machine": {
+    "nproc": "4",
+    "mem_kb": "16400124",
+    "cpu": "AMD EPYC",
+    "arch": "x86_64",
+    "kernel": "6.18.63",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+   },
+   "rust_cache": "cache miss",
+   "groundbox_setup_layer_log": [
+    "2026-12-02T22:41:31.6309891Z Groundbox setup layer: none yet for this repo and branch; this job's setup will be kept for the next"
+   ],
+   "cache_msgs": []
+  },
+  "groundbox-macos": {
+   "machine": {
+    "cpu": "Apple M6 (Virtual)",
+    "ncpu": "12",
+    "mem_bytes": "12884901888",
+    "ProductName": "macOS",
+    "ProductVersion": "26.6.2",
+    "BuildVersion": "25G83",
+    "arch": "arm64",
+    "kernel": "25.6.0",
+    "xcode": "Xcode 27.2",
+    "xcode_build": "Build version 27B52",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+   },
+   "rust_cache": "cache miss",
+   "groundbox_setup_layer_log": [],
+   "cache_msgs": []
+  }
+ }
+}
