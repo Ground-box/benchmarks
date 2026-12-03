@@ -1,0 +1,717 @@
+{
+ "project_repo": "ModernRelay/omnigraph",
+ "project_commit": "95c83e81c8792d665db852b23106231fea2156f4",
+ "project_commit_url": "https://github.com/ModernRelay/omnigraph/commit/95c83e81c8792d665db852b23106231fea2156f4",
+ "workflow": ".github/workflows/bench-omnigraph.yml",
+ "branch": "bench/omnigraph",
+ "units": "seconds; exec = job started_at -> completed_at (GitHub Actions jobs API); queue = created_at -> started_at",
+ "runs": [
+  {
+   "n": 1,
+   "kind": "cold",
+   "id": 47040516267,
+   "url": "https://github.com/Ground-box/benchmarks/actions/runs/47040516267"
+  },
+  {
+   "n": 2,
+   "kind": "warm",
+   "id": 47050576687,
+   "url": "https://github.com/Ground-box/benchmarks/actions/runs/47050576687"
+  }
+ ],
+ "jobs": [
+  {
+   "run": 1,
+   "kind": "cold",
+   "run_id": 47040516267,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47040516267",
+   "job": "groundbox-macos-6vcpu",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47040516267/job/144027404667",
+   "runner_labels": [
+    "groundbox-macos-6vcpu"
+   ],
+   "runner_name": "gbx-macos-f36p0q2hvg",
+   "conclusion": "success",
+   "created_at": "2026-12-03T05:09:38Z",
+   "started_at": "2026-12-03T05:09:58Z",
+   "completed_at": "2026-12-03T05:26:29Z",
+   "queue_s": 20,
+   "exec_s": 991,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 3
+    },
+    {
+     "name": "Set up runner",
+     "seconds": 0
+    },
+    {
+     "name": "Runner info",
+     "seconds": 1
+    },
+    {
+     "name": "Checkout source",
+     "seconds": 5
+    },
+    {
+     "name": "Install macOS dependencies",
+     "seconds": 3
+    },
+    {
+     "name": "Install Rust stable",
+     "seconds": 1
+    },
+    {
+     "name": "Cache Rust build data",
+     "seconds": 7
+    },
+    {
+     "name": "Build release binaries",
+     "seconds": 941
+    },
+    {
+     "name": "Package Unix release archive",
+     "seconds": 11
+    },
+    {
+     "name": "Smoke packaged Unix binaries",
+     "seconds": 1
+    },
+    {
+     "name": "Post Cache Rust build data",
+     "seconds": 13
+    },
+    {
+     "name": "Post Checkout source",
+     "seconds": 1
+    },
+    {
+     "name": "Complete job",
+     "seconds": 1
+    }
+   ],
+   "bench_info": [
+    "bench-info job=groundbox-macos-6vcpu runner=groundbox-macos-6vcpu",
+    "bench-info cpu=Apple M6 (Virtual)",
+    "bench-info ncpu=6",
+    "bench-info mem_bytes=7516192768",
+    "bench-info ProductName:\t\tmacOS",
+    "bench-info ProductVersion:\t\t26.6.2",
+    "bench-info BuildVersion:\t\t25G83",
+    "bench-info arch=arm64 kernel=25.6.0",
+    "bench-info Xcode 27.2",
+    "bench-info Build version 27B52",
+    "bench-info rustc 1.97.1 (8bab26f4f 2026-07-14)"
+   ],
+   "cache": [
+    "No cache found."
+   ],
+   "tests": []
+  },
+  {
+   "run": 1,
+   "kind": "cold",
+   "run_id": 47040516267,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47040516267",
+   "job": "groundbox-4vcpu",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47040516267/job/144027404950",
+   "runner_labels": [
+    "groundbox-4vcpu"
+   ],
+   "runner_name": "gbx-4vcpu-yh0bnx9uvr",
+   "conclusion": "success",
+   "created_at": "2026-12-03T05:09:38Z",
+   "started_at": "2026-12-03T05:09:43Z",
+   "completed_at": "2026-12-03T05:37:16Z",
+   "queue_s": 5,
+   "exec_s": 1653,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 0
+    },
+    {
+     "name": "Set up runner",
+     "seconds": 2
+    },
+    {
+     "name": "Runner info",
+     "seconds": 0
+    },
+    {
+     "name": "Checkout source",
+     "seconds": 2
+    },
+    {
+     "name": "Install Linux dependencies",
+     "seconds": 4
+    },
+    {
+     "name": "Install Rust stable",
+     "seconds": 0
+    },
+    {
+     "name": "Cache Rust build data",
+     "seconds": 6
+    },
+    {
+     "name": "Build release binaries",
+     "seconds": 1611
+    },
+    {
+     "name": "Package Unix release archive",
+     "seconds": 17
+    },
+    {
+     "name": "Smoke packaged Unix binaries",
+     "seconds": 2
+    },
+    {
+     "name": "Post Cache Rust build data",
+     "seconds": 7
+    },
+    {
+     "name": "Post Checkout source",
+     "seconds": 0
+    },
+    {
+     "name": "Complete runner",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ],
+   "bench_info": [
+    "bench-info job=groundbox-4vcpu runner=groundbox-4vcpu",
+    "bench-info nproc=4",
+    "bench-info mem_kb=16400120",
+    "bench-info cpu=AMD EPYC",
+    "bench-info arch=x86_64 kernel=6.18.63",
+    "bench-info os=Ubuntu 24.04.5 LTS",
+    "bench-info rustc 1.97.1 (8bab26f4f 2026-07-14)"
+   ],
+   "cache": [
+    "Groundbox setup layer: none yet for this repo and branch; this job's setup will be kept for the next",
+    "No cache found."
+   ],
+   "tests": []
+  },
+  {
+   "run": 1,
+   "kind": "cold",
+   "run_id": 47040516267,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47040516267",
+   "job": "github-macos-15",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47040516267/job/144027404963",
+   "runner_labels": [
+    "macos-15"
+   ],
+   "runner_name": "GitHub Actions 1000001038",
+   "conclusion": "success",
+   "created_at": "2026-12-03T05:09:38Z",
+   "started_at": "2026-12-03T05:09:41Z",
+   "completed_at": "2026-12-03T06:23:35Z",
+   "queue_s": 3,
+   "exec_s": 4434,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 2
+    },
+    {
+     "name": "Runner info",
+     "seconds": 1
+    },
+    {
+     "name": "Checkout source",
+     "seconds": 5
+    },
+    {
+     "name": "Install macOS dependencies",
+     "seconds": 10
+    },
+    {
+     "name": "Install Rust stable",
+     "seconds": 15
+    },
+    {
+     "name": "Cache Rust build data",
+     "seconds": 11
+    },
+    {
+     "name": "Build release binaries",
+     "seconds": 4314
+    },
+    {
+     "name": "Package Unix release archive",
+     "seconds": 23
+    },
+    {
+     "name": "Smoke packaged Unix binaries",
+     "seconds": 2
+    },
+    {
+     "name": "Post Cache Rust build data",
+     "seconds": 45
+    },
+    {
+     "name": "Post Checkout source",
+     "seconds": 1
+    },
+    {
+     "name": "Complete job",
+     "seconds": 2
+    }
+   ],
+   "bench_info": [
+    "bench-info job=github-macos-15 runner=macos-15",
+    "bench-info cpu=Apple M1 (Virtual)",
+    "bench-info ncpu=3",
+    "bench-info mem_bytes=7516192768",
+    "bench-info ProductName:\t\tmacOS",
+    "bench-info ProductVersion:\t\t15.8.2",
+    "bench-info BuildVersion:\t\t24H232",
+    "bench-info arch=arm64 kernel=24.6.0",
+    "bench-info Xcode 16.4",
+    "bench-info Build version 16F6",
+    "bench-info rustc 1.97.1 (8bab26f4f 2026-07-14)"
+   ],
+   "cache": [
+    "No cache found."
+   ],
+   "tests": []
+  },
+  {
+   "run": 1,
+   "kind": "cold",
+   "run_id": 47040516267,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47040516267",
+   "job": "github-ubuntu-24.04",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47040516267/job/144027405140",
+   "runner_labels": [
+    "ubuntu-24.04"
+   ],
+   "runner_name": "GitHub Actions 1000001039",
+   "conclusion": "success",
+   "created_at": "2026-12-03T05:09:38Z",
+   "started_at": "2026-12-03T05:09:40Z",
+   "completed_at": "2026-12-03T06:07:40Z",
+   "queue_s": 2,
+   "exec_s": 3480,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 1
+    },
+    {
+     "name": "Runner info",
+     "seconds": 0
+    },
+    {
+     "name": "Checkout source",
+     "seconds": 4
+    },
+    {
+     "name": "Install Linux dependencies",
+     "seconds": 10
+    },
+    {
+     "name": "Install Rust stable",
+     "seconds": 9
+    },
+    {
+     "name": "Cache Rust build data",
+     "seconds": 10
+    },
+    {
+     "name": "Build release binaries",
+     "seconds": 3386
+    },
+    {
+     "name": "Package Unix release archive",
+     "seconds": 33
+    },
+    {
+     "name": "Smoke packaged Unix binaries",
+     "seconds": 4
+    },
+    {
+     "name": "Post Cache Rust build data",
+     "seconds": 20
+    },
+    {
+     "name": "Post Checkout source",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ],
+   "bench_info": [
+    "bench-info job=github-ubuntu-24.04 runner=ubuntu-24.04",
+    "bench-info nproc=4",
+    "bench-info mem_kb=16367500",
+    "bench-info cpu=AMD EPYC 7763 64-Core Processor",
+    "bench-info arch=x86_64 kernel=7.0.0-1020-azure",
+    "bench-info os=Ubuntu 24.04.5 LTS",
+    "bench-info rustc 1.97.1 (8bab26f4f 2026-07-14)"
+   ],
+   "cache": [
+    "No cache found."
+   ],
+   "tests": []
+  },
+  {
+   "run": 2,
+   "kind": "warm",
+   "run_id": 47050576687,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47050576687",
+   "job": "github-ubuntu-24.04",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47050576687/job/144061242116",
+   "runner_labels": [
+    "ubuntu-24.04"
+   ],
+   "runner_name": "GitHub Actions 1000001041",
+   "conclusion": "success",
+   "created_at": "2026-12-03T06:30:47Z",
+   "started_at": "2026-12-03T06:30:49Z",
+   "completed_at": "2026-12-03T07:05:20Z",
+   "queue_s": 2,
+   "exec_s": 2071,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 3
+    },
+    {
+     "name": "Runner info",
+     "seconds": 1
+    },
+    {
+     "name": "Checkout source",
+     "seconds": 6
+    },
+    {
+     "name": "Install Linux dependencies",
+     "seconds": 29
+    },
+    {
+     "name": "Install Rust stable",
+     "seconds": 5
+    },
+    {
+     "name": "Cache Rust build data",
+     "seconds": 36
+    },
+    {
+     "name": "Build release binaries",
+     "seconds": 1957
+    },
+    {
+     "name": "Package Unix release archive",
+     "seconds": 26
+    },
+    {
+     "name": "Smoke packaged Unix binaries",
+     "seconds": 3
+    },
+    {
+     "name": "Post Cache Rust build data",
+     "seconds": 1
+    },
+    {
+     "name": "Post Checkout source",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ],
+   "bench_info": [
+    "bench-info job=github-ubuntu-24.04 runner=ubuntu-24.04",
+    "bench-info nproc=4",
+    "bench-info mem_kb=16078392",
+    "bench-info cpu=Intel(R) Xeon(R) 6975P-C",
+    "bench-info arch=x86_64 kernel=7.0.0-1018-aws",
+    "bench-info os=Ubuntu 24.04.5 LTS",
+    "bench-info rustc 1.97.1 (8bab26f4f 2026-07-14)"
+   ],
+   "cache": [
+    "Cache hit for: v0-rust-release-github-ubuntu-24.04-linux-Linux-x64-85e07a21-5c7bea71",
+    "Restored from cache key \"v0-rust-release-github-ubuntu-24.04-linux-Linux-x64-85e07a21-5c7bea71\" full match: true."
+   ],
+   "tests": []
+  },
+  {
+   "run": 2,
+   "kind": "warm",
+   "run_id": 47050576687,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47050576687",
+   "job": "groundbox-macos-6vcpu",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47050576687/job/144061242244",
+   "runner_labels": [
+    "groundbox-macos-6vcpu"
+   ],
+   "runner_name": "gbx-macos-nqtuzkgmhg",
+   "conclusion": "success",
+   "created_at": "2026-12-03T06:30:47Z",
+   "started_at": "2026-12-03T06:31:07Z",
+   "completed_at": "2026-12-03T06:47:45Z",
+   "queue_s": 20,
+   "exec_s": 998,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 2
+    },
+    {
+     "name": "Set up runner",
+     "seconds": 0
+    },
+    {
+     "name": "Runner info",
+     "seconds": 2
+    },
+    {
+     "name": "Checkout source",
+     "seconds": 4
+    },
+    {
+     "name": "Install macOS dependencies",
+     "seconds": 4
+    },
+    {
+     "name": "Install Rust stable",
+     "seconds": 1
+    },
+    {
+     "name": "Cache Rust build data",
+     "seconds": 5
+    },
+    {
+     "name": "Build release binaries",
+     "seconds": 949
+    },
+    {
+     "name": "Package Unix release archive",
+     "seconds": 12
+    },
+    {
+     "name": "Smoke packaged Unix binaries",
+     "seconds": 0
+    },
+    {
+     "name": "Post Cache Rust build data",
+     "seconds": 13
+    },
+    {
+     "name": "Post Checkout source",
+     "seconds": 2
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ],
+   "bench_info": [
+    "bench-info job=groundbox-macos-6vcpu runner=groundbox-macos-6vcpu",
+    "bench-info cpu=Apple M6 (Virtual)",
+    "bench-info ncpu=6",
+    "bench-info mem_bytes=7516192768",
+    "bench-info ProductName:\t\tmacOS",
+    "bench-info ProductVersion:\t\t26.6.2",
+    "bench-info BuildVersion:\t\t25G83",
+    "bench-info arch=arm64 kernel=25.6.0",
+    "bench-info Xcode 27.2",
+    "bench-info Build version 27B52",
+    "bench-info rustc 1.97.1 (8bab26f4f 2026-07-14)"
+   ],
+   "cache": [
+    "No cache found."
+   ],
+   "tests": []
+  },
+  {
+   "run": 2,
+   "kind": "warm",
+   "run_id": 47050576687,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47050576687",
+   "job": "github-macos-15",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47050576687/job/144061242372",
+   "runner_labels": [
+    "macos-15"
+   ],
+   "runner_name": "GitHub Actions 1000001040",
+   "conclusion": "success",
+   "created_at": "2026-12-03T06:30:47Z",
+   "started_at": "2026-12-03T06:30:52Z",
+   "completed_at": "2026-12-03T07:51:48Z",
+   "queue_s": 5,
+   "exec_s": 4856,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 3
+    },
+    {
+     "name": "Runner info",
+     "seconds": 1
+    },
+    {
+     "name": "Checkout source",
+     "seconds": 6
+    },
+    {
+     "name": "Install macOS dependencies",
+     "seconds": 16
+    },
+    {
+     "name": "Install Rust stable",
+     "seconds": 2
+    },
+    {
+     "name": "Cache Rust build data",
+     "seconds": 47
+    },
+    {
+     "name": "Build release binaries",
+     "seconds": 4740
+    },
+    {
+     "name": "Package Unix release archive",
+     "seconds": 31
+    },
+    {
+     "name": "Smoke packaged Unix binaries",
+     "seconds": 2
+    },
+    {
+     "name": "Post Cache Rust build data",
+     "seconds": 1
+    },
+    {
+     "name": "Post Checkout source",
+     "seconds": 1
+    },
+    {
+     "name": "Complete job",
+     "seconds": 3
+    }
+   ],
+   "bench_info": [
+    "bench-info job=github-macos-15 runner=macos-15",
+    "bench-info cpu=Apple M1 (Virtual)",
+    "bench-info ncpu=3",
+    "bench-info mem_bytes=7516192768",
+    "bench-info ProductName:\t\tmacOS",
+    "bench-info ProductVersion:\t\t15.8.2",
+    "bench-info BuildVersion:\t\t24H232",
+    "bench-info arch=arm64 kernel=24.6.0",
+    "bench-info Xcode 16.4",
+    "bench-info Build version 16F6",
+    "bench-info rustc 1.97.1 (8bab26f4f 2026-07-14)"
+   ],
+   "cache": [
+    "Cache hit for: v0-rust-release-github-macos-15-macos-Darwin-arm64-433364f0-5c7bea71",
+    "Restored from cache key \"v0-rust-release-github-macos-15-macos-Darwin-arm64-433364f0-5c7bea71\" full match: true."
+   ],
+   "tests": []
+  },
+  {
+   "run": 2,
+   "kind": "warm",
+   "run_id": 47050576687,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47050576687",
+   "job": "groundbox-4vcpu",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47050576687/job/144061242374",
+   "runner_labels": [
+    "groundbox-4vcpu"
+   ],
+   "runner_name": "gbx-4vcpu-61skz8lusi",
+   "conclusion": "success",
+   "created_at": "2026-12-03T06:30:47Z",
+   "started_at": "2026-12-03T06:30:51Z",
+   "completed_at": "2026-12-03T06:54:06Z",
+   "queue_s": 4,
+   "exec_s": 1395,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 0
+    },
+    {
+     "name": "Set up runner",
+     "seconds": 10
+    },
+    {
+     "name": "Runner info",
+     "seconds": 0
+    },
+    {
+     "name": "Checkout source",
+     "seconds": 3
+    },
+    {
+     "name": "Install Linux dependencies",
+     "seconds": 4
+    },
+    {
+     "name": "Install Rust stable",
+     "seconds": 0
+    },
+    {
+     "name": "Cache Rust build data",
+     "seconds": 33
+    },
+    {
+     "name": "Build release binaries",
+     "seconds": 1314
+    },
+    {
+     "name": "Package Unix release archive",
+     "seconds": 23
+    },
+    {
+     "name": "Smoke packaged Unix binaries",
+     "seconds": 5
+    },
+    {
+     "name": "Post Cache Rust build data",
+     "seconds": 0
+    },
+    {
+     "name": "Post Checkout source",
+     "seconds": 0
+    },
+    {
+     "name": "Complete runner",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ],
+   "bench_info": [
+    "bench-info job=groundbox-4vcpu runner=groundbox-4vcpu",
+    "bench-info nproc=4",
+    "bench-info mem_kb=16400124",
+    "bench-info cpu=AMD EPYC",
+    "bench-info arch=x86_64 kernel=6.18.63",
+    "bench-info os=Ubuntu 24.04.5 LTS",
+    "bench-info rustc 1.97.1 (8bab26f4f 2026-07-14)"
+   ],
+   "cache": [
+    "Groundbox setup layer: restored gbx-setup-d83ff12b12528ac7707a2004ef2ae71529f55a89 (1017491535 bytes unpacked) in 9761 ms",
+    "Cache hit for: v0-rust-release-groundbox-4vcpu-linux-Linux-x64-85e07a21-5c7bea71",
+    "Restored from cache key \"v0-rust-release-groundbox-4vcpu-linux-Linux-x64-85e07a21-5c7bea71\" full match: true."
+   ],
+   "tests": []
+  }
+ ]
+}

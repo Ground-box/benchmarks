@@ -1,0 +1,819 @@
+{
+ "run": {
+  "id": 47040516267,
+  "name": "omnigraph | push | run-1-cold | c6886ea5eac55e5e4ea74534502cab38bd50b50a",
+  "node_id": "WFR_kwLOVw8LGc8AAAAK89VQqw",
+  "head_branch": "bench/omnigraph",
+  "head_sha": "c6886ea5eac55e5e4ea74534502cab38bd50b50a",
+  "path": ".github/workflows/bench-omnigraph.yml",
+  "display_title": "omnigraph | push | run-1-cold | c6886ea5eac55e5e4ea74534502cab38bd50b50a",
+  "run_number": 1,
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "workflow_id": 439189739,
+  "check_suite_id": 127222104180,
+  "check_suite_node_id": "CS_kwDOVw8LGc8AAAAdnwdAdA",
+  "url": "https://api.github.com/repos/Ground-box/benchmarks/actions/runs/47040516267",
+  "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47040516267",
+  "pull_requests": [],
+  "created_at": "2026-12-03T05:09:38Z",
+  "updated_at": "2026-12-03T06:23:35Z",
+  "actor": {
+   "login": "Ktryberceo",
+   "id": 107091310,
+   "node_id": "U_kgDOBmIVbg",
+   "avatar_url": "https://avatars.githubusercontent.com/u/107091310?v=4",
+   "gravatar_id": "",
+   "url": "https://api.github.com/users/Ktryberceo",
+   "html_url": "https://github.com/Ktryberceo",
+   "followers_url": "https://api.github.com/users/Ktryberceo/followers",
+   "following_url": "https://api.github.com/users/Ktryberceo/following{/other_user}",
+   "gists_url": "https://api.github.com/users/Ktryberceo/gists{/gist_id}",
+   "starred_url": "https://api.github.com/users/Ktryberceo/starred{/owner}{/repo}",
+   "subscriptions_url": "https://api.github.com/users/Ktryberceo/subscriptions",
+   "organizations_url": "https://api.github.com/users/Ktryberceo/orgs",
+   "repos_url": "https://api.github.com/users/Ktryberceo/repos",
+   "events_url": "https://api.github.com/users/Ktryberceo/events{/privacy}",
+   "received_events_url": "https://api.github.com/users/Ktryberceo/received_events",
+   "type": "User",
+   "user_view_type": "public",
+   "site_admin": false
+  },
+  "run_attempt": 1,
+  "referenced_workflows": [],
+  "run_started_at": "2026-12-03T05:09:38Z",
+  "triggering_actor": {
+   "login": "Ktryberceo",
+   "id": 107091310,
+   "node_id": "U_kgDOBmIVbg",
+   "avatar_url": "https://avatars.githubusercontent.com/u/107091310?v=4",
+   "gravatar_id": "",
+   "url": "https://api.github.com/users/Ktryberceo",
+   "html_url": "https://github.com/Ktryberceo",
+   "followers_url": "https://api.github.com/users/Ktryberceo/followers",
+   "following_url": "https://api.github.com/users/Ktryberceo/following{/other_user}",
+   "gists_url": "https://api.github.com/users/Ktryberceo/gists{/gist_id}",
+   "starred_url": "https://api.github.com/users/Ktryberceo/starred{/owner}{/repo}",
+   "subscriptions_url": "https://api.github.com/users/Ktryberceo/subscriptions",
+   "organizations_url": "https://api.github.com/users/Ktryberceo/orgs",
+   "repos_url": "https://api.github.com/users/Ktryberceo/repos",
+   "events_url": "https://api.github.com/users/Ktryberceo/events{/privacy}",
+   "received_events_url": "https://api.github.com/users/Ktryberceo/received_events",
+   "type": "User",
+   "user_view_type": "public",
+   "site_admin": false
+  },
+  "jobs_url": "https://api.github.com/repos/Ground-box/benchmarks/actions/runs/47040516267/jobs",
+  "logs_url": "https://api.github.com/repos/Ground-box/benchmarks/actions/runs/47040516267/logs",
+  "check_suite_url": "https://api.github.com/repos/Ground-box/benchmarks/check-suites/127222104180",
+  "artifacts_url": "https://api.github.com/repos/Ground-box/benchmarks/actions/runs/47040516267/artifacts",
+  "cancel_url": "https://api.github.com/repos/Ground-box/benchmarks/actions/runs/47040516267/cancel",
+  "rerun_url": "https://api.github.com/repos/Ground-box/benchmarks/actions/runs/47040516267/rerun",
+  "previous_attempt_url": null,
+  "workflow_url": "https://api.github.com/repos/Ground-box/benchmarks/actions/workflows/439189739",
+  "head_commit": {
+   "id": "c6886ea5eac55e5e4ea74534502cab38bd50b50a",
+   "tree_id": "d4f4da51d9010531590b2d8e7eb7f0880f3c6a53",
+   "message": "bench: omnigraph (ModernRelay/omnigraph@95c83e8) run 1 cold",
+   "timestamp": "2026-12-03T05:09:34Z",
+   "author": {
+    "name": "Kurtis Tryber",
+    "email": "kurtis@supersend.io"
+   },
+   "committer": {
+    "name": "Kurtis Tryber",
+    "email": "kurtis@supersend.io"
+   }
+  },
+  "repository": {
+   "id": 1460603673,
+   "node_id": "R_kgDOVw8LGQ",
+   "name": "benchmarks",
+   "full_name": "Ground-box/benchmarks",
+   "private": false,
+   "owner": {
+    "login": "Ground-box",
+    "id": 357409233,
+    "node_id": "O_kgDOFU2h0Q",
+    "avatar_url": "https://avatars.githubusercontent.com/u/357409233?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Ground-box",
+    "html_url": "https://github.com/Ground-box",
+    "followers_url": "https://api.github.com/users/Ground-box/followers",
+    "following_url": "https://api.github.com/users/Ground-box/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Ground-box/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Ground-box/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Ground-box/subscriptions",
+    "organizations_url": "https://api.github.com/users/Ground-box/orgs",
+    "repos_url": "https://api.github.com/users/Ground-box/repos",
+    "events_url": "https://api.github.com/users/Ground-box/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Ground-box/received_events",
+    "type": "Organization",
+    "user_view_type": "public",
+    "site_admin": false
+   },
+   "html_url": "https://github.com/Ground-box/benchmarks",
+   "description": "CI runner benchmark: Groundbox vs GitHub-hosted runners on 10 open-source projects. The harness, the workflows and every raw result.",
+   "fork": false,
+   "url": "https://api.github.com/repos/Ground-box/benchmarks",
+   "forks_url": "https://api.github.com/repos/Ground-box/benchmarks/forks",
+   "keys_url": "https://api.github.com/repos/Ground-box/benchmarks/keys{/key_id}",
+   "collaborators_url": "https://api.github.com/repos/Ground-box/benchmarks/collaborators{/collaborator}",
+   "teams_url": "https://api.github.com/repos/Ground-box/benchmarks/teams",
+   "hooks_url": "https://api.github.com/repos/Ground-box/benchmarks/hooks",
+   "issue_events_url": "https://api.github.com/repos/Ground-box/benchmarks/issues/events{/number}",
+   "events_url": "https://api.github.com/repos/Ground-box/benchmarks/events",
+   "assignees_url": "https://api.github.com/repos/Ground-box/benchmarks/assignees{/user}",
+   "branches_url": "https://api.github.com/repos/Ground-box/benchmarks/branches{/branch}",
+   "tags_url": "https://api.github.com/repos/Ground-box/benchmarks/tags",
+   "blobs_url": "https://api.github.com/repos/Ground-box/benchmarks/git/blobs{/sha}",
+   "git_tags_url": "https://api.github.com/repos/Ground-box/benchmarks/git/tags{/sha}",
+   "git_refs_url": "https://api.github.com/repos/Ground-box/benchmarks/git/refs{/sha}",
+   "trees_url": "https://api.github.com/repos/Ground-box/benchmarks/git/trees{/sha}",
+   "statuses_url": "https://api.github.com/repos/Ground-box/benchmarks/statuses/{sha}",
+   "languages_url": "https://api.github.com/repos/Ground-box/benchmarks/languages",
+   "stargazers_url": "https://api.github.com/repos/Ground-box/benchmarks/stargazers",
+   "contributors_url": "https://api.github.com/repos/Ground-box/benchmarks/contributors",
+   "subscribers_url": "https://api.github.com/repos/Ground-box/benchmarks/subscribers",
+   "subscription_url": "https://api.github.com/repos/Ground-box/benchmarks/subscription",
+   "commits_url": "https://api.github.com/repos/Ground-box/benchmarks/commits{/sha}",
+   "git_commits_url": "https://api.github.com/repos/Ground-box/benchmarks/git/commits{/sha}",
+   "comments_url": "https://api.github.com/repos/Ground-box/benchmarks/comments{/number}",
+   "issue_comment_url": "https://api.github.com/repos/Ground-box/benchmarks/issues/comments{/number}",
+   "contents_url": "https://api.github.com/repos/Ground-box/benchmarks/contents/{+path}",
+   "compare_url": "https://api.github.com/repos/Ground-box/benchmarks/compare/{base}...{head}",
+   "merges_url": "https://api.github.com/repos/Ground-box/benchmarks/merges",
+   "archive_url": "https://api.github.com/repos/Ground-box/benchmarks/{archive_format}{/ref}",
+   "downloads_url": "https://api.github.com/repos/Ground-box/benchmarks/downloads",
+   "issues_url": "https://api.github.com/repos/Ground-box/benchmarks/issues{/number}",
+   "pulls_url": "https://api.github.com/repos/Ground-box/benchmarks/pulls{/number}",
+   "milestones_url": "https://api.github.com/repos/Ground-box/benchmarks/milestones{/number}",
+   "notifications_url": "https://api.github.com/repos/Ground-box/benchmarks/notifications{?since,all,participating}",
+   "labels_url": "https://api.github.com/repos/Ground-box/benchmarks/labels{/name}",
+   "releases_url": "https://api.github.com/repos/Ground-box/benchmarks/releases{/id}",
+   "deployments_url": "https://api.github.com/repos/Ground-box/benchmarks/deployments"
+  },
+  "head_repository": {
+   "id": 1460603673,
+   "node_id": "R_kgDOVw8LGQ",
+   "name": "benchmarks",
+   "full_name": "Ground-box/benchmarks",
+   "private": false,
+   "owner": {
+    "login": "Ground-box",
+    "id": 357409233,
+    "node_id": "O_kgDOFU2h0Q",
+    "avatar_url": "https://avatars.githubusercontent.com/u/357409233?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Ground-box",
+    "html_url": "https://github.com/Ground-box",
+    "followers_url": "https://api.github.com/users/Ground-box/followers",
+    "following_url": "https://api.github.com/users/Ground-box/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Ground-box/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Ground-box/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Ground-box/subscriptions",
+    "organizations_url": "https://api.github.com/users/Ground-box/orgs",
+    "repos_url": "https://api.github.com/users/Ground-box/repos",
+    "events_url": "https://api.github.com/users/Ground-box/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Ground-box/received_events",
+    "type": "Organization",
+    "user_view_type": "public",
+    "site_admin": false
+   },
+   "html_url": "https://github.com/Ground-box/benchmarks",
+   "description": "CI runner benchmark: Groundbox vs GitHub-hosted runners on 10 open-source projects. The harness, the workflows and every raw result.",
+   "fork": false,
+   "url": "https://api.github.com/repos/Ground-box/benchmarks",
+   "forks_url": "https://api.github.com/repos/Ground-box/benchmarks/forks",
+   "keys_url": "https://api.github.com/repos/Ground-box/benchmarks/keys{/key_id}",
+   "collaborators_url": "https://api.github.com/repos/Ground-box/benchmarks/collaborators{/collaborator}",
+   "teams_url": "https://api.github.com/repos/Ground-box/benchmarks/teams",
+   "hooks_url": "https://api.github.com/repos/Ground-box/benchmarks/hooks",
+   "issue_events_url": "https://api.github.com/repos/Ground-box/benchmarks/issues/events{/number}",
+   "events_url": "https://api.github.com/repos/Ground-box/benchmarks/events",
+   "assignees_url": "https://api.github.com/repos/Ground-box/benchmarks/assignees{/user}",
+   "branches_url": "https://api.github.com/repos/Ground-box/benchmarks/branches{/branch}",
+   "tags_url": "https://api.github.com/repos/Ground-box/benchmarks/tags",
+   "blobs_url": "https://api.github.com/repos/Ground-box/benchmarks/git/blobs{/sha}",
+   "git_tags_url": "https://api.github.com/repos/Ground-box/benchmarks/git/tags{/sha}",
+   "git_refs_url": "https://api.github.com/repos/Ground-box/benchmarks/git/refs{/sha}",
+   "trees_url": "https://api.github.com/repos/Ground-box/benchmarks/git/trees{/sha}",
+   "statuses_url": "https://api.github.com/repos/Ground-box/benchmarks/statuses/{sha}",
+   "languages_url": "https://api.github.com/repos/Ground-box/benchmarks/languages",
+   "stargazers_url": "https://api.github.com/repos/Ground-box/benchmarks/stargazers",
+   "contributors_url": "https://api.github.com/repos/Ground-box/benchmarks/contributors",
+   "subscribers_url": "https://api.github.com/repos/Ground-box/benchmarks/subscribers",
+   "subscription_url": "https://api.github.com/repos/Ground-box/benchmarks/subscription",
+   "commits_url": "https://api.github.com/repos/Ground-box/benchmarks/commits{/sha}",
+   "git_commits_url": "https://api.github.com/repos/Ground-box/benchmarks/git/commits{/sha}",
+   "comments_url": "https://api.github.com/repos/Ground-box/benchmarks/comments{/number}",
+   "issue_comment_url": "https://api.github.com/repos/Ground-box/benchmarks/issues/comments{/number}",
+   "contents_url": "https://api.github.com/repos/Ground-box/benchmarks/contents/{+path}",
+   "compare_url": "https://api.github.com/repos/Ground-box/benchmarks/compare/{base}...{head}",
+   "merges_url": "https://api.github.com/repos/Ground-box/benchmarks/merges",
+   "archive_url": "https://api.github.com/repos/Ground-box/benchmarks/{archive_format}{/ref}",
+   "downloads_url": "https://api.github.com/repos/Ground-box/benchmarks/downloads",
+   "issues_url": "https://api.github.com/repos/Ground-box/benchmarks/issues{/number}",
+   "pulls_url": "https://api.github.com/repos/Ground-box/benchmarks/pulls{/number}",
+   "milestones_url": "https://api.github.com/repos/Ground-box/benchmarks/milestones{/number}",
+   "notifications_url": "https://api.github.com/repos/Ground-box/benchmarks/notifications{?since,all,participating}",
+   "labels_url": "https://api.github.com/repos/Ground-box/benchmarks/labels{/name}",
+   "releases_url": "https://api.github.com/repos/Ground-box/benchmarks/releases{/id}",
+   "deployments_url": "https://api.github.com/repos/Ground-box/benchmarks/deployments"
+  }
+ },
+ "jobs": [
+  {
+   "id": 144027404667,
+   "run_id": 47040516267,
+   "workflow_name": "omnigraph | push | run-1-cold | c6886ea5eac55e5e4ea74534502cab38bd50b50a",
+   "head_branch": "bench/omnigraph",
+   "run_url": "https://api.github.com/repos/Ground-box/benchmarks/actions/runs/47040516267",
+   "run_attempt": 1,
+   "node_id": "CR_kwDOVw8LGc8AAAAhiLPJew",
+   "head_sha": "c6886ea5eac55e5e4ea74534502cab38bd50b50a",
+   "url": "https://api.github.com/repos/Ground-box/benchmarks/actions/jobs/144027404667",
+   "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47040516267/job/144027404667",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-03T05:09:38Z",
+   "started_at": "2026-12-03T05:09:58Z",
+   "completed_at": "2026-12-03T05:26:29Z",
+   "name": "groundbox-macos-6vcpu",
+   "steps": [
+    {
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 1,
+     "started_at": "2026-12-03T05:09:59Z",
+     "completed_at": "2026-12-03T05:10:02Z"
+    },
+    {
+     "name": "Set up runner",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 2,
+     "started_at": "2026-12-03T05:10:02Z",
+     "completed_at": "2026-12-03T05:10:02Z"
+    },
+    {
+     "name": "Runner info",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 3,
+     "started_at": "2026-12-03T05:10:02Z",
+     "completed_at": "2026-12-03T05:10:03Z"
+    },
+    {
+     "name": "Checkout source",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 4,
+     "started_at": "2026-12-03T05:10:03Z",
+     "completed_at": "2026-12-03T05:10:08Z"
+    },
+    {
+     "name": "Install macOS dependencies",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 5,
+     "started_at": "2026-12-03T05:10:08Z",
+     "completed_at": "2026-12-03T05:10:11Z"
+    },
+    {
+     "name": "Install Rust stable",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 6,
+     "started_at": "2026-12-03T05:10:11Z",
+     "completed_at": "2026-12-03T05:10:12Z"
+    },
+    {
+     "name": "Cache Rust build data",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 7,
+     "started_at": "2026-12-03T05:10:12Z",
+     "completed_at": "2026-12-03T05:10:19Z"
+    },
+    {
+     "name": "Build release binaries",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 8,
+     "started_at": "2026-12-03T05:10:19Z",
+     "completed_at": "2026-12-03T05:26:00Z"
+    },
+    {
+     "name": "Package Unix release archive",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 9,
+     "started_at": "2026-12-03T05:26:00Z",
+     "completed_at": "2026-12-03T05:26:11Z"
+    },
+    {
+     "name": "Smoke packaged Unix binaries",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 10,
+     "started_at": "2026-12-03T05:26:11Z",
+     "completed_at": "2026-12-03T05:26:12Z"
+    },
+    {
+     "name": "Post Cache Rust build data",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 19,
+     "started_at": "2026-12-03T05:26:12Z",
+     "completed_at": "2026-12-03T05:26:25Z"
+    },
+    {
+     "name": "Post Checkout source",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 20,
+     "started_at": "2026-12-03T05:26:25Z",
+     "completed_at": "2026-12-03T05:26:26Z"
+    },
+    {
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 21,
+     "started_at": "2026-12-03T05:26:26Z",
+     "completed_at": "2026-12-03T05:26:27Z"
+    }
+   ],
+   "check_run_url": "https://api.github.com/repos/Ground-box/benchmarks/check-runs/144027404667",
+   "labels": [
+    "groundbox-macos-6vcpu"
+   ],
+   "runner_id": 18702,
+   "runner_name": "gbx-macos-f36p0q2hvg",
+   "runner_group_id": 1,
+   "runner_group_name": "default"
+  },
+  {
+   "id": 144027404950,
+   "run_id": 47040516267,
+   "workflow_name": "omnigraph | push | run-1-cold | c6886ea5eac55e5e4ea74534502cab38bd50b50a",
+   "head_branch": "bench/omnigraph",
+   "run_url": "https://api.github.com/repos/Ground-box/benchmarks/actions/runs/47040516267",
+   "run_attempt": 1,
+   "node_id": "CR_kwDOVw8LGc8AAAAhiLPKlg",
+   "head_sha": "c6886ea5eac55e5e4ea74534502cab38bd50b50a",
+   "url": "https://api.github.com/repos/Ground-box/benchmarks/actions/jobs/144027404950",
+   "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47040516267/job/144027404950",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-03T05:09:38Z",
+   "started_at": "2026-12-03T05:09:43Z",
+   "completed_at": "2026-12-03T05:37:16Z",
+   "name": "groundbox-4vcpu",
+   "steps": [
+    {
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 1,
+     "started_at": "2026-12-03T05:09:44Z",
+     "completed_at": "2026-12-03T05:09:44Z"
+    },
+    {
+     "name": "Set up runner",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 2,
+     "started_at": "2026-12-03T05:09:44Z",
+     "completed_at": "2026-12-03T05:09:46Z"
+    },
+    {
+     "name": "Runner info",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 3,
+     "started_at": "2026-12-03T05:09:46Z",
+     "completed_at": "2026-12-03T05:09:46Z"
+    },
+    {
+     "name": "Checkout source",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 4,
+     "started_at": "2026-12-03T05:09:46Z",
+     "completed_at": "2026-12-03T05:09:48Z"
+    },
+    {
+     "name": "Install Linux dependencies",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 5,
+     "started_at": "2026-12-03T05:09:48Z",
+     "completed_at": "2026-12-03T05:09:52Z"
+    },
+    {
+     "name": "Install Rust stable",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 6,
+     "started_at": "2026-12-03T05:09:52Z",
+     "completed_at": "2026-12-03T05:09:52Z"
+    },
+    {
+     "name": "Cache Rust build data",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 7,
+     "started_at": "2026-12-03T05:09:52Z",
+     "completed_at": "2026-12-03T05:09:58Z"
+    },
+    {
+     "name": "Build release binaries",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 8,
+     "started_at": "2026-12-03T05:09:58Z",
+     "completed_at": "2026-12-03T05:36:49Z"
+    },
+    {
+     "name": "Package Unix release archive",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 9,
+     "started_at": "2026-12-03T05:36:49Z",
+     "completed_at": "2026-12-03T05:37:06Z"
+    },
+    {
+     "name": "Smoke packaged Unix binaries",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 10,
+     "started_at": "2026-12-03T05:37:06Z",
+     "completed_at": "2026-12-03T05:37:08Z"
+    },
+    {
+     "name": "Post Cache Rust build data",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 18,
+     "started_at": "2026-12-03T05:37:08Z",
+     "completed_at": "2026-12-03T05:37:15Z"
+    },
+    {
+     "name": "Post Checkout source",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 19,
+     "started_at": "2026-12-03T05:37:15Z",
+     "completed_at": "2026-12-03T05:37:15Z"
+    },
+    {
+     "name": "Complete runner",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 20,
+     "started_at": "2026-12-03T05:37:15Z",
+     "completed_at": "2026-12-03T05:37:15Z"
+    },
+    {
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 21,
+     "started_at": "2026-12-03T05:37:15Z",
+     "completed_at": "2026-12-03T05:37:15Z"
+    }
+   ],
+   "check_run_url": "https://api.github.com/repos/Ground-box/benchmarks/check-runs/144027404950",
+   "labels": [
+    "groundbox-4vcpu"
+   ],
+   "runner_id": 18701,
+   "runner_name": "gbx-4vcpu-yh0bnx9uvr",
+   "runner_group_id": 1,
+   "runner_group_name": "default"
+  },
+  {
+   "id": 144027404963,
+   "run_id": 47040516267,
+   "workflow_name": "omnigraph | push | run-1-cold | c6886ea5eac55e5e4ea74534502cab38bd50b50a",
+   "head_branch": "bench/omnigraph",
+   "run_url": "https://api.github.com/repos/Ground-box/benchmarks/actions/runs/47040516267",
+   "run_attempt": 1,
+   "node_id": "CR_kwDOVw8LGc8AAAAhiLPKow",
+   "head_sha": "c6886ea5eac55e5e4ea74534502cab38bd50b50a",
+   "url": "https://api.github.com/repos/Ground-box/benchmarks/actions/jobs/144027404963",
+   "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47040516267/job/144027404963",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-03T05:09:38Z",
+   "started_at": "2026-12-03T05:09:41Z",
+   "completed_at": "2026-12-03T06:23:35Z",
+   "name": "github-macos-15",
+   "steps": [
+    {
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 1,
+     "started_at": "2026-12-03T05:09:41Z",
+     "completed_at": "2026-12-03T05:09:43Z"
+    },
+    {
+     "name": "Runner info",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 2,
+     "started_at": "2026-12-03T05:09:43Z",
+     "completed_at": "2026-12-03T05:09:44Z"
+    },
+    {
+     "name": "Checkout source",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 3,
+     "started_at": "2026-12-03T05:09:44Z",
+     "completed_at": "2026-12-03T05:09:49Z"
+    },
+    {
+     "name": "Install macOS dependencies",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 4,
+     "started_at": "2026-12-03T05:09:49Z",
+     "completed_at": "2026-12-03T05:09:59Z"
+    },
+    {
+     "name": "Install Rust stable",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 5,
+     "started_at": "2026-12-03T05:09:59Z",
+     "completed_at": "2026-12-03T05:10:14Z"
+    },
+    {
+     "name": "Cache Rust build data",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 6,
+     "started_at": "2026-12-03T05:10:14Z",
+     "completed_at": "2026-12-03T05:10:25Z"
+    },
+    {
+     "name": "Build release binaries",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 7,
+     "started_at": "2026-12-03T05:10:25Z",
+     "completed_at": "2026-12-03T06:22:19Z"
+    },
+    {
+     "name": "Package Unix release archive",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 8,
+     "started_at": "2026-12-03T06:22:19Z",
+     "completed_at": "2026-12-03T06:22:42Z"
+    },
+    {
+     "name": "Smoke packaged Unix binaries",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 9,
+     "started_at": "2026-12-03T06:22:42Z",
+     "completed_at": "2026-12-03T06:22:44Z"
+    },
+    {
+     "name": "Post Cache Rust build data",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 17,
+     "started_at": "2026-12-03T06:22:44Z",
+     "completed_at": "2026-12-03T06:23:29Z"
+    },
+    {
+     "name": "Post Checkout source",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 18,
+     "started_at": "2026-12-03T06:23:29Z",
+     "completed_at": "2026-12-03T06:23:30Z"
+    },
+    {
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 19,
+     "started_at": "2026-12-03T06:23:30Z",
+     "completed_at": "2026-12-03T06:23:32Z"
+    }
+   ],
+   "check_run_url": "https://api.github.com/repos/Ground-box/benchmarks/check-runs/144027404963",
+   "labels": [
+    "macos-15"
+   ],
+   "runner_id": 1000001038,
+   "runner_name": "GitHub Actions 1000001038",
+   "runner_group_id": 0,
+   "runner_group_name": "GitHub Actions"
+  },
+  {
+   "id": 144027405140,
+   "run_id": 47040516267,
+   "workflow_name": "omnigraph | push | run-1-cold | c6886ea5eac55e5e4ea74534502cab38bd50b50a",
+   "head_branch": "bench/omnigraph",
+   "run_url": "https://api.github.com/repos/Ground-box/benchmarks/actions/runs/47040516267",
+   "run_attempt": 1,
+   "node_id": "CR_kwDOVw8LGc8AAAAhiLPLVA",
+   "head_sha": "c6886ea5eac55e5e4ea74534502cab38bd50b50a",
+   "url": "https://api.github.com/repos/Ground-box/benchmarks/actions/jobs/144027405140",
+   "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47040516267/job/144027405140",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-03T05:09:38Z",
+   "started_at": "2026-12-03T05:09:40Z",
+   "completed_at": "2026-12-03T06:07:40Z",
+   "name": "github-ubuntu-24.04",
+   "steps": [
+    {
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 1,
+     "started_at": "2026-12-03T05:09:41Z",
+     "completed_at": "2026-12-03T05:09:42Z"
+    },
+    {
+     "name": "Runner info",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 2,
+     "started_at": "2026-12-03T05:09:42Z",
+     "completed_at": "2026-12-03T05:09:42Z"
+    },
+    {
+     "name": "Checkout source",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 3,
+     "started_at": "2026-12-03T05:09:42Z",
+     "completed_at": "2026-12-03T05:09:46Z"
+    },
+    {
+     "name": "Install Linux dependencies",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 4,
+     "started_at": "2026-12-03T05:09:46Z",
+     "completed_at": "2026-12-03T05:09:56Z"
+    },
+    {
+     "name": "Install Rust stable",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 5,
+     "started_at": "2026-12-03T05:09:56Z",
+     "completed_at": "2026-12-03T05:10:05Z"
+    },
+    {
+     "name": "Cache Rust build data",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 6,
+     "started_at": "2026-12-03T05:10:05Z",
+     "completed_at": "2026-12-03T05:10:15Z"
+    },
+    {
+     "name": "Build release binaries",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 7,
+     "started_at": "2026-12-03T05:10:15Z",
+     "completed_at": "2026-12-03T06:06:41Z"
+    },
+    {
+     "name": "Package Unix release archive",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 8,
+     "started_at": "2026-12-03T06:06:41Z",
+     "completed_at": "2026-12-03T06:07:14Z"
+    },
+    {
+     "name": "Smoke packaged Unix binaries",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 9,
+     "started_at": "2026-12-03T06:07:14Z",
+     "completed_at": "2026-12-03T06:07:18Z"
+    },
+    {
+     "name": "Post Cache Rust build data",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 17,
+     "started_at": "2026-12-03T06:07:18Z",
+     "completed_at": "2026-12-03T06:07:38Z"
+    },
+    {
+     "name": "Post Checkout source",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 18,
+     "started_at": "2026-12-03T06:07:38Z",
+     "completed_at": "2026-12-03T06:07:38Z"
+    },
+    {
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 19,
+     "started_at": "2026-12-03T06:07:38Z",
+     "completed_at": "2026-12-03T06:07:38Z"
+    }
+   ],
+   "check_run_url": "https://api.github.com/repos/Ground-box/benchmarks/check-runs/144027405140",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "runner_id": 1000001039,
+   "runner_name": "GitHub Actions 1000001039",
+   "runner_group_id": 0,
+   "runner_group_name": "GitHub Actions"
+  }
+ ],
+ "info": {
+  "groundbox-macos-6vcpu": {
+   "bench_info": [
+    "bench-info job=groundbox-macos-6vcpu runner=groundbox-macos-6vcpu",
+    "bench-info cpu=Apple M6 (Virtual)",
+    "bench-info ncpu=6",
+    "bench-info mem_bytes=7516192768",
+    "bench-info ProductName:\t\tmacOS",
+    "bench-info ProductVersion:\t\t26.6.2",
+    "bench-info BuildVersion:\t\t25G83",
+    "bench-info arch=arm64 kernel=25.6.0",
+    "bench-info Xcode 27.2",
+    "bench-info Build version 27B52",
+    "bench-info rustc 1.97.1 (8bab26f4f 2026-07-14)"
+   ],
+   "cache": [
+    "No cache found."
+   ],
+   "tests": []
+  },
+  "groundbox-4vcpu": {
+   "bench_info": [
+    "bench-info job=groundbox-4vcpu runner=groundbox-4vcpu",
+    "bench-info nproc=4",
+    "bench-info mem_kb=16400120",
+    "bench-info cpu=AMD EPYC",
+    "bench-info arch=x86_64 kernel=6.18.63",
+    "bench-info os=Ubuntu 24.04.5 LTS",
+    "bench-info rustc 1.97.1 (8bab26f4f 2026-07-14)"
+   ],
+   "cache": [
+    "Groundbox setup layer: none yet for this repo and branch; this job's setup will be kept for the next",
+    "No cache found."
+   ],
+   "tests": []
+  },
+  "github-macos-15": {
+   "bench_info": [
+    "bench-info job=github-macos-15 runner=macos-15",
+    "bench-info cpu=Apple M1 (Virtual)",
+    "bench-info ncpu=3",
+    "bench-info mem_bytes=7516192768",
+    "bench-info ProductName:\t\tmacOS",
+    "bench-info ProductVersion:\t\t15.8.2",
+    "bench-info BuildVersion:\t\t24H232",
+    "bench-info arch=arm64 kernel=24.6.0",
+    "bench-info Xcode 16.4",
+    "bench-info Build version 16F6",
+    "bench-info rustc 1.97.1 (8bab26f4f 2026-07-14)"
+   ],
+   "cache": [
+    "No cache found."
+   ],
+   "tests": []
+  },
+  "github-ubuntu-24.04": {
+   "bench_info": [
+    "bench-info job=github-ubuntu-24.04 runner=ubuntu-24.04",
+    "bench-info nproc=4",
+    "bench-info mem_kb=16367500",
+    "bench-info cpu=AMD EPYC 7763 64-Core Processor",
+    "bench-info arch=x86_64 kernel=7.0.0-1020-azure",
+    "bench-info os=Ubuntu 24.04.5 LTS",
+    "bench-info rustc 1.97.1 (8bab26f4f 2026-07-14)"
+   ],
+   "cache": [
+    "No cache found."
+   ],
+   "tests": []
+  }
+ }
+}
