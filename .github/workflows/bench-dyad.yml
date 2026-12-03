@@ -1,0 +1,85 @@
+name: bench-dyad
+run-name: "dyad | ${{ inputs.run_label || 'cold' }}"
+
+# Paired benchmark: dyad-sh/dyad CI "unit-tests-macos" job (.github/workflows/ci.yml),
+# copied step for step at one pinned main commit (upstream's own unit-tests-macos job
+# passed on this SHA in 30m 02s: https://github.com/dyad-sh/dyad/actions/runs/47043210377).
+#   mac: macos-latest (GitHub, 3 vCPU / 7 GB arm64) vs groundbox-macos-6vcpu (6 vCPU / 7 GB)
+#   steps: npm ci, keychain reader rebuild, presubmit (lint/format), fake LLM server build,
+#   tsc type-check, vitest unit tests.
+# Only changes vs upstream: checkout of the pinned upstream commit, matrix over two runners,
+# no check-changes gate, plus machine/memory info steps. No secrets beyond GITHUB_TOKEN.
+# setup-node's npm cache is shared by key (same OS/arch), so run 1 is cold, run 2 warm.
+
+on:
+  push:
+    branches: [bench/dyad]
+    paths: [.github/workflows/bench-dyad.yml]
+  workflow_dispatch:
+    inputs:
+      run_label:
+        description: "cold, warm ..."
+        required: false
+        default: manual
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: dyad-sh/dyad
+  PROJECT_REF: b5e38b5117b13f35ca60d319decf0773bb9b4e4e
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  unit-tests-macos:
+    name: mac ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: github-macos-latest, runner: macos-latest }
+          - { name: groundbox-macos-6vcpu, runner: groundbox-macos-6vcpu }
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Machine
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }} label=${{ inputs.run_label || 'cold' }}"
+          sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; sw_vers
+      - name: Initialize environment
+        uses: actions/setup-node@v5
+        with:
+          node-version: v24.13.1
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install npm 11.8.0
+        run: npm install -g npm@11.8.0
+      - name: Install node modules
+        run: bash scripts/npm-ci-retry.sh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Rebuild macOS Keychain reader
+        run: npm run rebuild:keychain-reader
+      - name: Presubmit check (e.g. lint, format)
+        run: npm run presubmit
+      - name: Prep test server
+        run: cd testing/fake-llm-server && npm install && npm run build && cd -
+      - name: Type-checking
+        run: npm run ts
+      - name: Unit tests
+        run: |
+          start=$(date +%s)
+          npm run test
+          echo "bench-info step=test seconds=$(( $(date +%s) - start ))"
+      - name: macOS memory
+        if: always()
+        run: sysctl hw.memsize vm.swapusage
