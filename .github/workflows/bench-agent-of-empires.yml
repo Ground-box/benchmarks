@@ -82,7 +82,7 @@ jobs:
       - name: Cache Rust build data
         uses: Swatinem/rust-cache@v2
         with:
-          key: v2-test-macos-${{ matrix.name }}
+          key: v3-test-macos-${{ matrix.name }}
           cache-on-failure: true
       - name: Install tmux
         run: command -v tmux >/dev/null || brew install tmux
@@ -148,7 +148,7 @@ jobs:
       - name: Cache Rust build data
         uses: Swatinem/rust-cache@v2
         with:
-          key: v2-test-core-rest-${{ matrix.name }}
+          key: v3-test-core-rest-${{ matrix.name }}
           cache-on-failure: true
       - uses: taiki-e/install-action@v2
         with:
