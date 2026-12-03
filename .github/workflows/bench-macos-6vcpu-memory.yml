@@ -5,7 +5,7 @@ run-name: "macos-6vcpu memory | ${{ github.event.head_commit.message || github.e
 # swift-syntax in Release with xcodebuild (many parallel swift-frontend processes, a few GB each) and samples the
 # guest's memory every 5 s. The host side is read from the Macs' heartbeats while this runs.
 # Lives off main: started by a push to bench/macos-6vcpu-memory that changes this file.
-# bench-run: 1
+# bench-run: 2 (three clean Release builds per job, after the Mac claim fix)
 on:
   push:
     branches: [bench/macos-6vcpu-memory]
@@ -51,21 +51,19 @@ jobs:
           echo "started"
       - name: Clone swift-syntax 601.0.1
         run: git clone -q --depth 1 --branch 601.0.1 https://github.com/swiftlang/swift-syntax.git "$RUNNER_TEMP/src"
-      - name: xcodebuild (Release)
+      - name: xcodebuild (Release, three clean builds)
         working-directory: ${{ runner.temp }}/src
         run: |
           scheme=$(xcodebuild -list -json 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); s=(d.get("workspace") or d.get("project") or {}).get("schemes",[]); p=[x for x in s if x.endswith("-Package")]; print((p or s)[0])')
           echo "bench-info scheme=$scheme"
-          start=$(date +%s)
-          set +e
-          xcodebuild -scheme "$scheme" -destination 'platform=macOS' -configuration Release \
-            -derivedDataPath "$RUNNER_TEMP/dd" -skipMacroValidation -skipPackagePluginValidation \
-            CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/build.log" 2>&1
-          rc=$?
-          set -e
-          tail -5 "$RUNNER_TEMP/build.log"
-          echo "bench-info build_seconds=$(( $(date +%s) - start )) build_rc=$rc"
-          exit $rc
+          for i in 1 2 3; do
+            rm -rf "$RUNNER_TEMP/dd"
+            start=$(date +%s)
+            xcodebuild -scheme "$scheme" -destination 'platform=macOS' -configuration Release \
+              -derivedDataPath "$RUNNER_TEMP/dd" -skipMacroValidation -skipPackagePluginValidation \
+              CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/build-$i.log" 2>&1 || { tail -20 "$RUNNER_TEMP/build-$i.log"; exit 1; }
+            echo "bench-info build=$i seconds=$(( $(date +%s) - start )) started=$(date -u -r $start +%H:%M:%S)"
+          done
       - name: Memory summary
         if: always()
         run: |
@@ -75,5 +73,5 @@ jobs:
                 if(min==""||v["avail_mb"]<min)min=v["avail_mb"]; if(v["compressor_mb"]>cmax)cmax=v["compressor_mb"];
                 if(v["swap_used_mb"]>smax)smax=v["swap_used_mb"]; if(v["pressure_level"]>lmax)lmax=v["pressure_level"];
                 if(pmin==""||v["free_pct"]<pmin)pmin=v["free_pct"]}
-               END{print "bench-info min_avail_mb="min" max_compressor_mb="cmax" max_swap_used_mb="smax" max_pressure_level="lmax" min_free_pct="pmin}' "$log"
+               END{print "bench-info min_avail_mb="min" max_compressor_mb="cmax" max_swap_used_mb="smax+0" max_pressure_level="lmax" min_free_pct="pmin}' "$log"
           echo "--- every sample ---"; cat "$log"
