@@ -75,7 +75,22 @@ Times are job execution (`started_at` to `completed_at`), excluding queue wait. 
 | [compozy/compozy](https://github.com/compozy/compozy) | Linux `go-test` shard 2/8, cold (`groundbox-8vcpu` vs GitHub) | 15m 43s | 30m 58s | 1.97× |
 | [compozy/compozy](https://github.com/compozy/compozy) | Linux `go-test` shard 2/8, warm (`groundbox-4vcpu` / `groundbox-8vcpu`) | 10m 04s / 9m 56s | 18m 22s | 1.82× / 1.85× |
 | [compozy/compozy](https://github.com/compozy/compozy) | Mac `go-peer-darwin`, cold (`groundbox-macos` vs `macos-latest`) | 1m 06s | 3m 59s | 3.62× |
-
+| [sonorahq/sonora](https://github.com/sonorahq/sonora) | Mac, Rust workspace, cold (`groundbox-macos-6vcpu` vs `macos-15`) | 6m 40s (~$0.17) | 17m 34s (~$1.12) | 2.63× |
+| [sonorahq/sonora](https://github.com/sonorahq/sonora) | Mac, warm | 1m 52s (~$0.05) | 8m 01s (~$0.56) | 4.29× |
+| [sonorahq/sonora](https://github.com/sonorahq/sonora) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-22.04`) | 6m 47s | 14m 29s | 2.14× |
+| [sonorahq/sonora](https://github.com/sonorahq/sonora) | Linux, warm | 1m 11s | 2m 46s | 2.34× |
+| [ModernRelay/omnigraph](https://github.com/ModernRelay/omnigraph) | Mac, Rust release archive, cold (`groundbox-macos-6vcpu` vs `macos-15`) | 16m 31s (~$0.41) | 73m 54s (~$4.59) | 4.47× |
+| [ModernRelay/omnigraph](https://github.com/ModernRelay/omnigraph) | Mac, run 2 (Groundbox missed cache) | 16m 38s (~$0.42) | 80m 56s (~$5.02) | 4.87× |
+| [ModernRelay/omnigraph](https://github.com/ModernRelay/omnigraph) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-24.04`) | 27m 33s | 58m 00s | 2.11× |
+| [ModernRelay/omnigraph](https://github.com/ModernRelay/omnigraph) | Linux, warm | 23m 15s | 34m 31s | 1.48× |
+| [Pinvou/pinvou-agent](https://github.com/Pinvou/pinvou-agent) | Mac, Rust PR check, cold (`groundbox-macos-6vcpu` vs `macos-15`) | 10m 17s (~$0.26) | 32m 48s (~$2.05) | 3.19× |
+| [Pinvou/pinvou-agent](https://github.com/Pinvou/pinvou-agent) | Mac, warm | 4m 32s (~$0.11) | 17m 34s (~$1.12) | 3.88× |
+| [Pinvou/pinvou-agent](https://github.com/Pinvou/pinvou-agent) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-22.04`) | 9m 32s | 20m 01s | 2.10× |
+| [Pinvou/pinvou-agent](https://github.com/Pinvou/pinvou-agent) | Linux, warm | 5m 52s | 12m 40s | 2.16× |
+| [Pinvou/pinvou-agent](https://github.com/Pinvou/pinvou-agent) | Linux, `groundbox-8vcpu` vs `ubuntu-22.04` | 12m 33s cold / 5m 29s warm | 20m 01s / 12m 40s | 2.31× warm |
+| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Mac, Rust clippy + wasm + tests, cold (`groundbox-macos` vs `macos-15`) | 13m 23s (~$0.67) | 75m 10s (~$4.71) | 5.62× |
+| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Mac, run 2 (Groundbox missed cache; GitHub restored cache) | 13m 09s (~$0.66) | 68m 55s (~$4.28) | 5.24× |
+| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Linux, full-debug `cargo test --workspace` | failed, disk full on ~59 GB VM | 90m 17s cold / 101m 49s warm (`ubuntu-22.04`) | n/a |
 
 ## What is compared
 
