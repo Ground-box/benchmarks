@@ -1,0 +1,197 @@
+name: bench-openless
+run-name: "openless | ${{ inputs.run_label || 'cold' }}"
+
+# Paired benchmark: Open-Less/openless CI (.github/workflows/ci.yml) "macOS Checks" and
+# "Linux Checks" jobs, replicated step for step at one pinned commit.
+#   mac:   macos-15 (GitHub, 3 vCPU / 7 GB arm64) vs groundbox-macos-6vcpu (6 vCPU / 7 GB)
+#          node scripts/cicd/cli.mjs check macos --prebuilt-dist openless-all/app/dist
+#   linux: ubuntu-24.04 vs groundbox-4vcpu
+#          node scripts/cicd/cli.mjs check linux --no-package + shared core boundary checks
+# Upstream's setup-rust composite action is inlined (same Rust 1.99.0, same env, same
+# rust-cache workspaces) with save-if enabled on this branch so run 2 can be warm.
+# The frontend bundle is built once on ubuntu-latest, as upstream does, and is not timed.
+# No secrets. Caches are keyed per runner.
+
+on:
+  push:
+    branches: [bench/openless]
+    paths: [.github/workflows/bench-openless.yml]
+  workflow_dispatch:
+    inputs:
+      run_label:
+        description: "cold, warm ..."
+        required: false
+        default: manual
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: Open-Less/openless
+  PROJECT_REF: 6a3df7ce7d3b2e8e86275b9fefe5d48b4fcc8afc
+
+jobs:
+  frontend:
+    name: frontend bundle (shared, untimed)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: npm ci
+        run: node --input-type=module -e "import { ensureNodeModules } from './scripts/cicd/lib/platforms/frontend.mjs'; ensureNodeModules();"
+      - name: Compile frontend bundle
+        run: node scripts/cicd/cli.mjs frontend
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ci-frontend-dist
+          path: openless-all/app/dist/
+          if-no-files-found: error
+          retention-days: 3
+
+  macos:
+    name: mac ${{ matrix.name }}
+    needs: [frontend]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: github-macos-15, runner: macos-15 }
+          - { name: groundbox-macos-6vcpu, runner: groundbox-macos-6vcpu }
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: ci-frontend-dist
+          path: openless-all/app/dist
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install Rust toolchain (1.99.0)
+        uses: dtolnay/rust-toolchain@92e73e19cbfb3981e63ef478a16f95f415e634d3 # 1.99.0
+      - name: Configure Cargo environment (upstream setup-rust, profile=check)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mem_gib="$(node -p 'Math.floor(require("node:os").totalmem() / (1024 ** 3))')"
+          {
+            echo "CARGO_TERM_COLOR=never"
+            if [ "$mem_gib" -le 10 ]; then
+              echo "CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-2}"
+              echo "CMAKE_BUILD_PARALLEL_LEVEL=${CMAKE_BUILD_PARALLEL_LEVEL:-2}"
+            fi
+            echo "CARGO_PROFILE_DEV_DEBUG=0"
+            echo "CARGO_PROFILE_TEST_DEBUG=0"
+          } >> "$GITHUB_ENV"
+          wrapper="$GITHUB_WORKSPACE/openless-all/macos/scripts/rustc-macos-proc-macro-wrapper.sh"
+          if [ -f "$wrapper" ]; then echo "RUSTC_WRAPPER=$wrapper" >> "$GITHUB_ENV"; fi
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }} label=${{ inputs.run_label || 'cold' }} mem_gib=$mem_gib"
+          sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; sw_vers; rustc --version
+      - name: Restore & save Cargo dependency cache
+        id: cargo-cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          prefix-key: v2-rust
+          shared-key: tauri-macos-${{ matrix.name }}
+          workspaces: |
+            openless-all/macos/src-tauri -> target
+            openless-all/macos/native-capsule -> target
+          cache-on-failure: true
+      - name: Cache status
+        run: echo "bench-info cache-hit=${{ steps.cargo-cache.outputs.cache-hit }}"
+      - name: Run macOS Rust unit, core & backend delivery tests
+        run: |
+          start=$(date +%s)
+          node scripts/cicd/cli.mjs check macos --prebuilt-dist openless-all/app/dist
+          echo "bench-info step=check-macos seconds=$(( $(date +%s) - start ))"
+
+  linux:
+    name: linux ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: github-ubuntu-24.04, runner: ubuntu-24.04 }
+          - { name: groundbox-4vcpu, runner: groundbox-4vcpu }
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-linux-deps
+        with:
+          profile: linux-checks
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: PowerShell (if missing)
+        run: |
+          if ! command -v pwsh >/dev/null; then
+            sudo snap install powershell --classic 2>/dev/null || {
+              . /etc/os-release
+              wget -q "https://packages.microsoft.com/config/ubuntu/${VERSION_ID}/packages-microsoft-prod.deb" -O /tmp/ms.deb
+              sudo dpkg -i /tmp/ms.deb && sudo apt-get update && sudo apt-get install -y powershell; }
+          fi
+          pwsh -v
+      - name: Install Rust toolchain (1.99.0)
+        uses: dtolnay/rust-toolchain@92e73e19cbfb3981e63ef478a16f95f415e634d3 # 1.99.0
+        with:
+          components: clippy
+      - name: Configure Cargo environment (upstream setup-rust, profile=check)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mem_gib="$(node -p 'Math.floor(require("node:os").totalmem() / (1024 ** 3))')"
+          {
+            echo "CARGO_TERM_COLOR=never"
+            if [ "$mem_gib" -le 10 ]; then
+              echo "CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-2}"
+              echo "CMAKE_BUILD_PARALLEL_LEVEL=${CMAKE_BUILD_PARALLEL_LEVEL:-2}"
+            fi
+            echo "CARGO_PROFILE_DEV_DEBUG=0"
+            echo "CARGO_PROFILE_TEST_DEBUG=0"
+          } >> "$GITHUB_ENV"
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }} label=${{ inputs.run_label || 'cold' }} mem_gib=$mem_gib"
+          grep -m1 'model name' /proc/cpuinfo; nproc; free -g; df -h /; rustc --version
+      - name: Restore & save Cargo dependency cache
+        id: cargo-cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          prefix-key: v2-rust
+          shared-key: linux-host-checks-${{ matrix.name }}
+          workspaces: openless-all/app -> target
+          cache-on-failure: false
+      - name: Cache status
+        run: echo "bench-info cache-hit=${{ steps.cargo-cache.outputs.cache-hit }}"
+      - name: Test and lint Linux host and web backend
+        run: |
+          start=$(date +%s)
+          node scripts/cicd/cli.mjs check linux --no-package
+          echo "bench-info step=check-linux seconds=$(( $(date +%s) - start ))"
+      - name: Verify shared core and Linux host boundaries
+        working-directory: openless-all/app
+        run: |
+          cargo test --locked -p openless-core -p openless-harmony-host
+          cargo clippy --locked -p openless-core --all-targets -- -D warnings
+          cargo test --locked --manifest-path crates/openless-tauri-shared/Cargo.toml --target-dir target --test remote_tls
+          pwsh -NoProfile -File scripts/check-core-deps.ps1
+          pwsh -NoProfile -File scripts/check-core-deps.ps1 openless-linux-host
+          pwsh -NoProfile -File scripts/check-core-secret-surface.ps1
+          pwsh -NoProfile -File scripts/check-core-test-isolation.ps1
+          pwsh -NoProfile -File scripts/check-core-runtime-seam.ps1
+          pwsh -NoProfile -File ../linux/scripts/check-linux-public-surface.ps1
