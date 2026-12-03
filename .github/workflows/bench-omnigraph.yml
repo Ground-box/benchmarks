@@ -1,0 +1,193 @@
+name: bench-omnigraph
+run-name: "omnigraph | ${{ github.event_name }} | ${{ inputs.tag || 'run-1-cold' }} | ${{ github.sha }}"
+
+# Benchmark of ModernRelay/omnigraph's own release-archive CI job
+# (.github/workflows/build-release-archives.yml, `build`) on GitHub-hosted
+# runners vs Groundbox runners. Same steps on every runner; only `runs-on`
+# changes. Zero secrets.
+#
+# Steps, as upstream: protobuf deps, Rust (dtolnay stable; the repo's
+# rust-toolchain.toml pins 1.97.1), Swatinem/rust-cache, then
+#   cargo build --release --locked -p omnigraph-cli -p omnigraph-server
+#     -p omnigraph-azure-admission --features omnigraph-server/aws
+# with RUSTFLAGS='' on Linux and '-C code-model=large' on macOS, the commit
+# and channel stamp, packaging into the release tar.gz, and the packaged
+# binary smoke test (`omnigraph version --json` stamp check).
+# Left out: Apple signing/notarization (needs ModernRelay's Apple secrets) and
+# the artifact upload. Windows and ubuntu-24.04-arm are not included.
+#
+# The only change to the cache step: its key includes the runner, so each
+# runner warms its own cache. Run 1 (cold) = push; run 2 (warm) = dispatch.
+on:
+  push:
+    branches: [bench/omnigraph]
+    paths-ignore: ['results/**']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Free text to find this run (e.g. run-2-warm)
+        required: false
+        default: manual
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: ModernRelay/omnigraph
+  PROJECT_REF: 95c83e81c8792d665db852b23106231fea2156f4
+  CARGO_TERM_COLOR: always
+  OMNIGRAPH_SOURCE_VERSION: 95c83e81c8792d665db852b23106231fea2156f4
+  OMNIGRAPH_RELEASE_CHANNEL: edge
+  CHECK_STAMP: "true"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  linux:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-ubuntu-24.04
+            runner: ubuntu-24.04
+          - name: groundbox-4vcpu
+            runner: groundbox-4vcpu
+    env:
+      RUSTFLAGS: ""
+      ASSET: omnigraph-linux-x86_64
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+          . /etc/os-release && echo "bench-info os=$PRETTY_NAME"
+      - name: Checkout source
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y protobuf-compiler libprotobuf-dev
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
+        with:
+          toolchain: stable
+      - name: Cache Rust build data
+        uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+        with:
+          key: release-${{ matrix.name }}
+          workspaces: |
+            . -> target
+      - name: Build release binaries
+        run: |
+          rustc --version | sed 's/^/bench-info /'
+          cargo build --release --locked -p omnigraph-cli -p omnigraph-server -p omnigraph-azure-admission --features omnigraph-server/aws
+      - name: Package Unix release archive
+        run: |
+          mkdir -p release
+          install -m 0755 target/release/omnigraph release/omnigraph
+          install -m 0755 target/release/omnigraph-server release/omnigraph-server
+          install -m 0755 target/release/omnigraph-azure-admission release/omnigraph-azure-admission
+          tar -C release -czf "$ASSET.tar.gz" omnigraph omnigraph-server omnigraph-azure-admission
+          shasum -a 256 "$ASSET.tar.gz" > "$ASSET.sha256"
+      - name: Smoke packaged Unix binaries
+        run: |
+          set -euo pipefail
+          mkdir -p verify
+          tar -C verify -xzf "$ASSET.tar.gz"
+          [[ "$(find verify -type f | wc -l | tr -d ' ')" == 3 ]]
+          verify/omnigraph version
+          verify/omnigraph version --json > version.json
+          python3 - <<'PY'
+          import json, os
+          facts = json.load(open("version.json"))
+          expected = (os.environ["OMNIGRAPH_RELEASE_CHANNEL"], os.environ["OMNIGRAPH_SOURCE_VERSION"])
+          if (facts["channel"], facts["commit"]) != expected:
+              raise SystemExit(f"archive reports {facts['channel']}/{facts['commit']}, expected {expected}")
+          PY
+          verify/omnigraph-server --help > /dev/null
+          verify/omnigraph-azure-admission --help > /dev/null
+
+  macos:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-macos-15
+            runner: macos-15
+          - name: groundbox-macos-6vcpu
+            runner: groundbox-macos-6vcpu
+    env:
+      RUSTFLAGS: -C code-model=large
+      ASSET: omnigraph-macos-arm64
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info cpu=$(sysctl -n machdep.cpu.brand_string)"
+          echo "bench-info ncpu=$(sysctl -n hw.ncpu)"
+          echo "bench-info mem_bytes=$(sysctl -n hw.memsize)"
+          sw_vers | sed 's/^/bench-info /'
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+          xcodebuild -version 2>&1 | sed 's/^/bench-info /' || true
+      - name: Checkout source
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Install macOS dependencies
+        run: brew install protobuf
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
+        with:
+          toolchain: stable
+      - name: Cache Rust build data
+        uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+        with:
+          key: release-${{ matrix.name }}
+          workspaces: |
+            . -> target
+      - name: Build release binaries
+        run: |
+          rustc --version | sed 's/^/bench-info /'
+          cargo build --release --locked -p omnigraph-cli -p omnigraph-server -p omnigraph-azure-admission --features omnigraph-server/aws
+      - name: Package Unix release archive
+        run: |
+          mkdir -p release
+          install -m 0755 target/release/omnigraph release/omnigraph
+          install -m 0755 target/release/omnigraph-server release/omnigraph-server
+          install -m 0755 target/release/omnigraph-azure-admission release/omnigraph-azure-admission
+          tar -C release -czf "$ASSET.tar.gz" omnigraph omnigraph-server omnigraph-azure-admission
+          shasum -a 256 "$ASSET.tar.gz" > "$ASSET.sha256"
+      - name: Smoke packaged Unix binaries
+        run: |
+          set -euo pipefail
+          mkdir -p verify
+          tar -C verify -xzf "$ASSET.tar.gz"
+          [[ "$(find verify -type f | wc -l | tr -d ' ')" == 3 ]]
+          verify/omnigraph version
+          verify/omnigraph version --json > version.json
+          python3 - <<'PY'
+          import json, os
+          facts = json.load(open("version.json"))
+          expected = (os.environ["OMNIGRAPH_RELEASE_CHANNEL"], os.environ["OMNIGRAPH_SOURCE_VERSION"])
+          if (facts["channel"], facts["commit"]) != expected:
+              raise SystemExit(f"archive reports {facts['channel']}/{facts['commit']}, expected {expected}")
+          PY
+          verify/omnigraph-server --help > /dev/null
+          verify/omnigraph-azure-admission --help > /dev/null
