@@ -1,0 +1,98 @@
+name: bench-bimcraft
+run-name: "bimcraft | ${{ inputs.run_label || 'cold' }}"
+
+# Paired benchmark: IPedrax/BIMCraft's own CI `check` job (.github/workflows/ci.yml),
+# replicated step for step at one pinned commit, on GitHub-hosted runners vs Groundbox.
+#   mac:   macos-15 vs groundbox-macos (12 vCPU / 12 GB; upstream notes the 7 GB
+#          runner running out of memory while crates compile)
+#          clippy --workspace --all-targets, wasm sample plugin, cargo test --workspace
+#          with upstream's ci/fast-build.toml, --timings and the two skipped long tests
+#   linux: ubuntu-22.04 vs groundbox-4vcpu / groundbox-8vcpu
+#          fmt, i18n catalogs, clippy, wasm sample plugin, full cargo test --workspace
+# No secrets. Caches are scoped to this branch and keyed per runner, so the first run on
+# the branch is cold and the second (workflow_dispatch, run_label=warm) is warm.
+
+on:
+  push:
+    branches: [bench/bimcraft]
+    paths: [.github/workflows/bench-bimcraft.yml]
+  workflow_dispatch:
+    inputs:
+      run_label:
+        description: "cold, warm ..."
+        required: false
+        default: manual
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: IPedrax/BIMCraft
+  PROJECT_REF: f902289cc037272254b51b834d9f81f97192520b
+  CARGO_TERM_COLOR: never
+
+jobs:
+  check:
+    name: ${{ matrix.os }} ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: mac, name: github-macos-15, runner: macos-15, test_flags: '--config ci/fast-build.toml --timings', test_args: '-- --skip hostile_params_never_panic_or_break_the_model --skip view3d::update::tests::random_edits' }
+          - { os: mac, name: groundbox-macos, runner: groundbox-macos, test_flags: '--config ci/fast-build.toml --timings', test_args: '-- --skip hostile_params_never_panic_or_break_the_model --skip view3d::update::tests::random_edits' }
+          - { os: linux, name: github-ubuntu-22.04, runner: ubuntu-22.04, test_flags: '', test_args: '' }
+          - { os: linux, name: groundbox-4vcpu, runner: groundbox-4vcpu, test_flags: '', test_args: '' }
+          - { os: linux, name: groundbox-8vcpu, runner: groundbox-8vcpu, test_flags: '', test_args: '' }
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev
+      - name: Rust
+        shell: bash
+        run: rustup update stable && rustup default stable && rustup component add rustfmt clippy
+      - name: Machine
+        shell: bash
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }} label=${{ inputs.run_label || 'cold' }}"
+          case "$RUNNER_OS" in
+            Linux) grep -m1 'model name' /proc/cpuinfo; nproc; free -g; . /etc/os-release; echo "$PRETTY_NAME" ;;
+            macOS) sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; sw_vers ;;
+          esac
+          rustc --version
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.name }}
+          cache-on-failure: true
+      - name: Format
+        if: runner.os == 'Linux'
+        run: cargo fmt --check
+      - name: Translation catalogs
+        if: runner.os == 'Linux'
+        run: cargo i18n check
+      - name: Clippy
+        run: |
+          start=$(date +%s)
+          cargo clippy --workspace --all-targets -- -D warnings
+          echo "bench-info step=clippy seconds=$(( $(date +%s) - start ))"
+      - name: Sample plugin
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo build --manifest-path crates/plugin/tests/sample-plugin/Cargo.toml --target wasm32-unknown-unknown --release
+      - name: Test
+        run: |
+          start=$(date +%s)
+          cargo test --workspace ${{ matrix.test_flags }} ${{ matrix.test_args }}
+          echo "bench-info step=test seconds=$(( $(date +%s) - start ))"
+      - name: macOS memory
+        if: runner.os == 'macOS' && always()
+        run: sysctl hw.memsize vm.swapusage && vm_stat
