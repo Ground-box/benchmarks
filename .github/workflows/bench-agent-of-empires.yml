@@ -1,0 +1,185 @@
+name: bench-agent-of-empires
+run-name: "agent-of-empires | ${{ github.event_name }} | ${{ inputs.tag || 'run-1-cold' }} | ${{ github.sha }}"
+
+# Benchmark of agent-of-empires/agent-of-empires' own Tests workflow
+# (.github/workflows/tests.yml) on GitHub-hosted runners vs Groundbox runners.
+# Same steps on every runner; only `runs-on` changes. Zero secrets.
+#
+# macOS: the `Cargo Test (macos)` job as upstream runs it on `macos-latest`
+#   (fork PRs / AOE_MINI_DISABLED fallback): pinned toolchain 1.100.0,
+#   CARGO_PROFILE_DEV_DEBUG=0, tmux, cargo-nextest, Node 22, then the two
+#   build steps and the four test steps verbatim.
+# Linux: the `Cargo Test (linux, core-rest)` leg: tmux/bubblewrap, userns
+#   enablement, ACP shim npm ci, symlinked TMPDIR, the no-Node default build,
+#   `cargo nextest run --no-fail-fast` and the bounded plugin staging tests.
+# Left out: kache (needs the project's AWS role; on GitHub-hosted runners
+#   upstream builds without a remote cache), the systemd scoped-cancellation
+#   and sudo privdrop steps, Codecov and artifact uploads.
+#
+# Cache: Swatinem/rust-cache keyed per runner, so each runner warms its own.
+# Run 1 (cold) = push; run 2 (warm) = workflow_dispatch.
+on:
+  push:
+    branches: [bench/agent-of-empires]
+    paths-ignore: ['results/**']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Free text to find this run (e.g. run-2-warm)
+        required: false
+        default: manual
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: agent-of-empires/agent-of-empires
+  PROJECT_REF: 76b2443ea040015025a7a71d47dca4aff0b8af51
+  RUST_TOOLCHAIN: 1.100.0
+  CARGO_TERM_COLOR: always
+  CARGO_BUILD_JOBS: default
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  macos:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-macos-15
+            runner: macos-15
+          - name: groundbox-macos-6vcpu
+            runner: groundbox-macos-6vcpu
+    env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info cpu=$(sysctl -n machdep.cpu.brand_string)"
+          echo "bench-info ncpu=$(sysctl -n hw.ncpu)"
+          echo "bench-info mem_bytes=$(sysctl -n hw.memsize)"
+          sw_vers | sed 's/^/bench-info /'
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: clippy, rustfmt
+      - name: Cache Rust build data
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: test-macos-${{ matrix.name }}
+      - name: Install tmux
+        run: command -v tmux >/dev/null || brew install tmux
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Build lib and bins (macOS)
+        run: |
+          rustc --version | sed 's/^/bench-info /'
+          cargo nextest run --features e2e-tests --bins --no-run
+      - name: Build tests (macOS)
+        run: |
+          cargo nextest run --features e2e-tests --lib --bins --test integration --no-run
+          cargo test --features e2e-tests --test e2e --no-run
+      - name: Cargo test (macOS, lib + bins)
+        run: cargo nextest run --features e2e-tests --lib --bins --no-fail-fast
+      - name: Cargo test (macOS, Daemon client)
+        run: cargo test --locked -p aoe-daemon-client
+      - name: Cargo test (macOS, daemon-only CLI reads)
+        run: cargo nextest run --features e2e-tests --test integration -E 'test(cli_read_daemon::)' --no-fail-fast
+      - name: Cargo test (macOS, acp live-daemon e2e)
+        run: cargo test --features e2e-tests --test e2e -- acp_ --test-threads=1 --nocapture
+
+  linux:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-ubuntu-24.04
+            runner: ubuntu-24.04
+          - name: groundbox-4vcpu
+            runner: groundbox-4vcpu
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info disk=$(df -h / | tail -1 | tr -s ' ')"
+          . /etc/os-release && echo "bench-info os=$PRETTY_NAME"
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: clippy, rustfmt
+      - name: Cache Rust build data
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: test-core-rest-${{ matrix.name }}
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
+      - name: Install runtime test prerequisites
+        run: |
+          sudo apt-get update && sudo apt-get install -y tmux liblzma-dev jq
+          sudo apt-get install -y bubblewrap iproute2 apparmor
+      - name: Enable isolated namespace tests
+        continue-on-error: true
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          sudo apparmor_parser -r -K <<'PROFILE'
+          abi <abi/4.0>,
+          profile bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+      - name: Install ACP shim deps
+        working-directory: acp-worker/test-shim
+        run: npm ci
+      - name: Symlinked temp root
+        run: |
+          mkdir -p /tmp/aoe-real
+          ln -sfn /tmp/aoe-real /tmp/aoe-link
+          echo "TMPDIR=/tmp/aoe-link" >> "$GITHUB_ENV"
+      - name: Build tests (default features, without a Node toolchain)
+        run: |
+          rustc --version | sed 's/^/bench-info /'
+          mkdir -p "$RUNNER_TEMP/no-node"
+          for stub in node npm npx; do
+            printf '#!/bin/sh\necho "$0 must not be invoked by a default cargo build" >&2\nexit 1\n' \
+              > "$RUNNER_TEMP/no-node/$stub"
+            chmod +x "$RUNNER_TEMP/no-node/$stub"
+          done
+          PATH="$RUNNER_TEMP/no-node:$PATH" cargo nextest run --no-run
+      - name: Cargo test (default features, everything except e2e)
+        run: |
+          echo "TMPDIR=${TMPDIR:-unset}"
+          cargo nextest run --no-fail-fast
+      - name: Exercise bounded plugin staging
+        run: cargo nextest run --run-ignored only --no-tests=fail -E 'test(staging_volume_) | test(startup_reclaims)'
