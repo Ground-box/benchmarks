@@ -1,0 +1,148 @@
+name: bench-sonora
+run-name: "sonora | ${{ github.event_name }} | ${{ inputs.tag || 'run-1-cold' }} | ${{ github.sha }}"
+
+# Benchmark of sonorahq/sonora's own CI jobs on GitHub-hosted runners vs Groundbox
+# runners. Same steps on every runner; only `runs-on` changes. Zero secrets.
+#
+# - linux: sonora's ci.yml `check` job, `tests` task (ubuntu-22.04): apt deps,
+#   pinned toolchain from rust-toolchain.toml, rust-cache, cargo-nextest, and
+#   `cargo nextest run --workspace --locked` with the same --config overrides.
+#   (Upstream restores apt packages with awalsh128/cache-apt-pkgs-action; here
+#   they are installed with apt-get on both runners so the step is identical.)
+# - macos: sonora's ci.yml `macos` job ("clippy on aarch64-apple-darwin",
+#   macos-15) followed by its `build` job for aarch64-apple-darwin (macos-15):
+#   `cargo build --release --locked --package sonora` with the same no-LTO /
+#   codegen-units overrides. Upstream's build job uses sccache on the GHA cache;
+#   here rust-cache keeps the target dir instead, the same on both runners.
+#
+# The only change to the cache steps: rust-cache saves on this branch
+# (upstream saves only on main), and its key includes the runner, so run 2 is warm.
+#
+# Run 1 (cold) = push to bench/sonora. Run 2 (warm) = workflow_dispatch.
+on:
+  push:
+    branches: [bench/sonora]
+    paths-ignore: ['results/**']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Free text to find this run (e.g. run-2-warm)
+        required: false
+        default: manual
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: sonorahq/sonora
+  PROJECT_REF: 186a4dc2a47efeeb262bbc17bcbeab8e2cd17263
+  CARGO_TERM_COLOR: always
+  CARGO_PROFILE_RELEASE_STRIP: symbols
+  RUST_BACKTRACE: 1
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  linux:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-ubuntu-22.04
+            runner: ubuntu-22.04
+          - name: groundbox-4vcpu
+            runner: groundbox-4vcpu
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+          . /etc/os-release && echo "bench-info os=$PRETTY_NAME"
+      - name: Checkout project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config cmake mold \
+            libasound2-dev libfontconfig1-dev libfreetype-dev \
+            libx11-dev libxcb1-dev libxcursor-dev libxi-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev \
+            libvulkan-dev libdbus-1-dev
+      - name: rust toolchain
+        run: |
+          rustup toolchain install
+          rustc --version | sed 's/^/bench-info /'
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ci-test-${{ matrix.name }}
+          cache-on-failure: true
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: cargo-nextest
+      - name: tests
+        run: >-
+          cargo nextest run --workspace --locked
+          --config 'profile.dev.debug="line-tables-only"'
+          --config 'profile.dev.package.ui.opt-level=0'
+          --config 'profile.dev.package.views.opt-level=0'
+          --config 'profile.dev.package.engine.opt-level=0'
+          --config 'profile.dev.package.sound.opt-level=0'
+
+  macos:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-macos-15
+            runner: macos-15
+          - name: groundbox-macos-6vcpu
+            runner: groundbox-macos-6vcpu
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info cpu=$(sysctl -n machdep.cpu.brand_string)"
+          echo "bench-info ncpu=$(sysctl -n hw.ncpu)"
+          echo "bench-info mem_bytes=$(sysctl -n hw.memsize)"
+          sw_vers | sed 's/^/bench-info /'
+          echo "bench-info arch=$(uname -m) kernel=$(uname -r)"
+          xcodebuild -version 2>&1 | sed 's/^/bench-info /' || true
+      - name: Checkout project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: rust toolchain
+        run: |
+          rustup toolchain install && rustup target add aarch64-apple-darwin
+          rustc --version | sed 's/^/bench-info /'
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: lint-build-aarch64-apple-darwin-${{ matrix.name }}
+          cache-on-failure: true
+      - name: clippy
+        run: cargo clippy --workspace --all-targets --locked --target aarch64-apple-darwin -- -D warnings
+      - name: build
+        run: >-
+          cargo build --release --locked --package sonora --target aarch64-apple-darwin
+          --config profile.release.lto=false
+          --config profile.release.package.music.codegen-units=16
+          --config profile.release.package.state.codegen-units=16
+          --config profile.release.package.views.codegen-units=16
