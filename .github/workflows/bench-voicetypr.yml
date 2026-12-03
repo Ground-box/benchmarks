@@ -1,0 +1,143 @@
+name: bench-voicetypr
+run-name: "voicetypr | ${{ inputs.run_label || 'cold' }}"
+
+# Paired benchmark: ideaplexa/voicetypr Native CI "build-macos" job
+# (.github/workflows/native-ci.yml), replicated step for step at one pinned commit.
+#   mac: macos-15 (GitHub, 3 vCPU / 7 GB arm64; upstream uses macos-14, same spec)
+#        vs groundbox-macos-6vcpu (6 vCPU / 7 GB)
+#        Swift 6 Parakeet sidecar, pnpm build, cargo test, clippy -D warnings,
+#        cargo build --release
+# voicetypr has no Linux Rust lane (only a pnpm frontend job on ubuntu), so mac only.
+# No secrets. Caches are keyed per runner, so run 1 is cold and run 2 is warm.
+
+on:
+  push:
+    branches: [bench/voicetypr]
+    paths: [.github/workflows/bench-voicetypr.yml]
+  workflow_dispatch:
+    inputs:
+      run_label:
+        description: "cold, warm ..."
+        required: false
+        default: manual
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: ideaplexa/voicetypr
+  PROJECT_REF: f86e571df5bd5c0a4d8950095167b45185fa59d4
+  CARGO_TERM_COLOR: never
+
+jobs:
+  build-macos:
+    name: mac ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: github-macos-15, runner: macos-15 }
+          - { name: groundbox-macos-6vcpu, runner: groundbox-macos-6vcpu }
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+
+      - name: Select Swift 6 toolchain and configure Clang runtime
+        run: |
+          xcode=$(
+            find /Applications -maxdepth 1 \( -type d -o -type l \) \
+              \( -name 'Xcode_1[6-9]*.app' -o -name 'Xcode_[2-9][0-9]*.app' \) \
+              | sort -V \
+              | tail -1
+          )
+          if [ -z "$xcode" ]; then echo "No Xcode >=16 (Swift 6) found on runner" >&2; exit 1; fi
+          echo "Selecting $xcode"
+          sudo xcode-select -s "$xcode"
+          swift --version
+          clang_runtime=$(
+            find "$xcode/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang" \
+              -type f -name 'libclang_rt.osx.a' 2>/dev/null \
+              | sort -V \
+              | tail -1
+          )
+          if [ -n "$clang_runtime" ]; then
+            echo "Linking compiler-rt archive: $clang_runtime"
+            echo "RUSTFLAGS=${RUSTFLAGS:+$RUSTFLAGS }-C link-arg=$clang_runtime" >> "$GITHUB_ENV"
+          else
+            echo "No libclang_rt.osx.a in $xcode; continuing without explicit compiler-rt."
+          fi
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }} label=${{ inputs.run_label || 'cold' }}"
+          sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; sw_vers
+
+      - name: Capture Swift toolchain cache key
+        id: swift-toolchain
+        run: echo "hash=$(swift --version | shasum -a 256 | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Swift Parakeet build
+        id: swift-cache
+        uses: actions/cache@v5
+        with:
+          path: sidecar/parakeet-swift/.build
+          key: parakeet-swift-${{ matrix.name }}-${{ runner.arch }}-${{ steps.swift-toolchain.outputs.hash }}-${{ hashFiles('sidecar/parakeet-swift/Package.swift', 'sidecar/parakeet-swift/Package.resolved', 'sidecar/parakeet-swift/build.sh', 'sidecar/parakeet-swift/Sources/**') }}
+          restore-keys: |
+            parakeet-swift-${{ matrix.name }}-${{ runner.arch }}-${{ steps.swift-toolchain.outputs.hash }}-
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22.19.0'
+          package-manager-cache: false
+
+      - name: Setup pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.13.1 --activate
+          pnpm --version
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@67b7c9de7d66c881487796e401478f3cb00704b0  # 1.91.1
+        with:
+          components: clippy
+
+      - name: Rust cache
+        id: rust-cache
+        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6  # v2.9.2
+        with:
+          workspaces: src-tauri
+          key: ${{ matrix.name }}
+
+      - name: Cache status
+        run: echo "bench-info rust-cache-hit=${{ steps.rust-cache.outputs.cache-hit }} swift-cache-hit=${{ steps.swift-cache.outputs.cache-hit }}"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build frontend
+        run: pnpm build
+
+      - name: Rust tests
+        run: |
+          start=$(date +%s)
+          cd src-tauri && cargo test
+          echo "bench-info step=test seconds=$(( $(date +%s) - start ))"
+
+      - name: Clippy
+        run: |
+          start=$(date +%s)
+          cd src-tauri && cargo clippy --workspace --all-targets -- -D warnings
+          echo "bench-info step=clippy seconds=$(( $(date +%s) - start ))"
+
+      - name: Build Tauri (release)
+        run: |
+          start=$(date +%s)
+          cd src-tauri && cargo build --release
+          echo "bench-info step=release seconds=$(( $(date +%s) - start ))"
+
+      - name: macOS memory
+        if: always()
+        run: sysctl hw.memsize vm.swapusage
