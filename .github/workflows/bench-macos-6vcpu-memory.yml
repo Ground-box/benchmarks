@@ -1,0 +1,79 @@
+name: bench-macos-6vcpu-memory
+run-name: "macos-6vcpu memory | ${{ github.event.head_commit.message || github.event_name }}"
+
+# Four groundbox-macos-6vcpu jobs at once, so two 6 vCPU / 7 GB VMs share each Mac mini (16 GB). Each job builds
+# swift-syntax in Release with xcodebuild (many parallel swift-frontend processes, a few GB each) and samples the
+# guest's memory every 5 s. The host side is read from the Macs' heartbeats while this runs.
+# Lives off main: started by a push to bench/macos-6vcpu-memory that changes this file.
+# bench-run: 1
+on:
+  push:
+    branches: [bench/macos-6vcpu-memory]
+    paths: ['.github/workflows/bench-macos-6vcpu-memory.yml']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: xcodebuild swift-syntax (${{ matrix.n }}/4)
+    runs-on: groundbox-macos-6vcpu
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4]
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info n=${{ matrix.n }} runner=$RUNNER_NAME ncpu=$(sysctl -n hw.ncpu) mem_bytes=$(sysctl -n hw.memsize)"
+          xcodebuild -version | head -1 | sed 's/^/bench-info /'
+      - name: Start memory sampler
+        run: |
+          cat > "$RUNNER_TEMP/sample.sh" <<'SH'
+          while true; do
+            vs=$(vm_stat); ps_=$(echo "$vs" | sed -n 's/.*page size of \([0-9]*\) bytes.*/\1/p')
+            pg() { echo "$vs" | awk -v k="$1" -F: '$1==k {gsub(/[ .]/,"",$2); print $2}'; }
+            free=$(( ( $(pg "Pages free") + $(pg "Pages inactive") + $(pg "Pages speculative") + $(pg "Pages purgeable") ) * ps_ / 1048576 ))
+            comp=$(( $(pg "Pages occupied by compressor") * ps_ / 1048576 ))
+            swap=$(sysctl -n vm.swapusage | sed -n 's/.*used = \([0-9.]*\)M.*/\1/p')
+            lvl=$(sysctl -n kern.memorystatus_vm_pressure_level)
+            pct=$(memory_pressure -Q 2>/dev/null | sed -n 's/.*percentage: \([0-9]*\)%.*/\1/p')
+            echo "$(date -u +%H:%M:%S) avail_mb=$free compressor_mb=$comp swap_used_mb=$swap pressure_level=$lvl free_pct=$pct load1=$(sysctl -n vm.loadavg | awk '{print $2}')"
+            sleep 5
+          done
+          SH
+          nohup bash "$RUNNER_TEMP/sample.sh" > "$RUNNER_TEMP/mem.log" 2>&1 &
+          echo "started"
+      - name: Clone swift-syntax 601.0.1
+        run: git clone -q --depth 1 --branch 601.0.1 https://github.com/swiftlang/swift-syntax.git "$RUNNER_TEMP/src"
+      - name: xcodebuild (Release)
+        working-directory: ${{ runner.temp }}/src
+        run: |
+          scheme=$(xcodebuild -list -json 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); s=(d.get("workspace") or d.get("project") or {}).get("schemes",[]); p=[x for x in s if x.endswith("-Package")]; print((p or s)[0])')
+          echo "bench-info scheme=$scheme"
+          start=$(date +%s)
+          set +e
+          xcodebuild -scheme "$scheme" -destination 'platform=macOS' -configuration Release \
+            -derivedDataPath "$RUNNER_TEMP/dd" -skipMacroValidation -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/build.log" 2>&1
+          rc=$?
+          set -e
+          tail -5 "$RUNNER_TEMP/build.log"
+          echo "bench-info build_seconds=$(( $(date +%s) - start )) build_rc=$rc"
+          exit $rc
+      - name: Memory summary
+        if: always()
+        run: |
+          log="$RUNNER_TEMP/mem.log"
+          echo "bench-info samples=$(wc -l < "$log")"
+          awk '{for(i=2;i<=NF;i++){split($i,a,"="); v[a[1]]=a[2]}
+                if(min==""||v["avail_mb"]<min)min=v["avail_mb"]; if(v["compressor_mb"]>cmax)cmax=v["compressor_mb"];
+                if(v["swap_used_mb"]>smax)smax=v["swap_used_mb"]; if(v["pressure_level"]>lmax)lmax=v["pressure_level"];
+                if(pmin==""||v["free_pct"]<pmin)pmin=v["free_pct"]}
+               END{print "bench-info min_avail_mb="min" max_compressor_mb="cmax" max_swap_used_mb="smax" max_pressure_level="lmax" min_free_pct="pmin}' "$log"
+          echo "--- every sample ---"; cat "$log"
