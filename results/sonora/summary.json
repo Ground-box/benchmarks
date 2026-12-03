@@ -1,0 +1,1010 @@
+{
+ "project_repo": "sonorahq/sonora",
+ "project_commit": "186a4dc2a47efeeb262bbc17bcbeab8e2cd17263",
+ "project_commit_url": "https://github.com/sonorahq/sonora/commit/186a4dc2a47efeeb262bbc17bcbeab8e2cd17263",
+ "workflow": ".github/workflows/bench-sonora.yml",
+ "branch": "bench/sonora",
+ "units": "seconds; exec = job started_at -> completed_at (GitHub Actions jobs API); queue = created_at -> started_at",
+ "runs": [
+  {
+   "n": 1,
+   "kind": "cold",
+   "id": 47032469340,
+   "url": "https://github.com/Ground-box/benchmarks/actions/runs/47032469340"
+  },
+  {
+   "n": 2,
+   "kind": "warm",
+   "id": 47035260382,
+   "url": "https://github.com/Ground-box/benchmarks/actions/runs/47035260382"
+  },
+  {
+   "n": 3,
+   "kind": "warm",
+   "id": 47037442078,
+   "url": "https://github.com/Ground-box/benchmarks/actions/runs/47037442078"
+  }
+ ],
+ "jobs": [
+  {
+   "run": 1,
+   "kind": "cold",
+   "run_id": 47032469340,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47032469340",
+   "job": "github-ubuntu-22.04",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47032469340/job/144000428941",
+   "runner_labels": [
+    "ubuntu-22.04"
+   ],
+   "runner_name": "GitHub Actions 1000001025",
+   "conclusion": "success",
+   "created_at": "2026-12-03T04:04:24Z",
+   "started_at": "2026-12-03T04:04:26Z",
+   "completed_at": "2026-12-03T04:18:55Z",
+   "queue_s": 2,
+   "exec_s": 869,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 1
+    },
+    {
+     "name": "Runner info",
+     "seconds": 0
+    },
+    {
+     "name": "Checkout project",
+     "seconds": 2
+    },
+    {
+     "name": "system dependencies",
+     "seconds": 19
+    },
+    {
+     "name": "rust toolchain",
+     "seconds": 11
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 1
+    },
+    {
+     "name": "Run taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83",
+     "seconds": 1
+    },
+    {
+     "name": "tests",
+     "seconds": 817
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 15
+    },
+    {
+     "name": "Post Checkout project",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ],
+   "bench_info": [
+    "bench-info job=github-ubuntu-22.04 runner=ubuntu-22.04",
+    "bench-info nproc=4",
+    "bench-info mem_kb=16371420",
+    "bench-info cpu=INTEL(R) XEON(R) PLATINUM 8573C",
+    "bench-info arch=x86_64 kernel=6.8.0-1073-azure",
+    "bench-info os=Ubuntu 22.04.5 LTS",
+    "bench-info rustc 1.100.0 (0ef1bc386 2026-11-09)"
+   ],
+   "cache": [
+    "No cache found."
+   ],
+   "tests": [
+    "Summary [   9.420s] 625 tests run: 625 passed, 20 skipped"
+   ]
+  },
+  {
+   "run": 1,
+   "kind": "cold",
+   "run_id": 47032469340,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47032469340",
+   "job": "groundbox-macos-6vcpu",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47032469340/job/144000429231",
+   "runner_labels": [
+    "groundbox-macos-6vcpu"
+   ],
+   "runner_name": "gbx-macos-8sm8ksszj0",
+   "conclusion": "success",
+   "created_at": "2026-12-03T04:04:24Z",
+   "started_at": "2026-12-03T04:04:44Z",
+   "completed_at": "2026-12-03T04:11:24Z",
+   "queue_s": 20,
+   "exec_s": 400,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 2
+    },
+    {
+     "name": "Set up runner",
+     "seconds": 0
+    },
+    {
+     "name": "Runner info",
+     "seconds": 1
+    },
+    {
+     "name": "Checkout project",
+     "seconds": 3
+    },
+    {
+     "name": "rust toolchain",
+     "seconds": 6
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 0
+    },
+    {
+     "name": "clippy",
+     "seconds": 116
+    },
+    {
+     "name": "build",
+     "seconds": 241
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 25
+    },
+    {
+     "name": "Post Checkout project",
+     "seconds": 1
+    },
+    {
+     "name": "Complete job",
+     "seconds": 2
+    }
+   ],
+   "bench_info": [
+    "bench-info job=groundbox-macos-6vcpu runner=groundbox-macos-6vcpu",
+    "bench-info cpu=Apple M6 (Virtual)",
+    "bench-info ncpu=6",
+    "bench-info mem_bytes=7516192768",
+    "bench-info ProductName:\t\tmacOS",
+    "bench-info ProductVersion:\t\t26.6.2",
+    "bench-info BuildVersion:\t\t25G83",
+    "bench-info arch=arm64 kernel=25.6.0",
+    "bench-info Xcode 27.2",
+    "bench-info Build version 27B52",
+    "bench-info rustc 1.100.0 (0ef1bc386 2026-11-09)"
+   ],
+   "cache": [
+    "No cache found."
+   ],
+   "tests": []
+  },
+  {
+   "run": 1,
+   "kind": "cold",
+   "run_id": 47032469340,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47032469340",
+   "job": "groundbox-4vcpu",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47032469340/job/144000429257",
+   "runner_labels": [
+    "groundbox-4vcpu"
+   ],
+   "runner_name": "gbx-4vcpu-bhyxzzg9pg",
+   "conclusion": "success",
+   "created_at": "2026-12-03T04:04:24Z",
+   "started_at": "2026-12-03T04:04:29Z",
+   "completed_at": "2026-12-03T04:11:16Z",
+   "queue_s": 5,
+   "exec_s": 407,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 1
+    },
+    {
+     "name": "Set up runner",
+     "seconds": 1
+    },
+    {
+     "name": "Runner info",
+     "seconds": 0
+    },
+    {
+     "name": "Checkout project",
+     "seconds": 1
+    },
+    {
+     "name": "system dependencies",
+     "seconds": 5
+    },
+    {
+     "name": "rust toolchain",
+     "seconds": 8
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 0
+    },
+    {
+     "name": "Run taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83",
+     "seconds": 1
+    },
+    {
+     "name": "tests",
+     "seconds": 383
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 6
+    },
+    {
+     "name": "Post Checkout project",
+     "seconds": 0
+    },
+    {
+     "name": "Complete runner",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ],
+   "bench_info": [
+    "bench-info job=groundbox-4vcpu runner=groundbox-4vcpu",
+    "bench-info nproc=4",
+    "bench-info mem_kb=16400120",
+    "bench-info cpu=AMD EPYC",
+    "bench-info arch=x86_64 kernel=6.18.63",
+    "bench-info os=Ubuntu 24.04.5 LTS",
+    "bench-info rustc 1.100.0 (0ef1bc386 2026-11-09)"
+   ],
+   "cache": [
+    "Groundbox setup layer: none yet for this repo and branch; this job's setup will be kept for the next",
+    "No cache found."
+   ],
+   "tests": [
+    "Summary [   5.062s] 625 tests run: 625 passed, 20 skipped"
+   ]
+  },
+  {
+   "run": 1,
+   "kind": "cold",
+   "run_id": 47032469340,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47032469340",
+   "job": "github-macos-15",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47032469340/job/144000429494",
+   "runner_labels": [
+    "macos-15"
+   ],
+   "runner_name": "GitHub Actions 1000001026",
+   "conclusion": "success",
+   "created_at": "2026-12-03T04:04:25Z",
+   "started_at": "2026-12-03T04:04:27Z",
+   "completed_at": "2026-12-03T04:22:01Z",
+   "queue_s": 2,
+   "exec_s": 1054,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 2
+    },
+    {
+     "name": "Runner info",
+     "seconds": 0
+    },
+    {
+     "name": "Checkout project",
+     "seconds": 5
+    },
+    {
+     "name": "rust toolchain",
+     "seconds": 12
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 1
+    },
+    {
+     "name": "clippy",
+     "seconds": 356
+    },
+    {
+     "name": "build",
+     "seconds": 629
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 42
+    },
+    {
+     "name": "Post Checkout project",
+     "seconds": 2
+    },
+    {
+     "name": "Complete job",
+     "seconds": 3
+    }
+   ],
+   "bench_info": [
+    "bench-info job=github-macos-15 runner=macos-15",
+    "bench-info cpu=Apple M1 (Virtual)",
+    "bench-info ncpu=3",
+    "bench-info mem_bytes=7516192768",
+    "bench-info ProductName:\t\tmacOS",
+    "bench-info ProductVersion:\t\t15.8.2",
+    "bench-info BuildVersion:\t\t24H232",
+    "bench-info arch=arm64 kernel=24.6.0",
+    "bench-info Xcode 16.4",
+    "bench-info Build version 16F6",
+    "bench-info rustc 1.100.0 (0ef1bc386 2026-11-09)"
+   ],
+   "cache": [
+    "No cache found."
+   ],
+   "tests": []
+  },
+  {
+   "run": 2,
+   "kind": "warm",
+   "run_id": 47035260382,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47035260382",
+   "job": "github-macos-15",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47035260382/job/144009736654",
+   "runner_labels": [
+    "macos-15"
+   ],
+   "runner_name": "GitHub Actions 1000001030",
+   "conclusion": "success",
+   "created_at": "2026-12-03T04:26:25Z",
+   "started_at": "2026-12-03T04:26:29Z",
+   "completed_at": "2026-12-03T04:34:30Z",
+   "queue_s": 4,
+   "exec_s": 481,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 1
+    },
+    {
+     "name": "Runner info",
+     "seconds": 0
+    },
+    {
+     "name": "Checkout project",
+     "seconds": 4
+    },
+    {
+     "name": "rust toolchain",
+     "seconds": 8
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 24
+    },
+    {
+     "name": "clippy",
+     "seconds": 81
+    },
+    {
+     "name": "build",
+     "seconds": 357
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 0
+    },
+    {
+     "name": "Post Checkout project",
+     "seconds": 1
+    },
+    {
+     "name": "Complete job",
+     "seconds": 3
+    }
+   ],
+   "bench_info": [
+    "bench-info job=github-macos-15 runner=macos-15",
+    "bench-info cpu=Apple M1 (Virtual)",
+    "bench-info ncpu=3",
+    "bench-info mem_bytes=7516192768",
+    "bench-info ProductName:\t\tmacOS",
+    "bench-info ProductVersion:\t\t15.8.2",
+    "bench-info BuildVersion:\t\t24H232",
+    "bench-info arch=arm64 kernel=24.6.0",
+    "bench-info Xcode 16.4",
+    "bench-info Build version 16F6",
+    "bench-info rustc 1.100.0 (0ef1bc386 2026-11-09)"
+   ],
+   "cache": [
+    "Cache hit for: v0-rust-lint-build-aarch64-apple-darwin-github-macos-15-macos-Darwin-arm64-7fb3570a-04b7e909",
+    "Restored from cache key \"v0-rust-lint-build-aarch64-apple-darwin-github-macos-15-macos-Darwin-arm64-7fb3570a-04b7e909\" full match: true."
+   ],
+   "tests": []
+  },
+  {
+   "run": 2,
+   "kind": "warm",
+   "run_id": 47035260382,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47035260382",
+   "job": "groundbox-4vcpu",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47035260382/job/144009736987",
+   "runner_labels": [
+    "groundbox-4vcpu"
+   ],
+   "runner_name": "gbx-4vcpu-fubkxxc8uo",
+   "conclusion": "success",
+   "created_at": "2026-12-03T04:26:25Z",
+   "started_at": "2026-12-03T04:26:29Z",
+   "completed_at": "2026-12-03T04:27:40Z",
+   "queue_s": 4,
+   "exec_s": 71,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 0
+    },
+    {
+     "name": "Set up runner",
+     "seconds": 2
+    },
+    {
+     "name": "Runner info",
+     "seconds": 1
+    },
+    {
+     "name": "Checkout project",
+     "seconds": 1
+    },
+    {
+     "name": "system dependencies",
+     "seconds": 4
+    },
+    {
+     "name": "rust toolchain",
+     "seconds": 0
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 3
+    },
+    {
+     "name": "Run taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83",
+     "seconds": 0
+    },
+    {
+     "name": "tests",
+     "seconds": 57
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 0
+    },
+    {
+     "name": "Post Checkout project",
+     "seconds": 0
+    },
+    {
+     "name": "Complete runner",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ],
+   "bench_info": [
+    "bench-info job=groundbox-4vcpu runner=groundbox-4vcpu",
+    "bench-info nproc=4",
+    "bench-info mem_kb=16400120",
+    "bench-info cpu=AMD EPYC",
+    "bench-info arch=x86_64 kernel=6.18.63",
+    "bench-info os=Ubuntu 24.04.5 LTS",
+    "bench-info rustc 1.100.0 (0ef1bc386 2026-11-09)"
+   ],
+   "cache": [
+    "Groundbox setup layer: restored gbx-setup-140d604e995eb7f2d1fc0d4d5c423ae95e6f4ff8 (1356991928 bytes unpacked) in 2089 ms",
+    "Cache hit for: v0-rust-ci-test-groundbox-4vcpu-linux-Linux-x64-d913a39c-04b7e909",
+    "Restored from cache key \"v0-rust-ci-test-groundbox-4vcpu-linux-Linux-x64-d913a39c-04b7e909\" full match: true."
+   ],
+   "tests": [
+    "Summary [   4.790s] 625 tests run: 625 passed, 20 skipped"
+   ]
+  },
+  {
+   "run": 2,
+   "kind": "warm",
+   "run_id": 47035260382,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47035260382",
+   "job": "groundbox-macos-6vcpu",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47035260382/job/144009737002",
+   "runner_labels": [
+    "groundbox-macos-6vcpu"
+   ],
+   "runner_name": "gbx-macos-sgb6ncf0ij",
+   "conclusion": "success",
+   "created_at": "2026-12-03T04:26:25Z",
+   "started_at": "2026-12-03T04:26:45Z",
+   "completed_at": "2026-12-03T04:31:03Z",
+   "queue_s": 20,
+   "exec_s": 258,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 2
+    },
+    {
+     "name": "Set up runner",
+     "seconds": 0
+    },
+    {
+     "name": "Runner info",
+     "seconds": 2
+    },
+    {
+     "name": "Checkout project",
+     "seconds": 3
+    },
+    {
+     "name": "rust toolchain",
+     "seconds": 6
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 1
+    },
+    {
+     "name": "clippy",
+     "seconds": 90
+    },
+    {
+     "name": "build",
+     "seconds": 135
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 14
+    },
+    {
+     "name": "Post Checkout project",
+     "seconds": 1
+    },
+    {
+     "name": "Complete job",
+     "seconds": 1
+    }
+   ],
+   "bench_info": [
+    "bench-info job=groundbox-macos-6vcpu runner=groundbox-macos-6vcpu",
+    "bench-info cpu=Apple M6 (Virtual)",
+    "bench-info ncpu=6",
+    "bench-info mem_bytes=7516192768",
+    "bench-info ProductName:\t\tmacOS",
+    "bench-info ProductVersion:\t\t26.6.2",
+    "bench-info BuildVersion:\t\t25G83",
+    "bench-info arch=arm64 kernel=25.6.0",
+    "bench-info Xcode 27.2",
+    "bench-info Build version 27B52",
+    "bench-info rustc 1.100.0 (0ef1bc386 2026-11-09)"
+   ],
+   "cache": [
+    "No cache found."
+   ],
+   "tests": []
+  },
+  {
+   "run": 2,
+   "kind": "warm",
+   "run_id": 47035260382,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47035260382",
+   "job": "github-ubuntu-22.04",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47035260382/job/144009737012",
+   "runner_labels": [
+    "ubuntu-22.04"
+   ],
+   "runner_name": "GitHub Actions 1000001031",
+   "conclusion": "success",
+   "created_at": "2026-12-03T04:26:25Z",
+   "started_at": "2026-12-03T04:26:27Z",
+   "completed_at": "2026-12-03T04:41:57Z",
+   "queue_s": 2,
+   "exec_s": 930,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 2
+    },
+    {
+     "name": "Runner info",
+     "seconds": 0
+    },
+    {
+     "name": "Checkout project",
+     "seconds": 2
+    },
+    {
+     "name": "system dependencies",
+     "seconds": 19
+    },
+    {
+     "name": "rust toolchain",
+     "seconds": 11
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 1
+    },
+    {
+     "name": "Run taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83",
+     "seconds": 0
+    },
+    {
+     "name": "tests",
+     "seconds": 840
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 51
+    },
+    {
+     "name": "Post Checkout project",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ],
+   "bench_info": [
+    "bench-info job=github-ubuntu-22.04 runner=ubuntu-22.04",
+    "bench-info nproc=4",
+    "bench-info mem_kb=16372436",
+    "bench-info cpu=AMD EPYC 7763 64-Core Processor",
+    "bench-info arch=x86_64 kernel=6.8.0-1073-azure",
+    "bench-info os=Ubuntu 22.04.5 LTS",
+    "bench-info rustc 1.100.0 (0ef1bc386 2026-11-09)"
+   ],
+   "cache": [
+    "No cache found."
+   ],
+   "tests": [
+    "Summary [  11.092s] 625 tests run: 625 passed, 20 skipped"
+   ]
+  },
+  {
+   "run": 3,
+   "kind": "warm",
+   "run_id": 47037442078,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47037442078",
+   "job": "github-ubuntu-22.04",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47037442078/job/144017087328",
+   "runner_labels": [
+    "ubuntu-22.04"
+   ],
+   "runner_name": "GitHub Actions 1000001034",
+   "conclusion": "success",
+   "created_at": "2026-12-03T04:44:21Z",
+   "started_at": "2026-12-03T04:44:23Z",
+   "completed_at": "2026-12-03T04:47:09Z",
+   "queue_s": 2,
+   "exec_s": 166,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 1
+    },
+    {
+     "name": "Runner info",
+     "seconds": 0
+    },
+    {
+     "name": "Checkout project",
+     "seconds": 2
+    },
+    {
+     "name": "system dependencies",
+     "seconds": 19
+    },
+    {
+     "name": "rust toolchain",
+     "seconds": 9
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 16
+    },
+    {
+     "name": "Run taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83",
+     "seconds": 2
+    },
+    {
+     "name": "tests",
+     "seconds": 115
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 0
+    },
+    {
+     "name": "Post Checkout project",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ],
+   "bench_info": [
+    "bench-info job=github-ubuntu-22.04 runner=ubuntu-22.04",
+    "bench-info nproc=4",
+    "bench-info mem_kb=16372436",
+    "bench-info cpu=AMD EPYC 9V74 80-Core Processor",
+    "bench-info arch=x86_64 kernel=6.8.0-1073-azure",
+    "bench-info os=Ubuntu 22.04.5 LTS",
+    "bench-info rustc 1.100.0 (0ef1bc386 2026-11-09)"
+   ],
+   "cache": [
+    "Cache hit for: v0-rust-ci-test-github-ubuntu-22.04-linux-Linux-x64-4e865e18-04b7e909",
+    "Restored from cache key \"v0-rust-ci-test-github-ubuntu-22.04-linux-Linux-x64-4e865e18-04b7e909\" full match: true."
+   ],
+   "tests": [
+    "Summary [   8.759s] 625 tests run: 625 passed, 20 skipped"
+   ]
+  },
+  {
+   "run": 3,
+   "kind": "warm",
+   "run_id": 47037442078,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47037442078",
+   "job": "groundbox-macos-6vcpu",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47037442078/job/144017087579",
+   "runner_labels": [
+    "groundbox-macos-6vcpu"
+   ],
+   "runner_name": "gbx-macos-zqsb03smr1",
+   "conclusion": "success",
+   "created_at": "2026-12-03T04:44:21Z",
+   "started_at": "2026-12-03T04:44:40Z",
+   "completed_at": "2026-12-03T04:46:32Z",
+   "queue_s": 19,
+   "exec_s": 112,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 2
+    },
+    {
+     "name": "Set up runner",
+     "seconds": 0
+    },
+    {
+     "name": "Runner info",
+     "seconds": 1
+    },
+    {
+     "name": "Checkout project",
+     "seconds": 4
+    },
+    {
+     "name": "rust toolchain",
+     "seconds": 6
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 6
+    },
+    {
+     "name": "clippy",
+     "seconds": 17
+    },
+    {
+     "name": "build",
+     "seconds": 71
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 0
+    },
+    {
+     "name": "Post Checkout project",
+     "seconds": 1
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ],
+   "bench_info": [
+    "bench-info job=groundbox-macos-6vcpu runner=groundbox-macos-6vcpu",
+    "bench-info cpu=Apple M6 (Virtual)",
+    "bench-info ncpu=6",
+    "bench-info mem_bytes=7516192768",
+    "bench-info ProductName:\t\tmacOS",
+    "bench-info ProductVersion:\t\t26.6.2",
+    "bench-info BuildVersion:\t\t25G83",
+    "bench-info arch=arm64 kernel=25.6.0",
+    "bench-info Xcode 27.2",
+    "bench-info Build version 27B52",
+    "bench-info rustc 1.100.0 (0ef1bc386 2026-11-09)"
+   ],
+   "cache": [
+    "Cache hit for: v0-rust-lint-build-aarch64-apple-darwin-groundbox-macos-6vcpu-macos-Darwin-arm64-7cf66d6b-04b7e909",
+    "Restored from cache key \"v0-rust-lint-build-aarch64-apple-darwin-groundbox-macos-6vcpu-macos-Darwin-arm64-7cf66d6b-04b7e909\" full match: true."
+   ],
+   "tests": []
+  },
+  {
+   "run": 3,
+   "kind": "warm",
+   "run_id": 47037442078,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47037442078",
+   "job": "github-macos-15",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47037442078/job/144017087754",
+   "runner_labels": [
+    "macos-15"
+   ],
+   "runner_name": "GitHub Actions 1000001035",
+   "conclusion": "success",
+   "created_at": "2026-12-03T04:44:21Z",
+   "started_at": "2026-12-03T04:44:23Z",
+   "completed_at": "2026-12-03T05:08:40Z",
+   "queue_s": 2,
+   "exec_s": 1457,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 2
+    },
+    {
+     "name": "Runner info",
+     "seconds": 0
+    },
+    {
+     "name": "Checkout project",
+     "seconds": 5
+    },
+    {
+     "name": "rust toolchain",
+     "seconds": 13
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 2
+    },
+    {
+     "name": "clippy",
+     "seconds": 590
+    },
+    {
+     "name": "build",
+     "seconds": 787
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 49
+    },
+    {
+     "name": "Post Checkout project",
+     "seconds": 1
+    },
+    {
+     "name": "Complete job",
+     "seconds": 5
+    }
+   ],
+   "bench_info": [
+    "bench-info job=github-macos-15 runner=macos-15",
+    "bench-info cpu=Apple M1 (Virtual)",
+    "bench-info ncpu=3",
+    "bench-info mem_bytes=7516192768",
+    "bench-info ProductName:\t\tmacOS",
+    "bench-info ProductVersion:\t\t15.8.2",
+    "bench-info BuildVersion:\t\t24H232",
+    "bench-info arch=arm64 kernel=24.6.0",
+    "bench-info Xcode 16.4",
+    "bench-info Build version 16F6",
+    "bench-info rustc 1.100.0 (0ef1bc386 2026-11-09)"
+   ],
+   "cache": [
+    "No cache found."
+   ],
+   "tests": []
+  },
+  {
+   "run": 3,
+   "kind": "warm",
+   "run_id": 47037442078,
+   "run_url": "https://github.com/Ground-box/benchmarks/actions/runs/47037442078",
+   "job": "groundbox-4vcpu",
+   "job_url": "https://github.com/Ground-box/benchmarks/actions/runs/47037442078/job/144017087864",
+   "runner_labels": [
+    "groundbox-4vcpu"
+   ],
+   "runner_name": "gbx-4vcpu-i3zo275co3",
+   "conclusion": "success",
+   "created_at": "2026-12-03T04:44:21Z",
+   "started_at": "2026-12-03T04:44:22Z",
+   "completed_at": "2026-12-03T04:45:33Z",
+   "queue_s": 1,
+   "exec_s": 71,
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 0
+    },
+    {
+     "name": "Set up runner",
+     "seconds": 2
+    },
+    {
+     "name": "Runner info",
+     "seconds": 0
+    },
+    {
+     "name": "Checkout project",
+     "seconds": 1
+    },
+    {
+     "name": "system dependencies",
+     "seconds": 5
+    },
+    {
+     "name": "rust toolchain",
+     "seconds": 1
+    },
+    {
+     "name": "Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 3
+    },
+    {
+     "name": "Run taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83",
+     "seconds": 0
+    },
+    {
+     "name": "tests",
+     "seconds": 55
+    },
+    {
+     "name": "Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "seconds": 1
+    },
+    {
+     "name": "Post Checkout project",
+     "seconds": 0
+    },
+    {
+     "name": "Complete runner",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ],
+   "bench_info": [
+    "bench-info job=groundbox-4vcpu runner=groundbox-4vcpu",
+    "bench-info nproc=4",
+    "bench-info mem_kb=16400120",
+    "bench-info cpu=AMD EPYC",
+    "bench-info arch=x86_64 kernel=6.18.63",
+    "bench-info os=Ubuntu 24.04.5 LTS",
+    "bench-info rustc 1.100.0 (0ef1bc386 2026-11-09)"
+   ],
+   "cache": [
+    "Groundbox setup layer: restored gbx-setup-140d604e995eb7f2d1fc0d4d5c423ae95e6f4ff8 (1356991928 bytes unpacked) in 2255 ms",
+    "Cache hit for: v0-rust-ci-test-groundbox-4vcpu-linux-Linux-x64-d913a39c-04b7e909",
+    "Restored from cache key \"v0-rust-ci-test-groundbox-4vcpu-linux-Linux-x64-d913a39c-04b7e909\" full match: true."
+   ],
+   "tests": [
+    "Summary [   4.837s] 625 tests run: 625 passed, 20 skipped"
+   ]
+  }
+ ]
+}
