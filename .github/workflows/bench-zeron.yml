@@ -207,13 +207,27 @@ jobs:
           rustup show active-toolchain || rustup toolchain install
           rustc --version | sed 's/^/bench-info /'
       # Upstream's apt-install.sh refreshes only the deb822 ubuntu.sources file
-      # that GitHub's image ships; images with a classic sources.list need one
-      # plain refresh first. No-op where ubuntu.sources exists.
-      - name: Refresh apt lists (images without ubuntu.sources)
+      # that GitHub's image ships (it points apt at that one file). Images
+      # with a classic sources.list get an equivalent ubuntu.sources first.
+      # No-op where ubuntu.sources exists.
+      - name: Provide ubuntu.sources (images without it)
         run: |
           if [ ! -f /etc/apt/sources.list.d/ubuntu.sources ]; then
-            echo "bench-info apt: no ubuntu.sources, running apt-get update"
-            sudo apt-get update -qq
+            echo "bench-info apt: no ubuntu.sources, writing a deb822 one"
+            . /etc/os-release
+            sudo tee /etc/apt/sources.list.d/ubuntu.sources >/dev/null <<EOT
+          Types: deb
+          URIs: http://archive.ubuntu.com/ubuntu/
+          Suites: $VERSION_CODENAME $VERSION_CODENAME-updates $VERSION_CODENAME-backports
+          Components: main restricted universe multiverse
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+          Types: deb
+          URIs: http://security.ubuntu.com/ubuntu/
+          Suites: $VERSION_CODENAME-security
+          Components: main restricted universe multiverse
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          EOT
           fi
       - name: Install system packages
         run: bash scripts/ci/apt-install.sh libasound2-dev pkg-config cmake
