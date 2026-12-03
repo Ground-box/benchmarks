@@ -60,7 +60,7 @@ Want this on your own CI? Install the Groundbox GitHub App and change `runs-on: 
 
 The ten-project series above is a Linux 2 vCPU comparison under one harness. We have also run several projects' own GitHub Actions workflows side by side on Groundbox and GitHub-hosted runners, including macOS.
 
-Times are job execution (`started_at` to `completed_at`), excluding queue wait. Each comparison uses the same commit and the same workflow in the same Actions run. Full notes, caveats, and run links are in [results/project-ci.md](results/project-ci.md). This table will be updated as more comparisons finish.
+Times are job execution (`started_at` to `completed_at`), excluding queue wait. Each comparison uses the same commit and the same workflow in the same Actions run. Full notes, caveats, and run links are in [results/project-ci.md](results/project-ci.md). Some rows carry caveats (cache misses, test failures, runner capacity); read them in [results/project-ci.md](results/project-ci.md) before quoting a number. This table will be updated as more comparisons finish.
 
 | Project | What was measured | Groundbox | GitHub | Speedup |
 | --- | --- | --- | --- | --- |
@@ -88,9 +88,28 @@ Times are job execution (`started_at` to `completed_at`), excluding queue wait. 
 | [Pinvou/pinvou-agent](https://github.com/Pinvou/pinvou-agent) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-22.04`) | 9m 32s | 20m 01s | 2.10× |
 | [Pinvou/pinvou-agent](https://github.com/Pinvou/pinvou-agent) | Linux, warm | 5m 52s | 12m 40s | 2.16× |
 | [Pinvou/pinvou-agent](https://github.com/Pinvou/pinvou-agent) | Linux, `groundbox-8vcpu` vs `ubuntu-22.04` | 12m 33s cold / 5m 29s warm | 20m 01s / 12m 40s | 2.31× warm |
-| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Mac, Rust clippy + wasm + tests, cold (`groundbox-macos` vs `macos-15`) | 13m 23s (~$0.67) | 75m 10s (~$4.71) | 5.62× |
-| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Mac, run 2 (Groundbox missed cache; GitHub restored cache) | 13m 09s (~$0.66) | 68m 55s (~$4.28) | 5.24× |
-| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Linux, full-debug `cargo test --workspace` | failed, disk full on ~59 GB VM | 90m 17s cold / 101m 49s warm (`ubuntu-22.04`) | n/a |
+| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Mac, Rust clippy + wasm + tests, cold (`groundbox-macos` vs `macos-15`) | 13m 12s | 75m 10s | 5.69× |
+| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Mac, warm (cache restored) | 11m 53s | 68m 55s | 5.80× |
+| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-22.04`) | 46m 45s | 90m 17s | 1.93× |
+| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Linux, warm (`groundbox-4vcpu`, full cache hit) | 52m 07s | 101m 49s | 1.95× |
+| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Linux, cold (`groundbox-8vcpu` vs `ubuntu-22.04`) | 32m 30s | 90m 17s | 2.78× |
+| [ideaplexa/voicetypr](https://github.com/ideaplexa/voicetypr) | Mac only, Swift + Rust, cold (`groundbox-macos-6vcpu` vs `macos-15`) | 12m 31s (~$0.31) | 56m 21s (~$3.53) | 4.50× |
+| [ideaplexa/voicetypr](https://github.com/ideaplexa/voicetypr) | Mac, warm (cache hit) | 5m 51s (~$0.15) | 22m 08s (~$1.43) | 3.78× |
+| [Open-Less/openless](https://github.com/Open-Less/openless) | Mac, cold (`groundbox-macos-6vcpu` vs `macos-15`) | 3m 58s (~$0.10) | 14m 18s (~$0.93) | 3.61× |
+| [Open-Less/openless](https://github.com/Open-Less/openless) | Mac, warm | 2m 11s (~$0.055) | 5m 49s (~$0.37) | 2.66× |
+| [Open-Less/openless](https://github.com/Open-Less/openless) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-24.04`) | 6m 30s | 10m 53s | 1.67× |
+| [Open-Less/openless](https://github.com/Open-Less/openless) | Linux, warm | 5m 05s | 7m 39s | 1.50× |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | Mac native, cold (`groundbox-macos-6vcpu` vs `macos-15`) | 3m 19s (~$0.08) | 19m 42s (~$1.24) | 5.94× |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | Mac native, warm | 1m 38s (~$0.04) | 3m 37s (~$0.25) | 2.21× |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | Mac iOS (xcodebuild + iPhone simulator), cold | 4m 14s (~$0.11) | 20m 24s (~$1.30) | 4.82× |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | Mac iOS, warm | 2m 25s (~$0.06) | 8m 39s (~$0.56) | 3.58× |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | Linux core, cold (`groundbox-4vcpu` vs `ubuntu-24.04`) | 9m 21s | 15m 20s | 1.64× |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | Linux core, warm | 5m 33s | 11m 22s | 2.05× |
+| [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) | Mac, cold (`groundbox-macos-6vcpu` vs `macos-15`) | 12m 38s (~$0.32) | 71m 26s (~$4.46) | 5.65× |
+| [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) | Mac, earlier cold pair | 11m 33s | 40m 52s | 3.54× |
+| [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) | Mac, warm | 11m 50s (~$0.30) | 43m 54s (~$2.73) | 3.71× |
+| [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-24.04`) | 6m 44s | 11m 05s | 1.65× |
+| [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) | Linux, warm | 6m 26s | 9m 05s | 1.41× |
 
 ## What is compared
 
