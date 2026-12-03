@@ -29,6 +29,7 @@ The same GitHub Actions jobs, run on Groundbox runners and on GitHub-hosted runn
 
 - Results: [results/summary.md](results/summary.md) and [results/summary.json](results/summary.json)
 - Raw data, one file per run: [results/raw](results/raw)
+- Project CI comparisons, including macOS: [results/project-ci.md](results/project-ci.md)
 
 Groundbox ran this benchmark on its own service. Read the method, and rerun it if you doubt a number.
 
@@ -54,6 +55,61 @@ Across the ten projects, the median speed-up was **2.4× with a warm cache** and
 \* {fmt} warm on Groundbox was slower because of a cache bug, since fixed. Measured again after the fix: 7 s on Groundbox against 29 s on GitHub. See [Limits](#limits). The 2.4× median above counts the slower, pre-fix number.
 
 Want this on your own CI? Install the Groundbox GitHub App and change `runs-on: ubuntu-latest` to `runs-on: groundbox-2vcpu`. Free: 3,000 CI minutes a month, no card. [Start here](https://groundbox.dev/docs/ci?utm_source=github&utm_medium=readme&utm_campaign=benchmarks).
+
+## Project CI comparisons
+
+The ten-project series above is a Linux 2 vCPU comparison under one harness. We have also run several projects' own GitHub Actions workflows side by side on Groundbox and GitHub-hosted runners, including macOS.
+
+Times are job execution (`started_at` to `completed_at`), excluding queue wait. Each comparison uses the same commit and the same workflow in the same Actions run. Full notes, caveats, and run links are in [results/project-ci.md](results/project-ci.md). Some rows carry caveats (cache misses, test failures, runner capacity); read them in [results/project-ci.md](results/project-ci.md) before quoting a number. This table will be updated as more comparisons finish.
+
+| Project | What was measured | Groundbox | GitHub | Speedup |
+| --- | --- | --- | --- | --- |
+| [formray/earendel](https://github.com/formray/earendel) | Mac, Rust host build and test compile, cold average (`groundbox-macos` vs `macos-latest`) | 3m 38s | 24m 42s | 6.80× |
+| [pch/rawmakase](https://github.com/pch/rawmakase) | Mac, full build and 2,506 tests, cold (`groundbox-macos` vs `macos-15`) | 8m 56s | 45m 29s | 5.09× |
+| [pch/rawmakase](https://github.com/pch/rawmakase) | Mac, warm | 6m 38s | 30m 44s | 4.63× |
+| [pch/rawmakase](https://github.com/pch/rawmakase) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-latest`) | 12m 02s | 29m 40s | 2.47× |
+| [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) | Mac Playwright, per shard (`groundbox-macos` vs `macos-26`) | 3m 42s to 7m 07s | 16m 45s to 25m 17s | 2.7× to 5.2× |
+| [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) | Linux `other`, cold (`groundbox-4vcpu` vs `ubuntu-latest`) | 5m 31s | 7m 11s | 1.30× |
+| [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) | Linux `other`, warm | 6m 09s | 6m 46s | 1.10× |
+| [compozy/compozy](https://github.com/compozy/compozy) | Linux `go-test` shard 2/8, cold (`groundbox-4vcpu` vs GitHub) | 22m 04s | 30m 58s | 1.40× |
+| [compozy/compozy](https://github.com/compozy/compozy) | Linux `go-test` shard 2/8, cold (`groundbox-8vcpu` vs GitHub) | 15m 43s | 30m 58s | 1.97× |
+| [compozy/compozy](https://github.com/compozy/compozy) | Linux `go-test` shard 2/8, warm (`groundbox-4vcpu` / `groundbox-8vcpu`) | 10m 04s / 9m 56s | 18m 22s | 1.82× / 1.85× |
+| [compozy/compozy](https://github.com/compozy/compozy) | Mac `go-peer-darwin`, cold (`groundbox-macos` vs `macos-latest`) | 1m 06s | 3m 59s | 3.62× |
+| [sonorahq/sonora](https://github.com/sonorahq/sonora) | Mac, Rust workspace, cold (`groundbox-macos-6vcpu` vs `macos-15`) | 6m 40s (~$0.17) | 17m 34s (~$1.12) | 2.63× |
+| [sonorahq/sonora](https://github.com/sonorahq/sonora) | Mac, warm | 1m 52s (~$0.05) | 8m 01s (~$0.56) | 4.29× |
+| [sonorahq/sonora](https://github.com/sonorahq/sonora) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-22.04`) | 6m 47s | 14m 29s | 2.14× |
+| [sonorahq/sonora](https://github.com/sonorahq/sonora) | Linux, warm | 1m 11s | 2m 46s | 2.34× |
+| [ModernRelay/omnigraph](https://github.com/ModernRelay/omnigraph) | Mac, Rust release archive, cold (`groundbox-macos-6vcpu` vs `macos-15`) | 16m 31s (~$0.41) | 73m 54s (~$4.59) | 4.47× |
+| [ModernRelay/omnigraph](https://github.com/ModernRelay/omnigraph) | Mac, run 2 (Groundbox missed cache) | 16m 38s (~$0.42) | 80m 56s (~$5.02) | 4.87× |
+| [ModernRelay/omnigraph](https://github.com/ModernRelay/omnigraph) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-24.04`) | 27m 33s | 58m 00s | 2.11× |
+| [ModernRelay/omnigraph](https://github.com/ModernRelay/omnigraph) | Linux, warm | 23m 15s | 34m 31s | 1.48× |
+| [Pinvou/pinvou-agent](https://github.com/Pinvou/pinvou-agent) | Mac, Rust PR check, cold (`groundbox-macos-6vcpu` vs `macos-15`) | 10m 17s (~$0.26) | 32m 48s (~$2.05) | 3.19× |
+| [Pinvou/pinvou-agent](https://github.com/Pinvou/pinvou-agent) | Mac, warm | 4m 32s (~$0.11) | 17m 34s (~$1.12) | 3.88× |
+| [Pinvou/pinvou-agent](https://github.com/Pinvou/pinvou-agent) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-22.04`) | 9m 32s | 20m 01s | 2.10× |
+| [Pinvou/pinvou-agent](https://github.com/Pinvou/pinvou-agent) | Linux, warm | 5m 52s | 12m 40s | 2.16× |
+| [Pinvou/pinvou-agent](https://github.com/Pinvou/pinvou-agent) | Linux, `groundbox-8vcpu` vs `ubuntu-22.04` | 12m 33s cold / 5m 29s warm | 20m 01s / 12m 40s | 2.31× warm |
+| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Mac, Rust clippy + wasm + tests, cold (`groundbox-macos` vs `macos-15`) | 13m 12s | 75m 10s | 5.69× |
+| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Mac, warm (cache restored) | 11m 53s | 68m 55s | 5.80× |
+| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-22.04`) | 46m 45s | 90m 17s | 1.93× |
+| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Linux, warm (`groundbox-4vcpu`, full cache hit) | 52m 07s | 101m 49s | 1.95× |
+| [IPedrax/BIMCraft](https://github.com/IPedrax/BIMCraft) | Linux, cold (`groundbox-8vcpu` vs `ubuntu-22.04`) | 32m 30s | 90m 17s | 2.78× |
+| [ideaplexa/voicetypr](https://github.com/ideaplexa/voicetypr) | Mac only, Swift + Rust, cold (`groundbox-macos-6vcpu` vs `macos-15`) | 12m 31s (~$0.31) | 56m 21s (~$3.53) | 4.50× |
+| [ideaplexa/voicetypr](https://github.com/ideaplexa/voicetypr) | Mac, warm (cache hit) | 5m 51s (~$0.15) | 22m 08s (~$1.43) | 3.78× |
+| [Open-Less/openless](https://github.com/Open-Less/openless) | Mac, cold (`groundbox-macos-6vcpu` vs `macos-15`) | 3m 58s (~$0.10) | 14m 18s (~$0.93) | 3.61× |
+| [Open-Less/openless](https://github.com/Open-Less/openless) | Mac, warm | 2m 11s (~$0.055) | 5m 49s (~$0.37) | 2.66× |
+| [Open-Less/openless](https://github.com/Open-Less/openless) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-24.04`) | 6m 30s | 10m 53s | 1.67× |
+| [Open-Less/openless](https://github.com/Open-Less/openless) | Linux, warm | 5m 05s | 7m 39s | 1.50× |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | Mac native, cold (`groundbox-macos-6vcpu` vs `macos-15`) | 3m 19s (~$0.08) | 19m 42s (~$1.24) | 5.94× |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | Mac native, warm | 1m 38s (~$0.04) | 3m 37s (~$0.25) | 2.21× |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | Mac iOS (xcodebuild + iPhone simulator), cold | 4m 14s (~$0.11) | 20m 24s (~$1.30) | 4.82× |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | Mac iOS, warm | 2m 25s (~$0.06) | 8m 39s (~$0.56) | 3.58× |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | Linux core, cold (`groundbox-4vcpu` vs `ubuntu-24.04`) | 9m 21s | 15m 20s | 1.64× |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | Linux core, warm | 5m 33s | 11m 22s | 2.05× |
+| [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) | Mac, cold (`groundbox-macos-6vcpu` vs `macos-15`) | 12m 38s (~$0.32) | 71m 26s (~$4.46) | 5.65× |
+| [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) | Mac, earlier cold pair | 11m 33s | 40m 52s | 3.54× |
+| [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) | Mac, warm | 11m 50s (~$0.30) | 43m 54s (~$2.73) | 3.71× |
+| [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-24.04`) | 6m 44s | 11m 05s | 1.65× |
+| [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) | Linux, warm | 6m 26s | 9m 05s | 1.41× |
 
 ## What is compared
 
