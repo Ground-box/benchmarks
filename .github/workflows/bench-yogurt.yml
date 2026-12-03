@@ -13,7 +13,7 @@ run-name: "yogurt | ${{ inputs.tag || github.event.head_commit.message || github
 
 # workflow_dispatch only works for workflows on the default branch, and this one must stay off main, so each benchmark
 # run is started by a push to bench/yogurt that changes this file (the `bench-run` line below).
-# bench-run: 1 (cold, after setup fixes: Electron binary installed once before tests)
+# bench-run: 2 (warm)
 on:
   push:
     branches: [bench/yogurt]
