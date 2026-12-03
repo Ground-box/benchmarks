@@ -1,0 +1,211 @@
+name: bench-zeron
+run-name: "zeron | ${{ github.event_name }} | ${{ inputs.tag || 'run-1-cold' }} | ${{ github.sha }}"
+
+# Benchmark of zeronsh/zeron's own CI jobs on GitHub-hosted runners vs
+# Groundbox runners. Same steps on every runner; only `runs-on` changes.
+# Zero secrets.
+#
+# macOS native  = .github/workflows/macos.yml `macos-native` (macos-latest):
+#   stable Rust, cargo-nextest 0.9.146 (sha-checked), build tests + binaries,
+#   then the updater / preview / CoreText / CLI nextest run (ci profile).
+# macOS iOS     = .github/workflows/macos.yml `ios-tests` (macos-latest):
+#   newest Xcode 26 + iPhone simulator, Rust core for aarch64-apple-ios-sim,
+#   xcodebuild ZeronTests on the simulator.
+# Linux core    = .github/workflows/ui-tests.yml `core-tests` (ubuntu-24.04):
+#   apt libasound2-dev pkg-config cmake, nextest, scripts/ci/test-core.sh.
+# Left out: the plan/admit queue jobs (need the repo's GITHUB_TOKEN/vars),
+#   the pass-key cache saves and artifact uploads.
+#
+# Cache: Swatinem/rust-cache keyed per runner (upstream only saves on main),
+# so each runner warms its own. Run 1 (cold) = push; run 2 (warm) = dispatch.
+on:
+  push:
+    branches: [bench/zeron]
+    paths-ignore: ['results/**']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Free text to find this run (e.g. run-2-warm)
+        required: false
+        default: manual
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: zeronsh/zeron
+  PROJECT_REF: e0405d4f0dd674c08410084ad70b4c975ff129d6
+  NEXTEST_PROFILE: ci
+  ZERON_STRESS_ROUNDS: '14'
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  macos-native:
+    name: native-${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-macos-15
+            runner: macos-15
+          - name: groundbox-macos-6vcpu
+            runner: groundbox-macos-6vcpu
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info cpu=$(sysctl -n machdep.cpu.brand_string)"
+          echo "bench-info ncpu=$(sysctl -n hw.ncpu)"
+          echo "bench-info mem_bytes=$(sysctl -n hw.memsize)"
+          sw_vers | sed 's/^/bench-info /'
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Rust toolchain
+        run: |
+          rustup update stable --no-self-update
+          rustup show active-toolchain || rustup toolchain install
+          rustc --version | sed 's/^/bench-info /'
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: macos-native-${{ matrix.name }}
+          cache-on-failure: true
+      - name: Install cargo-nextest
+        run: |
+          version=0.9.146
+          sha256=39785160b3c2f6ed9a765049cf4fa79f3b39aa02eb7598a5a0e2a1a0b9ffb9a8
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 5 -o "$RUNNER_TEMP/nextest.tar.gz" \
+            "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-$version/cargo-nextest-$version-universal-apple-darwin.tar.gz"
+          echo "$sha256  $RUNNER_TEMP/nextest.tar.gz" | shasum -a 256 -c -
+          bin="$RUNNER_TEMP/nextest-bin"
+          mkdir -p "$bin"
+          tar -xzf "$RUNNER_TEMP/nextest.tar.gz" -C "$bin" cargo-nextest
+          echo "$bin" >> "$GITHUB_PATH"
+      - name: Build tests and the binaries
+        run: |
+          cargo nextest run --config-file scripts/ci/nextest.toml --no-run --locked \
+            -p zeron-update -p zeron-preview -p zeron-text -p zeron \
+            --lib --bins --tests
+      - name: Updater, preview, CoreText and command-line tests
+        run: |
+          cargo nextest run --config-file scripts/ci/nextest.toml --no-fail-fast --locked \
+            -p zeron-update -p zeron-preview -p zeron-text -p zeron \
+            --lib --bins --tests \
+            -E 'package(zeron-update) | package(zeron-preview) | binary_id(zeron-text::coretext) | binary_id(zeron::cli)'
+
+  ios-tests:
+    name: ios-${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-macos-15
+            runner: macos-15
+          - name: groundbox-macos-6vcpu
+            runner: groundbox-macos-6vcpu
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info ncpu=$(sysctl -n hw.ncpu) mem_bytes=$(sysctl -n hw.memsize)"
+          ls -d /Applications/Xcode*.app | sed 's/^/bench-info xcode /'
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Select an available iPhone simulator
+        run: |
+          xcode=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "$xcode" ]; then echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"; fi
+          echo "bench-info selected_xcode=${xcode:-default}"
+          python3 - <<'PYTHON'
+          import json, os, subprocess
+          devices = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "--json"]))["devices"]
+          def version(runtime):
+              return [int(part) for part in runtime.split("iOS-")[-1].split("-") if part.isdigit()]
+          iphones = [device for runtime, group in sorted(devices.items(), key=lambda item: version(item[0]), reverse=True)
+                     if "iOS" in runtime for device in group if device["name"].startswith("iPhone")]
+          if not iphones:
+              raise SystemExit("No iPhone simulator is installed")
+          print("bench-info simulator=" + iphones[0]["name"])
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write("IOS_SIMULATOR_ID=" + iphones[0]["udid"] + "\n")
+          PYTHON
+      - name: Rust toolchain + iOS simulator target
+        run: |
+          rustup update stable --no-self-update
+          rustup show active-toolchain || rustup toolchain install
+          rustup target add aarch64-apple-ios-sim
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ios-${{ matrix.name }}
+          cache-on-failure: true
+      - name: Build the Rust core for the simulator
+        run: |
+          IPHONEOS_DEPLOYMENT_TARGET=26.0 cargo build --locked -p zeron-mobile --lib --target aarch64-apple-ios-sim
+          mkdir -p target/ios-core/iphonesimulator/include
+          cp target/aarch64-apple-ios-sim/debug/libzeron_mobile.a target/ios-core/iphonesimulator/
+          cp apps/ios/CoreFFI/zeron_coreFFI.h target/ios-core/iphonesimulator/include/zeron_coreFFI.h
+          cp apps/ios/CoreFFI/module.modulemap target/ios-core/iphonesimulator/include/module.modulemap
+      - name: Run iOS unit tests
+        working-directory: apps/ios
+        env:
+          ZERON_SKIP_CORE: 1
+        run: |
+          xcodebuild -project Zeron.xcodeproj -scheme Zeron \
+            -destination "platform=iOS Simulator,id=$IOS_SIMULATOR_ID" \
+            -resultBundlePath "$RUNNER_TEMP/ios-tests.xcresult" \
+            -only-testing:ZeronTests CODE_SIGNING_ALLOWED=NO test
+
+  linux-core:
+    name: core-${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-ubuntu-24.04
+            runner: ubuntu-24.04
+          - name: groundbox-4vcpu
+            runner: groundbox-4vcpu
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }}"
+          echo "bench-info nproc=$(nproc)"
+          echo "bench-info mem_kb=$(grep MemTotal /proc/meminfo | tr -s ' ' | cut -d' ' -f2)"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)"
+          echo "bench-info disk=$(df -h / | tail -1 | tr -s ' ')"
+          . /etc/os-release && echo "bench-info os=$PRETTY_NAME"
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - name: Rust toolchain
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustc --version | sed 's/^/bench-info /'
+      - name: Install system packages
+        run: bash scripts/ci/apt-install.sh libasound2-dev pkg-config cmake
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: core-${{ matrix.name }}
+          cache-on-failure: true
+      - name: Install cargo-nextest
+        run: bash scripts/ci/install-nextest.sh
+      - name: Harness, engine, sync, update, doc, preview, MCP and voice tests
+        run: scripts/ci/test-core.sh
