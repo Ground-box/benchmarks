@@ -13,15 +13,22 @@ run-name: "bimcraft | ${{ inputs.run_label || 'cold' }}"
 # the branch is cold and the second (workflow_dispatch, run_label=warm) is warm.
 
 on:
-  push:
-    branches: [bench/bimcraft]
-    paths: [.github/workflows/bench-bimcraft.yml]
+  # Dispatch only. The first cold run came from a push; the workflow is registered now.
   workflow_dispatch:
     inputs:
       run_label:
         description: "cold, warm ..."
         required: false
         default: manual
+      groundbox_only:
+        description: "Run only the Groundbox jobs (GitHub baseline = runs 47039629356 / 47050872457 at the same pinned SHA)"
+        type: boolean
+        required: false
+        default: false
+      cache_salt:
+        description: "Appended to every rust-cache key; use a new value for a fresh cold cache, reuse it for the warm run"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -32,19 +39,31 @@ env:
   CARGO_TERM_COLOR: never
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          GROUNDBOX_ONLY: ${{ inputs.groundbox_only }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          rows = [{"os": "mac", "name": "github-macos-15", "runner": "macos-15", "test_flags": "--config ci/fast-build.toml --timings", "test_args": "-- --skip hostile_params_never_panic_or_break_the_model --skip view3d::update::tests::random_edits"}, {"os": "mac", "name": "groundbox-macos", "runner": "groundbox-macos", "test_flags": "--config ci/fast-build.toml --timings", "test_args": "-- --skip hostile_params_never_panic_or_break_the_model --skip view3d::update::tests::random_edits"}, {"os": "linux", "name": "github-ubuntu-22.04", "runner": "ubuntu-22.04", "test_flags": "", "test_args": ""}, {"os": "linux", "name": "groundbox-4vcpu", "runner": "groundbox-4vcpu", "test_flags": "", "test_args": ""}, {"os": "linux", "name": "groundbox-8vcpu", "runner": "groundbox-8vcpu", "test_flags": "", "test_args": ""}]
+          if os.environ.get("GROUNDBOX_ONLY") == "true":
+              rows = [r for r in rows if r["name"].startswith("groundbox")]
+          print("matrix=" + json.dumps({"include": rows}))
+          PY
+
   check:
+    needs: plan
     name: ${{ matrix.os }} ${{ matrix.name }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - { os: mac, name: github-macos-15, runner: macos-15, test_flags: '--config ci/fast-build.toml --timings', test_args: '-- --skip hostile_params_never_panic_or_break_the_model --skip view3d::update::tests::random_edits' }
-          - { os: mac, name: groundbox-macos, runner: groundbox-macos, test_flags: '--config ci/fast-build.toml --timings', test_args: '-- --skip hostile_params_never_panic_or_break_the_model --skip view3d::update::tests::random_edits' }
-          - { os: linux, name: github-ubuntu-22.04, runner: ubuntu-22.04, test_flags: '', test_args: '' }
-          - { os: linux, name: groundbox-4vcpu, runner: groundbox-4vcpu, test_flags: '', test_args: '' }
-          - { os: linux, name: groundbox-8vcpu, runner: groundbox-8vcpu, test_flags: '', test_args: '' }
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
@@ -63,7 +82,9 @@ jobs:
       - name: Machine
         shell: bash
         run: |
-          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }} label=${{ inputs.run_label || 'cold' }}"
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }} label=${{ inputs.run_label || 'cold' }} salt=${{ inputs.cache_salt }}"
+          echo "bench-info runner_name=$RUNNER_NAME"
+          df -h . | sed 's/^/bench-info /'
           case "$RUNNER_OS" in
             Linux) grep -m1 'model name' /proc/cpuinfo; nproc; free -g; . /etc/os-release; echo "$PRETTY_NAME" ;;
             macOS) sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; sw_vers ;;
@@ -71,7 +92,7 @@ jobs:
           rustc --version
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          key: ${{ matrix.name }}
+          key: ${{ matrix.name }}${{ inputs.cache_salt && format('-{0}', inputs.cache_salt) || '' }}
           cache-on-failure: true
       - name: Format
         if: runner.os == 'Linux'
@@ -96,3 +117,7 @@ jobs:
       - name: macOS memory
         if: runner.os == 'macOS' && always()
         run: sysctl hw.memsize vm.swapusage && vm_stat
+      - name: Disk usage after test
+        if: always()
+        shell: bash
+        run: df -h . | sed 's/^/bench-info after /'
