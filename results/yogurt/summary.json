@@ -1,0 +1,3254 @@
+{
+  "project_repo": "FrigadeHQ/yogurt",
+  "project_commit": "c79da6cb9eb6cb14446310a8c8ba5458c1a4bdbb",
+  "project_commit_url": "https://github.com/FrigadeHQ/yogurt/commit/c79da6cb9eb6cb14446310a8c8ba5458c1a4bdbb",
+  "workflow": ".github/workflows/bench-yogurt.yml",
+  "branch": "bench/yogurt",
+  "units": "seconds; dur = job started_at to completed_at, wait = job created_at to started_at",
+  "protocol": {
+    "runs": 2,
+    "cold_runs": [
+      1
+    ],
+    "repeat_runs": [
+      2
+    ],
+    "note": "Run 1 is the cold run on a fresh cache key (helpers-ci and pnpm cache keys namespaced to this benchmark). Run 2 is a warm repeat on the same branch. A third warm run was not started. Two earlier attempts on this branch (46987577811, 46990246550) failed or were cancelled during setup (Xcode select on Groundbox, then a corrupted Electron download under 6 Playwright workers) and are not in these results."
+  },
+  "jobs_benchmarked": {
+    "other (ubuntu)": [
+      "github-ubuntu-latest",
+      "groundbox-4vcpu"
+    ],
+    "test (1/4)": [
+      "github-macos-26",
+      "groundbox-macos"
+    ],
+    "test (2/4)": [
+      "github-macos-26",
+      "groundbox-macos"
+    ],
+    "test (3/4)": [
+      "github-macos-26",
+      "groundbox-macos"
+    ],
+    "test (4/4)": [
+      "github-macos-26",
+      "groundbox-macos"
+    ]
+  },
+  "omitted": [
+    "Windows job (other / windows-latest)",
+    "Artifact upload steps",
+    "Yogurt's concurrency group"
+  ],
+  "added_steps": [
+    "Install the Electron binary (same on every runner): Electron 44 downloads its binary lazily, and 6 Playwright workers on Groundbox corrupted that download on an earlier attempt."
+  ],
+  "runners_seen": {
+    "github-ubuntu-latest": {
+      "label": "ubuntu-latest",
+      "nproc": 4,
+      "os": "Ubuntu 26.04.1 LTS",
+      "cpu_by_run": {
+        "1": "AMD EPYC 9V74 80-Core Processor",
+        "2": "Intel(R) Xeon(R) 6975P-C"
+      },
+      "mem_kb_by_run": {
+        "1": 16366628,
+        "2": 16077528
+      }
+    },
+    "groundbox-4vcpu": {
+      "label": "groundbox-4vcpu",
+      "nproc": 4,
+      "os": "Ubuntu 24.04.5 LTS",
+      "cpu": "AMD EPYC",
+      "mem_kb": 16400124
+    },
+    "github-macos-26": {
+      "label": "macos-26",
+      "cpu": "Apple M1 (Virtual)",
+      "ncpu": 3,
+      "mem_bytes": 7516192768,
+      "macos": "26.7.2",
+      "xcode": "26.4.1",
+      "sdk": "26.4",
+      "playwright_workers": 1
+    },
+    "groundbox-macos": {
+      "label": "groundbox-macos",
+      "cpu": "Apple M6 (Virtual)",
+      "ncpu": 12,
+      "mem_bytes": 12884901888,
+      "macos": "26.6.2",
+      "xcode": "27.2",
+      "sdk": "27.2",
+      "playwright_workers": 6
+    }
+  },
+  "urls": {
+    "1": "https://github.com/Ground-box/benchmarks/actions/runs/46993209253",
+    "2": "https://github.com/Ground-box/benchmarks/actions/runs/47000725567",
+    "pr": "https://github.com/Ground-box/benchmarks/pull/new/bench/yogurt"
+  },
+  "run_wall": {
+    "1": 2768,
+    "2": 1449
+  },
+  "macos_group_wall": {
+    "1": {
+      "github-macos-26": 2766,
+      "groundbox-macos": 949,
+      "ratio": 2.91
+    },
+    "2": {
+      "github-macos-26": 1448,
+      "groundbox-macos": 850,
+      "ratio": 1.7
+    }
+  },
+  "stats": {
+    "other (ubuntu)": {
+      "cold": {
+        "github": {
+          "dur": 431,
+          "wait": 2
+        },
+        "groundbox": {
+          "dur": 331,
+          "wait": 1
+        },
+        "ratio": 1.3
+      },
+      "warm": {
+        "github": {
+          "dur": 406,
+          "wait": 3
+        },
+        "groundbox": {
+          "dur": 369,
+          "wait": 5
+        },
+        "ratio": 1.1
+      }
+    },
+    "test (1/4)": {
+      "cold": {
+        "github": {
+          "dur": 1164,
+          "wait": 574
+        },
+        "groundbox": {
+          "dur": 222,
+          "wait": 407
+        },
+        "ratio": 5.24
+      },
+      "warm": {
+        "github": {
+          "dur": 1151,
+          "wait": 3
+        },
+        "groundbox": {
+          "dur": 224,
+          "wait": 399
+        },
+        "ratio": 5.14
+      }
+    },
+    "test (2/4)": {
+      "cold": {
+        "github": {
+          "dur": 1517,
+          "wait": 385
+        },
+        "groundbox": {
+          "dur": 426,
+          "wait": 523
+        },
+        "ratio": 3.56
+      },
+      "warm": {
+        "github": {
+          "dur": 1444,
+          "wait": 4
+        },
+        "groundbox": {
+          "dur": 427,
+          "wait": 423
+        },
+        "ratio": 3.38
+      }
+    },
+    "test (3/4)": {
+      "cold": {
+        "github": {
+          "dur": 1331,
+          "wait": 1435
+        },
+        "groundbox": {
+          "dur": 380,
+          "wait": 121
+        },
+        "ratio": 3.5
+      },
+      "warm": {
+        "github": {
+          "dur": 1326,
+          "wait": 4
+        },
+        "groundbox": {
+          "dur": 382,
+          "wait": 19
+        },
+        "ratio": 3.47
+      }
+    },
+    "test (4/4)": {
+      "cold": {
+        "github": {
+          "dur": 1005,
+          "wait": 619
+        },
+        "groundbox": {
+          "dur": 367,
+          "wait": 18
+        },
+        "ratio": 2.74
+      },
+      "warm": {
+        "github": {
+          "dur": 1086,
+          "wait": 3
+        },
+        "groundbox": {
+          "dur": 357,
+          "wait": 19
+        },
+        "ratio": 3.04
+      }
+    }
+  },
+  "workflow_conclusion": {
+    "1": "success",
+    "2": "success"
+  },
+  "continue_on_error": true,
+  "runs": {
+    "1": {
+      "run_id": 46993209253,
+      "url": "https://github.com/Ground-box/benchmarks/actions/runs/46993209253",
+      "head_sha": "5bed0720362830e39cc4454ed9b9872c27aab8be",
+      "display_title": "yogurt | Run 1 (cold): yogurt benchmark, Electron binary installed once before the tests",
+      "created_at": "2026-12-02T23:17:23Z",
+      "updated_at": "2026-12-03T00:03:31Z",
+      "run_wall": 2768,
+      "conclusion": "success",
+      "jobs": {
+        "groundbox-4vcpu other (ubuntu)": {
+          "id": 143865507085,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46993209253/job/143865507085",
+          "conclusion": "success",
+          "runner_name": "gbx-4vcpu-kenryf6wms",
+          "labels": [
+            "groundbox-4vcpu"
+          ],
+          "created_at": "2026-12-02T23:17:24Z",
+          "started_at": "2026-12-02T23:17:25Z",
+          "completed_at": "2026-12-02T23:22:56Z",
+          "wait": 1,
+          "dur": 331,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:25Z",
+              "completed_at": "2026-12-02T23:17:26Z",
+              "dur": 1
+            },
+            {
+              "name": "Set up runner",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:26Z",
+              "completed_at": "2026-12-02T23:17:35Z",
+              "dur": 9
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:35Z",
+              "completed_at": "2026-12-02T23:17:35Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:35Z",
+              "completed_at": "2026-12-02T23:17:37Z",
+              "dur": 2
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:37Z",
+              "completed_at": "2026-12-02T23:17:38Z",
+              "dur": 1
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:38Z",
+              "completed_at": "2026-12-02T23:17:48Z",
+              "dur": 10
+            },
+            {
+              "name": "Linux build and test packages",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:48Z",
+              "completed_at": "2026-12-02T23:17:54Z",
+              "dur": 6
+            },
+            {
+              "name": "Rust build cache",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:54Z",
+              "completed_at": "2026-12-02T23:17:56Z",
+              "dur": 2
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:56Z",
+              "completed_at": "2026-12-02T23:17:57Z",
+              "dur": 1
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:57Z",
+              "completed_at": "2026-12-02T23:18:05Z",
+              "dur": 8
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:18:05Z",
+              "completed_at": "2026-12-02T23:18:59Z",
+              "dur": 54
+            },
+            {
+              "name": "Build",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:18:59Z",
+              "completed_at": "2026-12-02T23:19:28Z",
+              "dur": 29
+            },
+            {
+              "name": "The helpers run",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:28Z",
+              "completed_at": "2026-12-02T23:19:32Z",
+              "dur": 4
+            },
+            {
+              "name": "Install Playwright",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:32Z",
+              "completed_at": "2026-12-02T23:19:44Z",
+              "dur": 12
+            },
+            {
+              "name": "Let Electron start (Linux)",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:44Z",
+              "completed_at": "2026-12-02T23:19:44Z",
+              "dur": 0
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:44Z",
+              "completed_at": "2026-12-02T23:22:54Z",
+              "dur": 190
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:22:54Z",
+              "completed_at": "2026-12-02T23:22:54Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Rust build cache",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:22:54Z",
+              "completed_at": "2026-12-02T23:22:54Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:22:54Z",
+              "completed_at": "2026-12-02T23:22:54Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:22:54Z",
+              "completed_at": "2026-12-02T23:22:54Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:22:54Z",
+              "completed_at": "2026-12-02T23:22:54Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete runner",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:22:54Z",
+              "completed_at": "2026-12-02T23:22:54Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:22:54Z",
+              "completed_at": "2026-12-02T23:22:54Z",
+              "dur": 0
+            }
+          ],
+          "unit": "success",
+          "e2e": "success",
+          "e2e_summary": "42 passed (2.3m)",
+          "cpu": "AMD EPYC",
+          "os": "Ubuntu 24.04.5 LTS",
+          "nproc": 4,
+          "mem_kb": 16400124,
+          "setup_layer": "none yet for this repo and branch"
+        },
+        "github-macos-26 test (3/4)": {
+          "id": 143865507416,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46993209253/job/143865507416",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000001017",
+          "labels": [
+            "macos-26"
+          ],
+          "created_at": "2026-12-02T23:17:24Z",
+          "started_at": "2026-12-02T23:41:19Z",
+          "completed_at": "2026-12-03T00:03:30Z",
+          "wait": 1435,
+          "dur": 1331,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:41:19Z",
+              "completed_at": "2026-12-02T23:41:21Z",
+              "dur": 2
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:41:21Z",
+              "completed_at": "2026-12-02T23:41:21Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:41:21Z",
+              "completed_at": "2026-12-02T23:41:25Z",
+              "dur": 4
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:41:25Z",
+              "completed_at": "2026-12-02T23:41:29Z",
+              "dur": 4
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:41:29Z",
+              "completed_at": "2026-12-02T23:41:31Z",
+              "dur": 2
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:41:31Z",
+              "completed_at": "2026-12-02T23:41:39Z",
+              "dur": 8
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:41:39Z",
+              "completed_at": "2026-12-02T23:41:43Z",
+              "dur": 4
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:41:43Z",
+              "completed_at": "2026-12-02T23:41:52Z",
+              "dur": 9
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T23:41:52Z",
+              "completed_at": "2026-12-02T23:41:52Z",
+              "dur": 0
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T23:41:52Z",
+              "completed_at": "2026-12-02T23:41:52Z",
+              "dur": 0
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:41:52Z",
+              "completed_at": "2026-12-02T23:41:55Z",
+              "dur": 3
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:41:55Z",
+              "completed_at": "2026-12-03T00:03:15Z",
+              "dur": 1280
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:03:15Z",
+              "completed_at": "2026-12-03T00:03:16Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:03:16Z",
+              "completed_at": "2026-12-03T00:03:17Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:03:17Z",
+              "completed_at": "2026-12-03T00:03:17Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:03:17Z",
+              "completed_at": "2026-12-03T00:03:18Z",
+              "dur": 1
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:03:18Z",
+              "completed_at": "2026-12-03T00:03:27Z",
+              "dur": 9
+            }
+          ],
+          "unit": "skipped",
+          "e2e": "success",
+          "e2e_summary": "124 passed (18.7m)",
+          "workers": 1
+        },
+        "github-ubuntu-latest other (ubuntu)": {
+          "id": 143865507565,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46993209253/job/143865507565",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000001008",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "created_at": "2026-12-02T23:17:24Z",
+          "started_at": "2026-12-02T23:17:26Z",
+          "completed_at": "2026-12-02T23:24:37Z",
+          "wait": 2,
+          "dur": 431,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:26Z",
+              "completed_at": "2026-12-02T23:17:27Z",
+              "dur": 1
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:27Z",
+              "completed_at": "2026-12-02T23:17:28Z",
+              "dur": 1
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:28Z",
+              "completed_at": "2026-12-02T23:17:29Z",
+              "dur": 1
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:29Z",
+              "completed_at": "2026-12-02T23:17:31Z",
+              "dur": 2
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:31Z",
+              "completed_at": "2026-12-02T23:17:39Z",
+              "dur": 8
+            },
+            {
+              "name": "Linux build and test packages",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:39Z",
+              "completed_at": "2026-12-02T23:18:11Z",
+              "dur": 32
+            },
+            {
+              "name": "Rust build cache",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:18:11Z",
+              "completed_at": "2026-12-02T23:18:13Z",
+              "dur": 2
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:18:13Z",
+              "completed_at": "2026-12-02T23:18:14Z",
+              "dur": 1
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:18:14Z",
+              "completed_at": "2026-12-02T23:18:30Z",
+              "dur": 16
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:18:30Z",
+              "completed_at": "2026-12-02T23:20:07Z",
+              "dur": 97
+            },
+            {
+              "name": "Build",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:20:07Z",
+              "completed_at": "2026-12-02T23:20:59Z",
+              "dur": 52
+            },
+            {
+              "name": "The helpers run",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:20:59Z",
+              "completed_at": "2026-12-02T23:21:02Z",
+              "dur": 3
+            },
+            {
+              "name": "Install Playwright",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:21:02Z",
+              "completed_at": "2026-12-02T23:21:31Z",
+              "dur": 29
+            },
+            {
+              "name": "Let Electron start (Linux)",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:21:31Z",
+              "completed_at": "2026-12-02T23:21:31Z",
+              "dur": 0
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:21:31Z",
+              "completed_at": "2026-12-02T23:24:35Z",
+              "dur": 184
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:35Z",
+              "completed_at": "2026-12-02T23:24:35Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Rust build cache",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:35Z",
+              "completed_at": "2026-12-02T23:24:35Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:35Z",
+              "completed_at": "2026-12-02T23:24:35Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:35Z",
+              "completed_at": "2026-12-02T23:24:35Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:35Z",
+              "completed_at": "2026-12-02T23:24:35Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:35Z",
+              "completed_at": "2026-12-02T23:24:35Z",
+              "dur": 0
+            }
+          ],
+          "unit": "success",
+          "e2e": "success",
+          "e2e_summary": "42 passed (2.9m)",
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "os": "Ubuntu 26.04.1 LTS",
+          "nproc": 4,
+          "mem_kb": 16366628
+        },
+        "github-macos-26 test (2/4)": {
+          "id": 143865507641,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46993209253/job/143865507641",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000001011",
+          "labels": [
+            "macos-26"
+          ],
+          "created_at": "2026-12-02T23:17:24Z",
+          "started_at": "2026-12-02T23:23:49Z",
+          "completed_at": "2026-12-02T23:49:06Z",
+          "wait": 385,
+          "dur": 1517,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:23:49Z",
+              "completed_at": "2026-12-02T23:23:51Z",
+              "dur": 2
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:23:51Z",
+              "completed_at": "2026-12-02T23:23:51Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:23:51Z",
+              "completed_at": "2026-12-02T23:23:55Z",
+              "dur": 4
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:23:55Z",
+              "completed_at": "2026-12-02T23:24:00Z",
+              "dur": 5
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:00Z",
+              "completed_at": "2026-12-02T23:24:03Z",
+              "dur": 3
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:03Z",
+              "completed_at": "2026-12-02T23:24:05Z",
+              "dur": 2
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:05Z",
+              "completed_at": "2026-12-02T23:25:11Z",
+              "dur": 66
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:25:11Z",
+              "completed_at": "2026-12-02T23:25:18Z",
+              "dur": 7
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T23:25:19Z",
+              "completed_at": "2026-12-02T23:25:19Z",
+              "dur": 0
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T23:25:19Z",
+              "completed_at": "2026-12-02T23:25:19Z",
+              "dur": 0
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:25:19Z",
+              "completed_at": "2026-12-02T23:25:21Z",
+              "dur": 2
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:25:21Z",
+              "completed_at": "2026-12-02T23:48:50Z",
+              "dur": 1409
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:48:50Z",
+              "completed_at": "2026-12-02T23:48:50Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:48:50Z",
+              "completed_at": "2026-12-02T23:49:00Z",
+              "dur": 10
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:49:00Z",
+              "completed_at": "2026-12-02T23:49:01Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:49:01Z",
+              "completed_at": "2026-12-02T23:49:01Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:49:01Z",
+              "completed_at": "2026-12-02T23:49:04Z",
+              "dur": 3
+            }
+          ],
+          "unit": "skipped",
+          "e2e": "success",
+          "e2e_summary": "124 passed (20.8m)",
+          "workers": 1
+        },
+        "groundbox-macos test (4/4)": {
+          "id": 143865507670,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46993209253/job/143865507670",
+          "conclusion": "success",
+          "runner_name": "gbx-macos-hrg7tuqucb",
+          "labels": [
+            "groundbox-macos"
+          ],
+          "created_at": "2026-12-02T23:17:24Z",
+          "started_at": "2026-12-02T23:17:42Z",
+          "completed_at": "2026-12-02T23:23:49Z",
+          "wait": 18,
+          "dur": 367,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:43Z",
+              "completed_at": "2026-12-02T23:17:46Z",
+              "dur": 3
+            },
+            {
+              "name": "Set up runner",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:46Z",
+              "completed_at": "2026-12-02T23:17:46Z",
+              "dur": 0
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:46Z",
+              "completed_at": "2026-12-02T23:17:46Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:46Z",
+              "completed_at": "2026-12-02T23:17:50Z",
+              "dur": 4
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:50Z",
+              "completed_at": "2026-12-02T23:17:51Z",
+              "dur": 1
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:51Z",
+              "completed_at": "2026-12-02T23:17:52Z",
+              "dur": 1
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:52Z",
+              "completed_at": "2026-12-02T23:17:58Z",
+              "dur": 6
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:17:58Z",
+              "completed_at": "2026-12-02T23:18:00Z",
+              "dur": 2
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:18:00Z",
+              "completed_at": "2026-12-02T23:18:06Z",
+              "dur": 6
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T23:18:06Z",
+              "completed_at": "2026-12-02T23:18:06Z",
+              "dur": 0
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T23:18:06Z",
+              "completed_at": "2026-12-02T23:18:06Z",
+              "dur": 0
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:18:06Z",
+              "completed_at": "2026-12-02T23:18:07Z",
+              "dur": 1
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:18:07Z",
+              "completed_at": "2026-12-02T23:23:44Z",
+              "dur": 337
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:23:44Z",
+              "completed_at": "2026-12-02T23:23:44Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:23:44Z",
+              "completed_at": "2026-12-02T23:23:44Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:23:44Z",
+              "completed_at": "2026-12-02T23:23:44Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:23:44Z",
+              "completed_at": "2026-12-02T23:23:44Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:23:44Z",
+              "completed_at": "2026-12-02T23:23:46Z",
+              "dur": 2
+            }
+          ],
+          "unit": "skipped",
+          "e2e": "failure",
+          "e2e_summary": "1 failed (e2e/widget.spec.ts:132), 1 flaky (e2e/smoothStream.spec.ts:42), 122 passed (5.0m)",
+          "workers": 6
+        },
+        "github-macos-26 test (1/4)": {
+          "id": 143865507770,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46993209253/job/143865507770",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000001012",
+          "labels": [
+            "macos-26"
+          ],
+          "created_at": "2026-12-02T23:17:24Z",
+          "started_at": "2026-12-02T23:26:58Z",
+          "completed_at": "2026-12-02T23:46:22Z",
+          "wait": 574,
+          "dur": 1164,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:26:58Z",
+              "completed_at": "2026-12-02T23:26:59Z",
+              "dur": 1
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:26:59Z",
+              "completed_at": "2026-12-02T23:27:00Z",
+              "dur": 1
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:00Z",
+              "completed_at": "2026-12-02T23:27:03Z",
+              "dur": 3
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:03Z",
+              "completed_at": "2026-12-02T23:27:07Z",
+              "dur": 4
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:07Z",
+              "completed_at": "2026-12-02T23:27:09Z",
+              "dur": 2
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:09Z",
+              "completed_at": "2026-12-02T23:27:10Z",
+              "dur": 1
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:10Z",
+              "completed_at": "2026-12-02T23:27:58Z",
+              "dur": 48
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:58Z",
+              "completed_at": "2026-12-02T23:28:03Z",
+              "dur": 5
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:28:03Z",
+              "completed_at": "2026-12-02T23:28:28Z",
+              "dur": 25
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:28:28Z",
+              "completed_at": "2026-12-02T23:30:59Z",
+              "dur": 151
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:30:59Z",
+              "completed_at": "2026-12-02T23:31:02Z",
+              "dur": 3
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:31:02Z",
+              "completed_at": "2026-12-02T23:46:06Z",
+              "dur": 904
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:46:06Z",
+              "completed_at": "2026-12-02T23:46:07Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:46:07Z",
+              "completed_at": "2026-12-02T23:46:16Z",
+              "dur": 9
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:46:16Z",
+              "completed_at": "2026-12-02T23:46:17Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:46:17Z",
+              "completed_at": "2026-12-02T23:46:17Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:46:18Z",
+              "completed_at": "2026-12-02T23:46:20Z",
+              "dur": 2
+            }
+          ],
+          "unit": "success",
+          "e2e": "success",
+          "e2e_summary": "125 passed (12.5m)",
+          "workers": 1
+        },
+        "groundbox-macos test (1/4)": {
+          "id": 143865507803,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46993209253/job/143865507803",
+          "conclusion": "success",
+          "runner_name": "gbx-macos-fe08giqv50",
+          "labels": [
+            "groundbox-macos"
+          ],
+          "created_at": "2026-12-02T23:17:24Z",
+          "started_at": "2026-12-02T23:24:11Z",
+          "completed_at": "2026-12-02T23:27:53Z",
+          "wait": 407,
+          "dur": 222,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:12Z",
+              "completed_at": "2026-12-02T23:24:14Z",
+              "dur": 2
+            },
+            {
+              "name": "Set up runner",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:14Z",
+              "completed_at": "2026-12-02T23:24:14Z",
+              "dur": 0
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:14Z",
+              "completed_at": "2026-12-02T23:24:14Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:14Z",
+              "completed_at": "2026-12-02T23:24:18Z",
+              "dur": 4
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:18Z",
+              "completed_at": "2026-12-02T23:24:19Z",
+              "dur": 1
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:19Z",
+              "completed_at": "2026-12-02T23:24:20Z",
+              "dur": 1
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:20Z",
+              "completed_at": "2026-12-02T23:24:26Z",
+              "dur": 6
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:26Z",
+              "completed_at": "2026-12-02T23:24:28Z",
+              "dur": 2
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:28Z",
+              "completed_at": "2026-12-02T23:24:33Z",
+              "dur": 5
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:33Z",
+              "completed_at": "2026-12-02T23:24:39Z",
+              "dur": 6
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:24:39Z",
+              "completed_at": "2026-12-02T23:25:03Z",
+              "dur": 24
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:25:03Z",
+              "completed_at": "2026-12-02T23:25:04Z",
+              "dur": 1
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:25:04Z",
+              "completed_at": "2026-12-02T23:27:47Z",
+              "dur": 163
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:47Z",
+              "completed_at": "2026-12-02T23:27:48Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:48Z",
+              "completed_at": "2026-12-02T23:27:48Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:48Z",
+              "completed_at": "2026-12-02T23:27:48Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:48Z",
+              "completed_at": "2026-12-02T23:27:48Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:48Z",
+              "completed_at": "2026-12-02T23:27:49Z",
+              "dur": 1
+            }
+          ],
+          "unit": "success",
+          "e2e": "success",
+          "e2e_summary": "125 passed (2.1m)",
+          "workers": 6
+        },
+        "groundbox-macos test (3/4)": {
+          "id": 143865507819,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46993209253/job/143865507819",
+          "conclusion": "success",
+          "runner_name": "gbx-macos-nox1vyphdl",
+          "labels": [
+            "groundbox-macos"
+          ],
+          "created_at": "2026-12-02T23:17:24Z",
+          "started_at": "2026-12-02T23:19:25Z",
+          "completed_at": "2026-12-02T23:25:45Z",
+          "wait": 121,
+          "dur": 380,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:26Z",
+              "completed_at": "2026-12-02T23:19:29Z",
+              "dur": 3
+            },
+            {
+              "name": "Set up runner",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:29Z",
+              "completed_at": "2026-12-02T23:19:29Z",
+              "dur": 0
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:29Z",
+              "completed_at": "2026-12-02T23:19:29Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:29Z",
+              "completed_at": "2026-12-02T23:19:34Z",
+              "dur": 5
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:34Z",
+              "completed_at": "2026-12-02T23:19:36Z",
+              "dur": 2
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:36Z",
+              "completed_at": "2026-12-02T23:19:36Z",
+              "dur": 0
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:36Z",
+              "completed_at": "2026-12-02T23:19:43Z",
+              "dur": 7
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:43Z",
+              "completed_at": "2026-12-02T23:19:44Z",
+              "dur": 1
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:44Z",
+              "completed_at": "2026-12-02T23:19:50Z",
+              "dur": 6
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T23:19:50Z",
+              "completed_at": "2026-12-02T23:19:50Z",
+              "dur": 0
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T23:19:50Z",
+              "completed_at": "2026-12-02T23:19:50Z",
+              "dur": 0
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:50Z",
+              "completed_at": "2026-12-02T23:19:51Z",
+              "dur": 1
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:19:51Z",
+              "completed_at": "2026-12-02T23:25:40Z",
+              "dur": 349
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:25:40Z",
+              "completed_at": "2026-12-02T23:25:40Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:25:40Z",
+              "completed_at": "2026-12-02T23:25:40Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:25:40Z",
+              "completed_at": "2026-12-02T23:25:40Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:25:40Z",
+              "completed_at": "2026-12-02T23:25:40Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:25:40Z",
+              "completed_at": "2026-12-02T23:25:42Z",
+              "dur": 2
+            }
+          ],
+          "unit": "skipped",
+          "e2e": "success",
+          "e2e_summary": "124 passed (5.2m)",
+          "workers": 6
+        },
+        "github-macos-26 test (4/4)": {
+          "id": 143865507835,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46993209253/job/143865507835",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000001014",
+          "labels": [
+            "macos-26"
+          ],
+          "created_at": "2026-12-02T23:17:24Z",
+          "started_at": "2026-12-02T23:27:43Z",
+          "completed_at": "2026-12-02T23:44:28Z",
+          "wait": 619,
+          "dur": 1005,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:43Z",
+              "completed_at": "2026-12-02T23:27:44Z",
+              "dur": 1
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:44Z",
+              "completed_at": "2026-12-02T23:27:44Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:44Z",
+              "completed_at": "2026-12-02T23:27:46Z",
+              "dur": 2
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:46Z",
+              "completed_at": "2026-12-02T23:27:49Z",
+              "dur": 3
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:49Z",
+              "completed_at": "2026-12-02T23:27:51Z",
+              "dur": 2
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:51Z",
+              "completed_at": "2026-12-02T23:27:57Z",
+              "dur": 6
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:27:57Z",
+              "completed_at": "2026-12-02T23:28:00Z",
+              "dur": 3
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:28:00Z",
+              "completed_at": "2026-12-02T23:28:04Z",
+              "dur": 4
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T23:28:04Z",
+              "completed_at": "2026-12-02T23:28:04Z",
+              "dur": 0
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T23:28:04Z",
+              "completed_at": "2026-12-02T23:28:04Z",
+              "dur": 0
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:28:04Z",
+              "completed_at": "2026-12-02T23:28:05Z",
+              "dur": 1
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:28:05Z",
+              "completed_at": "2026-12-02T23:44:22Z",
+              "dur": 977
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:44:22Z",
+              "completed_at": "2026-12-02T23:44:23Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:44:23Z",
+              "completed_at": "2026-12-02T23:44:24Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:44:24Z",
+              "completed_at": "2026-12-02T23:44:24Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:44:24Z",
+              "completed_at": "2026-12-02T23:44:25Z",
+              "dur": 1
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:44:25Z",
+              "completed_at": "2026-12-02T23:44:26Z",
+              "dur": 1
+            }
+          ],
+          "unit": "skipped",
+          "e2e": "success",
+          "e2e_summary": "1 flaky (e2e/widget.spec.ts:811), 123 passed (14.9m)",
+          "workers": 1
+        },
+        "groundbox-macos test (2/4)": {
+          "id": 143865507867,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/46993209253/job/143865507867",
+          "conclusion": "success",
+          "runner_name": "gbx-macos-ukzv2kjdg4",
+          "labels": [
+            "groundbox-macos"
+          ],
+          "created_at": "2026-12-02T23:17:24Z",
+          "started_at": "2026-12-02T23:26:07Z",
+          "completed_at": "2026-12-02T23:33:13Z",
+          "wait": 523,
+          "dur": 426,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:26:08Z",
+              "completed_at": "2026-12-02T23:26:11Z",
+              "dur": 3
+            },
+            {
+              "name": "Set up runner",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:26:11Z",
+              "completed_at": "2026-12-02T23:26:11Z",
+              "dur": 0
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:26:11Z",
+              "completed_at": "2026-12-02T23:26:11Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:26:11Z",
+              "completed_at": "2026-12-02T23:26:16Z",
+              "dur": 5
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:26:16Z",
+              "completed_at": "2026-12-02T23:26:18Z",
+              "dur": 2
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:26:18Z",
+              "completed_at": "2026-12-02T23:26:18Z",
+              "dur": 0
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:26:18Z",
+              "completed_at": "2026-12-02T23:26:24Z",
+              "dur": 6
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:26:24Z",
+              "completed_at": "2026-12-02T23:26:26Z",
+              "dur": 2
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:26:26Z",
+              "completed_at": "2026-12-02T23:26:32Z",
+              "dur": 6
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T23:26:32Z",
+              "completed_at": "2026-12-02T23:26:32Z",
+              "dur": 0
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T23:26:32Z",
+              "completed_at": "2026-12-02T23:26:32Z",
+              "dur": 0
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:26:32Z",
+              "completed_at": "2026-12-02T23:26:33Z",
+              "dur": 1
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:26:33Z",
+              "completed_at": "2026-12-02T23:33:07Z",
+              "dur": 394
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:33:07Z",
+              "completed_at": "2026-12-02T23:33:07Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:33:07Z",
+              "completed_at": "2026-12-02T23:33:07Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:33:07Z",
+              "completed_at": "2026-12-02T23:33:08Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:33:08Z",
+              "completed_at": "2026-12-02T23:33:08Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-02T23:33:08Z",
+              "completed_at": "2026-12-02T23:33:09Z",
+              "dur": 1
+            }
+          ],
+          "unit": "skipped",
+          "e2e": "success",
+          "e2e_summary": "86 skipped, 124 passed (5.9m)",
+          "workers": 6
+        }
+      }
+    },
+    "2": {
+      "run_id": 47000725567,
+      "url": "https://github.com/Ground-box/benchmarks/actions/runs/47000725567",
+      "head_sha": "20f252aa818b5ec758c4779d2ced24539882ab42",
+      "display_title": "yogurt | Run 2 (warm): yogurt benchmark re-run on the same branch",
+      "created_at": "2026-12-03T00:08:11Z",
+      "updated_at": "2026-12-03T00:32:20Z",
+      "run_wall": 1449,
+      "conclusion": "success",
+      "jobs": {
+        "groundbox-4vcpu other (ubuntu)": {
+          "id": 143892311645,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47000725567/job/143892311645",
+          "conclusion": "success",
+          "runner_name": "gbx-4vcpu-kyopne58qf",
+          "labels": [
+            "groundbox-4vcpu"
+          ],
+          "created_at": "2026-12-03T00:08:11Z",
+          "started_at": "2026-12-03T00:08:16Z",
+          "completed_at": "2026-12-03T00:14:25Z",
+          "wait": 5,
+          "dur": 369,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:16Z",
+              "completed_at": "2026-12-03T00:08:17Z",
+              "dur": 1
+            },
+            {
+              "name": "Set up runner",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:17Z",
+              "completed_at": "2026-12-03T00:08:26Z",
+              "dur": 9
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:26Z",
+              "completed_at": "2026-12-03T00:08:26Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:26Z",
+              "completed_at": "2026-12-03T00:08:28Z",
+              "dur": 2
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:28Z",
+              "completed_at": "2026-12-03T00:08:28Z",
+              "dur": 0
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:28Z",
+              "completed_at": "2026-12-03T00:08:51Z",
+              "dur": 23
+            },
+            {
+              "name": "Linux build and test packages",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:51Z",
+              "completed_at": "2026-12-03T00:08:56Z",
+              "dur": 5
+            },
+            {
+              "name": "Rust build cache",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:56Z",
+              "completed_at": "2026-12-03T00:09:03Z",
+              "dur": 7
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:09:03Z",
+              "completed_at": "2026-12-03T00:09:04Z",
+              "dur": 1
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:09:04Z",
+              "completed_at": "2026-12-03T00:09:14Z",
+              "dur": 10
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:09:14Z",
+              "completed_at": "2026-12-03T00:10:13Z",
+              "dur": 59
+            },
+            {
+              "name": "Build",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:10:13Z",
+              "completed_at": "2026-12-03T00:10:54Z",
+              "dur": 41
+            },
+            {
+              "name": "The helpers run",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:10:54Z",
+              "completed_at": "2026-12-03T00:10:57Z",
+              "dur": 3
+            },
+            {
+              "name": "Install Playwright",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:10:57Z",
+              "completed_at": "2026-12-03T00:11:14Z",
+              "dur": 17
+            },
+            {
+              "name": "Let Electron start (Linux)",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:11:14Z",
+              "completed_at": "2026-12-03T00:11:14Z",
+              "dur": 0
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:11:14Z",
+              "completed_at": "2026-12-03T00:14:22Z",
+              "dur": 188
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:22Z",
+              "completed_at": "2026-12-03T00:14:22Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Rust build cache",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:22Z",
+              "completed_at": "2026-12-03T00:14:23Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:23Z",
+              "completed_at": "2026-12-03T00:14:23Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:23Z",
+              "completed_at": "2026-12-03T00:14:23Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:23Z",
+              "completed_at": "2026-12-03T00:14:23Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete runner",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:23Z",
+              "completed_at": "2026-12-03T00:14:23Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:23Z",
+              "completed_at": "2026-12-03T00:14:23Z",
+              "dur": 0
+            }
+          ],
+          "unit": "success",
+          "e2e": "success",
+          "e2e_summary": "42 passed (3.1m)",
+          "cpu": "AMD EPYC",
+          "os": "Ubuntu 24.04.5 LTS",
+          "nproc": 4,
+          "mem_kb": 16400124,
+          "setup_layer": "none yet for this repo and branch"
+        },
+        "github-macos-26 test (4/4)": {
+          "id": 143892312035,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47000725567/job/143892312035",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000001019",
+          "labels": [
+            "macos-26"
+          ],
+          "created_at": "2026-12-03T00:08:11Z",
+          "started_at": "2026-12-03T00:08:14Z",
+          "completed_at": "2026-12-03T00:26:20Z",
+          "wait": 3,
+          "dur": 1086,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:15Z",
+              "completed_at": "2026-12-03T00:08:16Z",
+              "dur": 1
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:16Z",
+              "completed_at": "2026-12-03T00:08:16Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:16Z",
+              "completed_at": "2026-12-03T00:08:20Z",
+              "dur": 4
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:20Z",
+              "completed_at": "2026-12-03T00:08:25Z",
+              "dur": 5
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:25Z",
+              "completed_at": "2026-12-03T00:08:28Z",
+              "dur": 3
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:28Z",
+              "completed_at": "2026-12-03T00:08:35Z",
+              "dur": 7
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:35Z",
+              "completed_at": "2026-12-03T00:08:40Z",
+              "dur": 5
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:40Z",
+              "completed_at": "2026-12-03T00:08:46Z",
+              "dur": 6
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "skipped",
+              "started_at": "2026-12-03T00:08:46Z",
+              "completed_at": "2026-12-03T00:08:46Z",
+              "dur": 0
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "skipped",
+              "started_at": "2026-12-03T00:08:46Z",
+              "completed_at": "2026-12-03T00:08:46Z",
+              "dur": 0
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:46Z",
+              "completed_at": "2026-12-03T00:08:49Z",
+              "dur": 3
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:49Z",
+              "completed_at": "2026-12-03T00:26:14Z",
+              "dur": 1045
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:26:14Z",
+              "completed_at": "2026-12-03T00:26:14Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:26:14Z",
+              "completed_at": "2026-12-03T00:26:14Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:26:14Z",
+              "completed_at": "2026-12-03T00:26:15Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:26:15Z",
+              "completed_at": "2026-12-03T00:26:15Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:26:15Z",
+              "completed_at": "2026-12-03T00:26:18Z",
+              "dur": 3
+            }
+          ],
+          "unit": "skipped",
+          "e2e": "success",
+          "e2e_summary": "124 passed (15.4m)",
+          "workers": 1
+        },
+        "github-ubuntu-latest other (ubuntu)": {
+          "id": 143892312114,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47000725567/job/143892312114",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000001020",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "created_at": "2026-12-03T00:08:11Z",
+          "started_at": "2026-12-03T00:08:14Z",
+          "completed_at": "2026-12-03T00:15:00Z",
+          "wait": 3,
+          "dur": 406,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:15Z",
+              "completed_at": "2026-12-03T00:08:17Z",
+              "dur": 2
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:17Z",
+              "completed_at": "2026-12-03T00:08:17Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:17Z",
+              "completed_at": "2026-12-03T00:08:21Z",
+              "dur": 4
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:21Z",
+              "completed_at": "2026-12-03T00:08:22Z",
+              "dur": 1
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:22Z",
+              "completed_at": "2026-12-03T00:08:33Z",
+              "dur": 11
+            },
+            {
+              "name": "Linux build and test packages",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:33Z",
+              "completed_at": "2026-12-03T00:09:12Z",
+              "dur": 39
+            },
+            {
+              "name": "Rust build cache",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:09:12Z",
+              "completed_at": "2026-12-03T00:09:15Z",
+              "dur": 3
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:09:15Z",
+              "completed_at": "2026-12-03T00:09:16Z",
+              "dur": 1
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:09:16Z",
+              "completed_at": "2026-12-03T00:09:30Z",
+              "dur": 14
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:09:30Z",
+              "completed_at": "2026-12-03T00:10:49Z",
+              "dur": 79
+            },
+            {
+              "name": "Build",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:10:49Z",
+              "completed_at": "2026-12-03T00:11:40Z",
+              "dur": 51
+            },
+            {
+              "name": "The helpers run",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:11:40Z",
+              "completed_at": "2026-12-03T00:11:43Z",
+              "dur": 3
+            },
+            {
+              "name": "Install Playwright",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:11:43Z",
+              "completed_at": "2026-12-03T00:12:16Z",
+              "dur": 33
+            },
+            {
+              "name": "Let Electron start (Linux)",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:12:16Z",
+              "completed_at": "2026-12-03T00:12:16Z",
+              "dur": 0
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:12:16Z",
+              "completed_at": "2026-12-03T00:14:56Z",
+              "dur": 160
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:56Z",
+              "completed_at": "2026-12-03T00:14:56Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Rust build cache",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:56Z",
+              "completed_at": "2026-12-03T00:14:56Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:56Z",
+              "completed_at": "2026-12-03T00:14:56Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:56Z",
+              "completed_at": "2026-12-03T00:14:56Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:56Z",
+              "completed_at": "2026-12-03T00:14:56Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:56Z",
+              "completed_at": "2026-12-03T00:14:56Z",
+              "dur": 0
+            }
+          ],
+          "unit": "success",
+          "e2e": "success",
+          "e2e_summary": "42 passed (2.6m)",
+          "cpu": "Intel(R) Xeon(R) 6975P-C",
+          "os": "Ubuntu 26.04.1 LTS",
+          "nproc": 4,
+          "mem_kb": 16077528
+        },
+        "github-macos-26 test (1/4)": {
+          "id": 143892312171,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47000725567/job/143892312171",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000001021",
+          "labels": [
+            "macos-26"
+          ],
+          "created_at": "2026-12-03T00:08:11Z",
+          "started_at": "2026-12-03T00:08:14Z",
+          "completed_at": "2026-12-03T00:27:25Z",
+          "wait": 3,
+          "dur": 1151,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:15Z",
+              "completed_at": "2026-12-03T00:08:17Z",
+              "dur": 2
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:17Z",
+              "completed_at": "2026-12-03T00:08:17Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:17Z",
+              "completed_at": "2026-12-03T00:08:21Z",
+              "dur": 4
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:21Z",
+              "completed_at": "2026-12-03T00:08:26Z",
+              "dur": 5
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:26Z",
+              "completed_at": "2026-12-03T00:08:29Z",
+              "dur": 3
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:29Z",
+              "completed_at": "2026-12-03T00:08:37Z",
+              "dur": 8
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:37Z",
+              "completed_at": "2026-12-03T00:08:42Z",
+              "dur": 5
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:42Z",
+              "completed_at": "2026-12-03T00:08:50Z",
+              "dur": 8
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:50Z",
+              "completed_at": "2026-12-03T00:09:21Z",
+              "dur": 31
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:09:21Z",
+              "completed_at": "2026-12-03T00:12:08Z",
+              "dur": 167
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:12:08Z",
+              "completed_at": "2026-12-03T00:12:11Z",
+              "dur": 3
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:12:11Z",
+              "completed_at": "2026-12-03T00:27:20Z",
+              "dur": 909
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:27:20Z",
+              "completed_at": "2026-12-03T00:27:20Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:27:20Z",
+              "completed_at": "2026-12-03T00:27:21Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:27:21Z",
+              "completed_at": "2026-12-03T00:27:21Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:27:21Z",
+              "completed_at": "2026-12-03T00:27:22Z",
+              "dur": 1
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:27:22Z",
+              "completed_at": "2026-12-03T00:27:24Z",
+              "dur": 2
+            }
+          ],
+          "unit": "success",
+          "e2e": "success",
+          "e2e_summary": "125 passed (12.7m)",
+          "workers": 1
+        },
+        "groundbox-macos test (1/4)": {
+          "id": 143892312323,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47000725567/job/143892312323",
+          "conclusion": "success",
+          "runner_name": "gbx-macos-twc13lic4c",
+          "labels": [
+            "groundbox-macos"
+          ],
+          "created_at": "2026-12-03T00:08:11Z",
+          "started_at": "2026-12-03T00:14:50Z",
+          "completed_at": "2026-12-03T00:18:34Z",
+          "wait": 399,
+          "dur": 224,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:51Z",
+              "completed_at": "2026-12-03T00:14:54Z",
+              "dur": 3
+            },
+            {
+              "name": "Set up runner",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:54Z",
+              "completed_at": "2026-12-03T00:14:54Z",
+              "dur": 0
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:54Z",
+              "completed_at": "2026-12-03T00:14:54Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:54Z",
+              "completed_at": "2026-12-03T00:14:58Z",
+              "dur": 4
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:58Z",
+              "completed_at": "2026-12-03T00:14:59Z",
+              "dur": 1
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:59Z",
+              "completed_at": "2026-12-03T00:15:00Z",
+              "dur": 1
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:00Z",
+              "completed_at": "2026-12-03T00:15:06Z",
+              "dur": 6
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:06Z",
+              "completed_at": "2026-12-03T00:15:07Z",
+              "dur": 1
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:07Z",
+              "completed_at": "2026-12-03T00:15:12Z",
+              "dur": 5
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:12Z",
+              "completed_at": "2026-12-03T00:15:18Z",
+              "dur": 6
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:18Z",
+              "completed_at": "2026-12-03T00:15:42Z",
+              "dur": 24
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:42Z",
+              "completed_at": "2026-12-03T00:15:43Z",
+              "dur": 1
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:43Z",
+              "completed_at": "2026-12-03T00:18:28Z",
+              "dur": 165
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:18:28Z",
+              "completed_at": "2026-12-03T00:18:28Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:18:28Z",
+              "completed_at": "2026-12-03T00:18:29Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:18:29Z",
+              "completed_at": "2026-12-03T00:18:29Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:18:29Z",
+              "completed_at": "2026-12-03T00:18:29Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:18:29Z",
+              "completed_at": "2026-12-03T00:18:30Z",
+              "dur": 1
+            }
+          ],
+          "unit": "success",
+          "e2e": "success",
+          "e2e_summary": "125 passed (2.2m)",
+          "workers": 6
+        },
+        "github-macos-26 test (2/4)": {
+          "id": 143892312348,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47000725567/job/143892312348",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000001022",
+          "labels": [
+            "macos-26"
+          ],
+          "created_at": "2026-12-03T00:08:11Z",
+          "started_at": "2026-12-03T00:08:15Z",
+          "completed_at": "2026-12-03T00:32:19Z",
+          "wait": 4,
+          "dur": 1444,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:17Z",
+              "completed_at": "2026-12-03T00:08:20Z",
+              "dur": 3
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:20Z",
+              "completed_at": "2026-12-03T00:08:21Z",
+              "dur": 1
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:21Z",
+              "completed_at": "2026-12-03T00:08:24Z",
+              "dur": 3
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:24Z",
+              "completed_at": "2026-12-03T00:08:29Z",
+              "dur": 5
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:29Z",
+              "completed_at": "2026-12-03T00:08:31Z",
+              "dur": 2
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:31Z",
+              "completed_at": "2026-12-03T00:08:41Z",
+              "dur": 10
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:41Z",
+              "completed_at": "2026-12-03T00:08:46Z",
+              "dur": 5
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:46Z",
+              "completed_at": "2026-12-03T00:08:52Z",
+              "dur": 6
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "skipped",
+              "started_at": "2026-12-03T00:08:52Z",
+              "completed_at": "2026-12-03T00:08:52Z",
+              "dur": 0
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "skipped",
+              "started_at": "2026-12-03T00:08:52Z",
+              "completed_at": "2026-12-03T00:08:52Z",
+              "dur": 0
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:52Z",
+              "completed_at": "2026-12-03T00:08:55Z",
+              "dur": 3
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:55Z",
+              "completed_at": "2026-12-03T00:32:12Z",
+              "dur": 1397
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:32:12Z",
+              "completed_at": "2026-12-03T00:32:13Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:32:13Z",
+              "completed_at": "2026-12-03T00:32:14Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:32:14Z",
+              "completed_at": "2026-12-03T00:32:14Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:32:14Z",
+              "completed_at": "2026-12-03T00:32:15Z",
+              "dur": 1
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:32:15Z",
+              "completed_at": "2026-12-03T00:32:18Z",
+              "dur": 3
+            }
+          ],
+          "unit": "skipped",
+          "e2e": "success",
+          "e2e_summary": "124 passed (21.1m)",
+          "workers": 1
+        },
+        "groundbox-macos test (3/4)": {
+          "id": 143892312397,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47000725567/job/143892312397",
+          "conclusion": "success",
+          "runner_name": "gbx-macos-4oans45pdf",
+          "labels": [
+            "groundbox-macos"
+          ],
+          "created_at": "2026-12-03T00:08:11Z",
+          "started_at": "2026-12-03T00:08:30Z",
+          "completed_at": "2026-12-03T00:14:52Z",
+          "wait": 19,
+          "dur": 382,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:31Z",
+              "completed_at": "2026-12-03T00:08:33Z",
+              "dur": 2
+            },
+            {
+              "name": "Set up runner",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:33Z",
+              "completed_at": "2026-12-03T00:08:34Z",
+              "dur": 1
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:34Z",
+              "completed_at": "2026-12-03T00:08:34Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:34Z",
+              "completed_at": "2026-12-03T00:08:38Z",
+              "dur": 4
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:38Z",
+              "completed_at": "2026-12-03T00:08:39Z",
+              "dur": 1
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:39Z",
+              "completed_at": "2026-12-03T00:08:40Z",
+              "dur": 1
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:40Z",
+              "completed_at": "2026-12-03T00:08:48Z",
+              "dur": 8
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:48Z",
+              "completed_at": "2026-12-03T00:08:49Z",
+              "dur": 1
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:49Z",
+              "completed_at": "2026-12-03T00:08:59Z",
+              "dur": 10
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "skipped",
+              "started_at": "2026-12-03T00:09:00Z",
+              "completed_at": "2026-12-03T00:09:00Z",
+              "dur": 0
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "skipped",
+              "started_at": "2026-12-03T00:09:00Z",
+              "completed_at": "2026-12-03T00:09:00Z",
+              "dur": 0
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:09:00Z",
+              "completed_at": "2026-12-03T00:09:01Z",
+              "dur": 1
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:09:01Z",
+              "completed_at": "2026-12-03T00:14:46Z",
+              "dur": 345
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:46Z",
+              "completed_at": "2026-12-03T00:14:47Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:47Z",
+              "completed_at": "2026-12-03T00:14:47Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:47Z",
+              "completed_at": "2026-12-03T00:14:47Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:47Z",
+              "completed_at": "2026-12-03T00:14:47Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:47Z",
+              "completed_at": "2026-12-03T00:14:48Z",
+              "dur": 1
+            }
+          ],
+          "unit": "skipped",
+          "e2e": "failure",
+          "e2e_summary": "1 failed (e2e/recordingReturn.spec.ts:16), 123 passed (5.2m)",
+          "workers": 6
+        },
+        "groundbox-macos test (4/4)": {
+          "id": 143892312410,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47000725567/job/143892312410",
+          "conclusion": "success",
+          "runner_name": "gbx-macos-sdlsvepc0m",
+          "labels": [
+            "groundbox-macos"
+          ],
+          "created_at": "2026-12-03T00:08:11Z",
+          "started_at": "2026-12-03T00:08:30Z",
+          "completed_at": "2026-12-03T00:14:27Z",
+          "wait": 19,
+          "dur": 357,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:31Z",
+              "completed_at": "2026-12-03T00:08:34Z",
+              "dur": 3
+            },
+            {
+              "name": "Set up runner",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:34Z",
+              "completed_at": "2026-12-03T00:08:34Z",
+              "dur": 0
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:34Z",
+              "completed_at": "2026-12-03T00:08:34Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:34Z",
+              "completed_at": "2026-12-03T00:08:39Z",
+              "dur": 5
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:39Z",
+              "completed_at": "2026-12-03T00:08:40Z",
+              "dur": 1
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:40Z",
+              "completed_at": "2026-12-03T00:08:41Z",
+              "dur": 1
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:41Z",
+              "completed_at": "2026-12-03T00:08:47Z",
+              "dur": 6
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:47Z",
+              "completed_at": "2026-12-03T00:08:48Z",
+              "dur": 1
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:48Z",
+              "completed_at": "2026-12-03T00:08:54Z",
+              "dur": 6
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "skipped",
+              "started_at": "2026-12-03T00:08:54Z",
+              "completed_at": "2026-12-03T00:08:54Z",
+              "dur": 0
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "skipped",
+              "started_at": "2026-12-03T00:08:54Z",
+              "completed_at": "2026-12-03T00:08:54Z",
+              "dur": 0
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:54Z",
+              "completed_at": "2026-12-03T00:08:55Z",
+              "dur": 1
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:55Z",
+              "completed_at": "2026-12-03T00:14:22Z",
+              "dur": 327
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:22Z",
+              "completed_at": "2026-12-03T00:14:22Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:22Z",
+              "completed_at": "2026-12-03T00:14:23Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:23Z",
+              "completed_at": "2026-12-03T00:14:23Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:23Z",
+              "completed_at": "2026-12-03T00:14:23Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:14:23Z",
+              "completed_at": "2026-12-03T00:14:24Z",
+              "dur": 1
+            }
+          ],
+          "unit": "skipped",
+          "e2e": "success",
+          "e2e_summary": "2 flaky, 122 passed (4.9m)",
+          "workers": 6
+        },
+        "groundbox-macos test (2/4)": {
+          "id": 143892312491,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47000725567/job/143892312491",
+          "conclusion": "success",
+          "runner_name": "gbx-macos-t6eycesh2s",
+          "labels": [
+            "groundbox-macos"
+          ],
+          "created_at": "2026-12-03T00:08:11Z",
+          "started_at": "2026-12-03T00:15:14Z",
+          "completed_at": "2026-12-03T00:22:21Z",
+          "wait": 423,
+          "dur": 427,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:15Z",
+              "completed_at": "2026-12-03T00:15:18Z",
+              "dur": 3
+            },
+            {
+              "name": "Set up runner",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:18Z",
+              "completed_at": "2026-12-03T00:15:18Z",
+              "dur": 0
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:18Z",
+              "completed_at": "2026-12-03T00:15:18Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:18Z",
+              "completed_at": "2026-12-03T00:15:22Z",
+              "dur": 4
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:22Z",
+              "completed_at": "2026-12-03T00:15:23Z",
+              "dur": 1
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:23Z",
+              "completed_at": "2026-12-03T00:15:24Z",
+              "dur": 1
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:24Z",
+              "completed_at": "2026-12-03T00:15:30Z",
+              "dur": 6
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:30Z",
+              "completed_at": "2026-12-03T00:15:31Z",
+              "dur": 1
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:31Z",
+              "completed_at": "2026-12-03T00:15:36Z",
+              "dur": 5
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "skipped",
+              "started_at": "2026-12-03T00:15:36Z",
+              "completed_at": "2026-12-03T00:15:36Z",
+              "dur": 0
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "skipped",
+              "started_at": "2026-12-03T00:15:36Z",
+              "completed_at": "2026-12-03T00:15:36Z",
+              "dur": 0
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:36Z",
+              "completed_at": "2026-12-03T00:15:37Z",
+              "dur": 1
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:15:37Z",
+              "completed_at": "2026-12-03T00:22:12Z",
+              "dur": 395
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:22:12Z",
+              "completed_at": "2026-12-03T00:22:12Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:22:12Z",
+              "completed_at": "2026-12-03T00:22:12Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:22:12Z",
+              "completed_at": "2026-12-03T00:22:12Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:22:12Z",
+              "completed_at": "2026-12-03T00:22:12Z",
+              "dur": 0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:22:12Z",
+              "completed_at": "2026-12-03T00:22:13Z",
+              "dur": 1
+            }
+          ],
+          "unit": "skipped",
+          "e2e": "failure",
+          "e2e_summary": "2 failed (e2e/multiselect.spec.ts:121, e2e/note.spec.ts:44), 1 flaky, 121 passed (6.0m)",
+          "workers": 6
+        },
+        "github-macos-26 test (3/4)": {
+          "id": 143892312770,
+          "html_url": "https://github.com/Ground-box/benchmarks/actions/runs/47000725567/job/143892312770",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000001023",
+          "labels": [
+            "macos-26"
+          ],
+          "created_at": "2026-12-03T00:08:11Z",
+          "started_at": "2026-12-03T00:08:15Z",
+          "completed_at": "2026-12-03T00:30:21Z",
+          "wait": 4,
+          "dur": 1326,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:15Z",
+              "completed_at": "2026-12-03T00:08:17Z",
+              "dur": 2
+            },
+            {
+              "name": "Runner info",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:17Z",
+              "completed_at": "2026-12-03T00:08:17Z",
+              "dur": 0
+            },
+            {
+              "name": "Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:17Z",
+              "completed_at": "2026-12-03T00:08:20Z",
+              "dur": 3
+            },
+            {
+              "name": "Xcode",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:20Z",
+              "completed_at": "2026-12-03T00:08:25Z",
+              "dur": 5
+            },
+            {
+              "name": "Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:25Z",
+              "completed_at": "2026-12-03T00:08:29Z",
+              "dur": 4
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:29Z",
+              "completed_at": "2026-12-03T00:08:40Z",
+              "dur": 11
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:40Z",
+              "completed_at": "2026-12-03T00:08:46Z",
+              "dur": 6
+            },
+            {
+              "name": "Install the Electron binary",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:46Z",
+              "completed_at": "2026-12-03T00:08:53Z",
+              "dur": 7
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "skipped",
+              "started_at": "2026-12-03T00:08:53Z",
+              "completed_at": "2026-12-03T00:08:53Z",
+              "dur": 0
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "skipped",
+              "started_at": "2026-12-03T00:08:53Z",
+              "completed_at": "2026-12-03T00:08:53Z",
+              "dur": 0
+            },
+            {
+              "name": "Prepare CI motion capture",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:53Z",
+              "completed_at": "2026-12-03T00:08:56Z",
+              "dur": 3
+            },
+            {
+              "name": "End-to-end tests",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:08:56Z",
+              "completed_at": "2026-12-03T00:30:11Z",
+              "dur": 1275
+            },
+            {
+              "name": "e2e outcome",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:30:11Z",
+              "completed_at": "2026-12-03T00:30:12Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:30:12Z",
+              "completed_at": "2026-12-03T00:30:13Z",
+              "dur": 1
+            },
+            {
+              "name": "Post Run pnpm/action-setup@v4",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:30:13Z",
+              "completed_at": "2026-12-03T00:30:13Z",
+              "dur": 0
+            },
+            {
+              "name": "Post Checkout project",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:30:13Z",
+              "completed_at": "2026-12-03T00:30:14Z",
+              "dur": 1
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "started_at": "2026-12-03T00:30:14Z",
+              "completed_at": "2026-12-03T00:30:19Z",
+              "dur": 5
+            }
+          ],
+          "unit": "skipped",
+          "e2e": "success",
+          "e2e_summary": "1 flaky (e2e/recordingReturn.spec.ts:16), 123 passed (18.8m)",
+          "workers": 1
+        }
+      }
+    }
+  }
+}
