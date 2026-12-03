@@ -29,6 +29,7 @@ The same GitHub Actions jobs, run on Groundbox runners and on GitHub-hosted runn
 
 - Results: [results/summary.md](results/summary.md) and [results/summary.json](results/summary.json)
 - Raw data, one file per run: [results/raw](results/raw)
+- Project CI comparisons, including macOS: [results/project-ci.md](results/project-ci.md)
 
 Groundbox ran this benchmark on its own service. Read the method, and rerun it if you doubt a number.
 
@@ -54,6 +55,27 @@ Across the ten projects, the median speed-up was **2.4× with a warm cache** and
 \* {fmt} warm on Groundbox was slower because of a cache bug, since fixed. Measured again after the fix: 7 s on Groundbox against 29 s on GitHub. See [Limits](#limits). The 2.4× median above counts the slower, pre-fix number.
 
 Want this on your own CI? Install the Groundbox GitHub App and change `runs-on: ubuntu-latest` to `runs-on: groundbox-2vcpu`. Free: 3,000 CI minutes a month, no card. [Start here](https://groundbox.dev/docs/ci?utm_source=github&utm_medium=readme&utm_campaign=benchmarks).
+
+## Project CI comparisons
+
+The ten-project series above is a Linux 2 vCPU comparison under one harness. We have also run several projects' own GitHub Actions workflows side by side on Groundbox and GitHub-hosted runners, including macOS.
+
+Times are job execution (`started_at` to `completed_at`), excluding queue wait. Each comparison uses the same commit and the same workflow in the same Actions run. Full notes, caveats, and run links are in [results/project-ci.md](results/project-ci.md). This table will be updated as more comparisons finish.
+
+| Project | What was measured | Groundbox | GitHub | Speedup |
+| --- | --- | --- | --- | --- |
+| [formray/earendel](https://github.com/formray/earendel) | Mac, Rust host build and test compile, cold average (`groundbox-macos` vs `macos-latest`) | 3m 38s | 24m 42s | 6.80× |
+| [pch/rawmakase](https://github.com/pch/rawmakase) | Mac, full build and 2,506 tests, cold (`groundbox-macos` vs `macos-15`) | 8m 56s | 45m 29s | 5.09× |
+| [pch/rawmakase](https://github.com/pch/rawmakase) | Mac, warm | 6m 38s | 30m 44s | 4.63× |
+| [pch/rawmakase](https://github.com/pch/rawmakase) | Linux, cold (`groundbox-4vcpu` vs `ubuntu-latest`) | 12m 02s | 29m 40s | 2.47× |
+| [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) | Mac Playwright, per shard (`groundbox-macos` vs `macos-26`) | 3m 42s to 7m 07s | 16m 45s to 25m 17s | 2.7× to 5.2× |
+| [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) | Linux `other`, cold (`groundbox-4vcpu` vs `ubuntu-latest`) | 5m 31s | 7m 11s | 1.30× |
+| [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) | Linux `other`, warm | 6m 09s | 6m 46s | 1.10× |
+| [compozy/compozy](https://github.com/compozy/compozy) | Linux `go-test` shard 2/8, cold (`groundbox-4vcpu` vs GitHub) | 22m 04s | 30m 58s | 1.40× |
+| [compozy/compozy](https://github.com/compozy/compozy) | Linux `go-test` shard 2/8, cold (`groundbox-8vcpu` vs GitHub) | 15m 43s | 30m 58s | 1.97× |
+| [compozy/compozy](https://github.com/compozy/compozy) | Linux `go-test` shard 2/8, warm (`groundbox-4vcpu` / `groundbox-8vcpu`) | 10m 04s / 9m 56s | 18m 22s | 1.82× / 1.85× |
+| [compozy/compozy](https://github.com/compozy/compozy) | Mac `go-peer-darwin`, cold (`groundbox-macos` vs `macos-latest`) | 1m 06s | 3m 59s | 3.62× |
+
 
 ## What is compared
 
