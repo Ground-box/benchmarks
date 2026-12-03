@@ -1,0 +1,102 @@
+name: bench-earendel-linux
+run-name: "earendel linux probe | ${{ inputs.run_label || 'cold' }}"
+
+# Probe: which parts of formray/earendel's checks work on a Linux x64 runner?
+# Same Rust steps as bench-earendel.yml, plus the project's Python and Node suites
+# (scripts/check.sh). Every step continues on error so one run shows all of it.
+
+on:
+  push:
+    branches: [bench/earendel-linux]
+    paths: [.github/workflows/bench-earendel-linux.yml]
+  workflow_dispatch:
+    inputs:
+      run_label:
+        required: false
+        default: manual
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: formray/earendel
+  PROJECT_REF: a7a76c23c4b8ced58a8fbd0c17e073b485f02344
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  linux:
+    name: groundbox-8vcpu
+    runs-on: groundbox-8vcpu
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Setup Rust
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: host
+      - name: Build (release)
+        id: build
+        continue-on-error: true
+        working-directory: host
+        run: |
+          start=$(date +%s)
+          cargo build --release --locked
+          echo "bench-info step=build_release seconds=$(( $(date +%s) - start ))"
+      - name: Build tests (release, no run)
+        id: build_tests
+        continue-on-error: true
+        working-directory: host
+        run: |
+          start=$(date +%s)
+          cargo test --release --workspace --locked --no-run
+          echo "bench-info step=build_tests seconds=$(( $(date +%s) - start ))"
+      - name: Run Rust tests
+        id: rust_tests
+        continue-on-error: true
+        working-directory: host
+        run: |
+          start=$(date +%s)
+          cargo test --release --workspace --locked --no-fail-fast 2>&1 | tee ../rust-tests.log | grep -E '^test result|FAILED|panicked' | tail -80
+          echo "bench-info step=rust_tests seconds=$(( $(date +%s) - start ))"
+          exit ${PIPESTATUS[0]}
+      - name: Python suites (fast)
+        id: python
+        continue-on-error: true
+        env:
+          EARENDEL_AGENT_OFF: "1"
+          EARENDEL_DOCKER_OFF: "1"
+          EARENDEL_TEST_ISOLATION: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          start=$(date +%s)
+          cd tests
+          python -m unittest $(ls test_*.py | sed 's/\.py$//' | grep -vx test_curriculum_tasks) 2>&1 | tail -120
+          echo "bench-info step=python seconds=$(( $(date +%s) - start ))"
+          exit ${PIPESTATUS[0]}
+      - name: Node tests
+        id: node
+        continue-on-error: true
+        run: |
+          start=$(date +%s); fail=0
+          for t in tests/test_*.cjs; do
+            if node "$t" > /tmp/node.log 2>&1; then echo "PASS $t"; else echo "FAIL $t"; tail -15 /tmp/node.log; fail=1; fi
+          done
+          echo "bench-info step=node seconds=$(( $(date +%s) - start ))"
+          exit $fail
+      - name: Summary
+        run: |
+          echo "build=${{ steps.build.outcome }} build_tests=${{ steps.build_tests.outcome }} rust_tests=${{ steps.rust_tests.outcome }} python=${{ steps.python.outcome }} node=${{ steps.node.outcome }}"
