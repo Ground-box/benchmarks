@@ -1,0 +1,66 @@
+name: bench-earendel-full
+run-name: "earendel full check | ${{ inputs.mode || 'full' }}"
+
+# Probe: the project's own full check (scripts/check.sh: Python, Node, Rust SDK and the
+# Rust workspace tests) on groundbox-macos. Timed, to design formray/earendel's CI.
+
+on:
+  push:
+    branches: [bench/earendel-linux]
+    paths: [.github/workflows/bench-earendel-full.yml]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full or fast"
+        required: false
+        default: full
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: formray/earendel
+  PROJECT_REF: a7a76c23c4b8ced58a8fbd0c17e073b485f02344
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  mac:
+    name: groundbox-macos full check
+    runs-on: groundbox-macos
+    timeout-minutes: 90
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info ncpu=$(sysctl -n hw.ncpu) mem=$(sysctl -n hw.memsize)"; sw_vers
+          which python3 node cargo || true
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Setup Rust
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: host
+      - name: Full check (scripts/check.sh)
+        shell: bash
+        env:
+          EARENDEL_PYTHON: python3
+          EARENDEL_CHECK_FAST: ${{ inputs.mode == 'fast' && '1' || '0' }}
+        run: |
+          start=$(date +%s)
+          set +e
+          scripts/check.sh
+          code=$?
+          echo "bench-info step=check seconds=$(( $(date +%s) - start )) exit=$code"
+          exit $code
