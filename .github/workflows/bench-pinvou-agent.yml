@@ -1,0 +1,213 @@
+name: bench-pinvou-agent
+run-name: "pinvou-agent | ${{ inputs.run_label || 'cold' }}"
+
+# Paired benchmark: Pinvou/pinvou-agent's own PR Check CI (.github/workflows/pr-check.yml),
+# replicated step for step at one pinned commit, on GitHub-hosted runners vs Groundbox.
+#   mac:   the `macos-rust-check` PR leg (macos-15 vs groundbox-macos-6vcpu)
+#          - cargo check --all-targets --features dev-tools --locked
+#          - cargo test --lib --features benchmark-hooks --locked computer_use
+#   linux: the `rust-test` compile leg (ubuntu-22.04 vs groundbox-4vcpu / groundbox-8vcpu)
+#          - apt deps + PipeWire 1.0.7 build + cargo test --lib --no-run
+#          (test execution needs Chrome + relay e2e harness; left out, same as the
+#          project's own main-push leg which is compile-only)
+# No secrets. Caches are scoped to this branch and keyed per runner, so the first
+# run on the branch is cold and the second (workflow_dispatch, run_label=warm) is warm.
+
+on:
+  push:
+    branches: [bench/pinvou-agent]
+    paths: [.github/workflows/bench-pinvou-agent.yml]
+  workflow_dispatch:
+    inputs:
+      run_label:
+        description: "cold, warm ..."
+        required: false
+        default: manual
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_REPO: Pinvou/pinvou-agent
+  PROJECT_REF: e4c8f39bd3d4c0bd70b23bc7ddc6d61b1ccf4c95
+  CARGO_TERM_COLOR: never
+
+jobs:
+  mac:
+    name: mac ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-macos-15
+            runner: macos-15
+          - name: groundbox-macos-6vcpu
+            runner: groundbox-macos-6vcpu
+    env:
+      RUSTC_WRAPPER: ${{ github.workspace }}/pinvou3-app/src-tauri/scripts/rustc-stack-wrapper
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }} label=${{ inputs.run_label || 'cold' }}"
+          echo "bench-info cpu=$(sysctl -n machdep.cpu.brand_string)"
+          echo "bench-info ncpu=$(sysctl -n hw.ncpu)"
+          echo "bench-info mem_bytes=$(sysctl -n hw.memsize)"
+          sw_vers | sed 's/^/bench-info /'
+          xcodebuild -version 2>&1 | sed 's/^/bench-info /' || true
+          df -h "$GITHUB_WORKSPACE" | sed 's/^/bench-info /'
+      - name: Checkout project
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          submodules: false
+          persist-credentials: false
+      - name: Init CodeWhale submodule
+        run: git submodule update --init --recursive -- CodeWhale
+      - name: Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - name: Align rust-toolchain.toml toolchain
+        working-directory: pinvou3-app/src-tauri
+        run: |
+          rustup default "$(rustup show active-toolchain | awk '{print $1}')"
+          rustc --version | sed 's/^/bench-info /'
+      - name: dev-profile memory guard (codewhale-tui O0, as upstream)
+        run: |
+          config="${CARGO_HOME:-$HOME/.cargo}/config.toml"
+          mkdir -p "$(dirname "$config")"
+          printf '\n[profile.dev.package.codewhale-tui]\nopt-level = 0\n' >> "$config"
+      - name: Probe and export the macOS lld link flags (as upstream)
+        id: mac_lld_probe
+        run: |
+          set -euo pipefail
+          probe="$(mktemp -d)"
+          echo 'fn main() {}' > "$probe/probe.rs"
+          caps=(-C link-arg=--thinlto-jobs=1 -C link-arg=--threads=1)
+          if rustc -C linker-features=+lld "${caps[@]}" -o "$probe/probe" "$probe/probe.rs" 2>/dev/null; then
+            flags="-C linker-features=+lld ${caps[*]}"
+          elif rustc -C linker=rust-lld -C linker-flavor=ld64.lld "${caps[@]}" -o "$probe/probe" "$probe/probe.rs" 2>/dev/null; then
+            flags="-C linker=rust-lld -C linker-flavor=ld64.lld ${caps[*]}"
+          elif rustc -C linker=rust-lld -C linker-flavor=ld64.lld -o "$probe/probe" "$probe/probe.rs" 2>/dev/null; then
+            flags="-C linker=rust-lld -C linker-flavor=ld64.lld"
+          else
+            echo "FAIL: no ld64.lld" >&2; exit 1
+          fi
+          echo "bench-info rustflags=$flags"
+          echo "flags=$flags" >> "$GITHUB_OUTPUT"
+      - name: bge-m3 placeholder (satisfies tauri-build resource check)
+        run: |
+          d=pinvou3-app/src-tauri/resources/bge-m3
+          mkdir -p "$d"
+          for f in config.json model.onnx tokenizer.json tokenizer_config.json special_tokens_map.json; do : > "$d/$f"; done
+      - name: Cargo cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: pinvou3-app/src-tauri
+          shared-key: bench-mac-${{ matrix.name }}
+          cache-on-failure: true
+      - name: macOS Rust all-targets check
+        env:
+          CARGO_PROFILE_DEV_LTO: "thin"
+          RUSTFLAGS: ${{ steps.mac_lld_probe.outputs.flags }}
+        run: |
+          start=$(date +%s)
+          cargo check --manifest-path pinvou3-app/src-tauri/Cargo.toml --all-targets --features dev-tools --locked
+          echo "bench-info step=check_all_targets seconds=$(( $(date +%s) - start ))"
+      - name: macOS computer_use unit tests
+        env:
+          CARGO_PROFILE_DEV_LTO: "thin"
+          RUSTFLAGS: ${{ steps.mac_lld_probe.outputs.flags }}
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          cd pinvou3-app/src-tauri
+          cargo test --lib --features benchmark-hooks --locked computer_use -- --test-threads=1 2>&1 | tee /tmp/macos_computer_use.log
+          grep -qE 'running [1-9][0-9]* tests?' /tmp/macos_computer_use.log
+          echo "bench-info step=computer_use_tests seconds=$(( $(date +%s) - start ))"
+
+  linux:
+    name: linux ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: github-ubuntu-22.04
+            runner: ubuntu-22.04
+            github: true
+          - name: groundbox-4vcpu
+            runner: groundbox-4vcpu
+            github: false
+          - name: groundbox-8vcpu
+            runner: groundbox-8vcpu
+            github: false
+    env:
+      RUSTC_WRAPPER: ${{ github.workspace }}/pinvou3-app/src-tauri/scripts/rustc-stack-wrapper
+      CARGO_PROFILE_DEV_CODEGEN_UNITS: "16"
+      CARGO_PROFILE_DEV_LTO: "thin"
+      RUSTFLAGS: "-C link-arg=-fuse-ld=lld -C link-arg=-Wl,--thinlto-jobs=1 -C link-arg=-Wl,--threads=1"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - name: Runner info
+        run: |
+          echo "bench-info job=${{ matrix.name }} runner=${{ matrix.runner }} label=${{ inputs.run_label || 'cold' }}"
+          echo "bench-info cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2)"
+          echo "bench-info ncpu=$(nproc)"
+          echo "bench-info mem=$(free -g | awk '/Mem:/{print $2}')G"
+          . /etc/os-release && echo "bench-info os=$PRETTY_NAME"
+          df -h "$GITHUB_WORKSPACE" | sed 's/^/bench-info /'
+      - name: Checkout project
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PROJECT_REPO }}
+          ref: ${{ env.PROJECT_REF }}
+          submodules: false
+          persist-credentials: false
+      # Upstream's disk script refuses non-GitHub-hosted runners by design; Groundbox
+      # VMs do not need it.
+      - name: Prepare Rust disk space (GitHub-hosted only, as upstream)
+        if: ${{ matrix.github }}
+        run: |
+          sudo env GITHUB_WORKSPACE="$GITHUB_WORKSPACE" RUNNER_ENVIRONMENT="$RUNNER_ENVIRONMENT" \
+            python3 scripts/ci-rust-disk.py --min-free-gib 24
+      - name: Set up zram and swap (as upstream)
+        run: timeout --kill-after=15 240 sudo --preserve-env=GITHUB_ACTIONS,PINVOU3_CI_DISABLE_ZRAM bash "${{ github.workspace }}/scripts/ci-memory-setup.sh" || echo "::warning::ci-memory-setup did not finish; continuing with stock runner memory"
+      - name: Init CodeWhale submodule
+        run: git submodule update --init --recursive -- CodeWhale
+      - name: Tauri + pinvou3 Linux system deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libssl-dev libayatana-appindicator3-dev \
+            libpipewire-0.3-dev libdrm-dev libgbm-dev libegl-dev \
+            build-essential pkg-config cmake lld time
+      - name: Build PipeWire 1.0.7 dev prefix
+        run: bash scripts/ci-libpipewire-build.sh
+      - name: Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - name: Align rust-toolchain.toml toolchain
+        working-directory: pinvou3-app/src-tauri
+        run: |
+          rustup default "$(rustup show active-toolchain | awk '{print $1}')"
+          rustc --version | sed 's/^/bench-info /'
+      - name: dev-profile memory guard (codewhale-tui O0, as upstream)
+        run: |
+          config="${CARGO_HOME:-$HOME/.cargo}/config.toml"
+          mkdir -p "$(dirname "$config")"
+          printf '\n[profile.dev.package.codewhale-tui]\nopt-level = 0\n' >> "$config"
+      - name: Cargo cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: pinvou3-app/src-tauri
+          shared-key: bench-linux-${{ matrix.name }}
+          cache-on-failure: true
+      - name: cargo test --lib --no-run (compile + link test binary)
+        run: |
+          start=$(date +%s)
+          cargo test --manifest-path pinvou3-app/src-tauri/Cargo.toml --lib --features benchmark-hooks --locked --no-run
+          echo "bench-info step=test_no_run seconds=$(( $(date +%s) - start ))"
