@@ -28,6 +28,10 @@ on:
         description: Free text to find this run (e.g. run-2-warm)
         required: false
         default: manual
+      only:
+        description: Run only this job group (all, macos, linux)
+        required: false
+        default: all
 
 permissions:
   contents: read
@@ -47,6 +51,7 @@ defaults:
 jobs:
   macos-native:
     name: native-${{ matrix.name }}
+    if: ${{ github.event_name == 'push' || inputs.only == 'all' || inputs.only == 'macos' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     strategy:
@@ -104,6 +109,7 @@ jobs:
 
   ios-tests:
     name: ios-${{ matrix.name }}
+    if: ${{ github.event_name == 'push' || inputs.only == 'all' || inputs.only == 'macos' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     strategy:
@@ -171,6 +177,7 @@ jobs:
 
   linux-core:
     name: core-${{ matrix.name }}
+    if: ${{ github.event_name == 'push' || inputs.only == 'all' || inputs.only == 'linux' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:
@@ -199,6 +206,15 @@ jobs:
         run: |
           rustup show active-toolchain || rustup toolchain install
           rustc --version | sed 's/^/bench-info /'
+      # Upstream's apt-install.sh refreshes only the deb822 ubuntu.sources file
+      # that GitHub's image ships; images with a classic sources.list need one
+      # plain refresh first. No-op where ubuntu.sources exists.
+      - name: Refresh apt lists (images without ubuntu.sources)
+        run: |
+          if [ ! -f /etc/apt/sources.list.d/ubuntu.sources ]; then
+            echo "bench-info apt: no ubuntu.sources, running apt-get update"
+            sudo apt-get update -qq
+          fi
       - name: Install system packages
         run: bash scripts/ci/apt-install.sh libasound2-dev pkg-config cmake
       - uses: Swatinem/rust-cache@v2
