@@ -1,0 +1,66 @@
+[package]
+name = "fff-nvim"
+version = "0.11.0"
+edition = "2024"
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+gitoxide = ["fff/gitoxide"]
+libgit2 = ["fff/libgit2", "dep:git2"]
+# Pure-Rust walker by default; zlob is opt-in (needs Zig).
+default = ["ripgrep", "gitoxide"]
+ripgrep = ["fff/ripgrep", "fff-query-parser/ripgrep", "dep:ignore"]
+zlob = ["fff/zlob", "fff-query-parser/zlob", "dep:zlob"]
+# Keep full-rescan accounting in a release build; required by rescan_probe.
+rescan-stats = ["fff/rescan-stats"]
+
+[dependencies]
+# Workspace dependencies
+ahash = { workspace = true }
+tracing = { workspace = true }
+
+# Local crates
+fff = { package = "fff-search", path = "../fff-core", version = "0.11.0", default-features = false, features = [
+	"mimalloc-collect",
+	"definitions",
+] }
+fff-query-parser = { path = "../fff-query-parser", version = "0.11.0", default-features = false }
+chrono.workspace = true
+ctrlc.workspace = true
+git2 = { workspace = true, optional = true }
+ignore = { version = "0.4.22", optional = true }
+mimalloc = { version = "0.1.47", features = ["local_dynamic_tls"] }
+mlua.workspace = true
+once_cell.workspace = true
+zlob = { workspace = true, optional = true }
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+rand = { version = "0.8", features = ["small_rng"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[[bench]]
+name = "fuzzy_search"
+path = "benches/fuzzy_search_bench.rs"
+harness = false
+
+[[bench]]
+name = "grep_bench"
+path = "benches/grep_bench.rs"
+harness = false
+
+[[bench]]
+name = "query_tracker"
+path = "benches/query_tracker_bench.rs"
+harness = false
+
+[[bench]]
+name = "scan"
+path = "benches/scan_bench.rs"
+harness = false
