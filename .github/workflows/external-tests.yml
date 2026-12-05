@@ -1,6 +1,6 @@
 name: e2e Tests
 
-# bench-run: 3
+# bench-run: 4
 on:
   push:
     branches: [bench/fff]
@@ -63,10 +63,10 @@ jobs:
         with:
           version: v0.17.0
 
-      - name: Install make (Windows)
+      - name: Install make and unzip (Windows)
         if: matrix.os == 'windows-latest'
         shell: pwsh
-        run: choco install make -y --no-progress
+        run: choco install make unzip -y --no-progress
 
       - name: Build Rust binary
         shell: bash
