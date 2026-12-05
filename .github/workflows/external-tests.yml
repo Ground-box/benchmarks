@@ -1,16 +1,10 @@
 name: e2e Tests
 
+# bench-run: 1
 on:
   push:
-    branches: [main]
-    paths-ignore:
-      - '**.md'
-      - 'doc/**'
-  pull_request:
-    branches: [main]
-    paths-ignore:
-      - '**.md'
-      - 'doc/**'
+    branches: [bench/fff]
+    paths: ['.github/workflows/external-tests.yml']
 
 env:
   CARGO_TERM_COLOR: always
@@ -30,7 +24,7 @@ concurrency:
 jobs:
   lua-tests:
     name: e2e (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'macos-latest' && 'groundbox-macos' || matrix.os == 'windows-latest' && 'groundbox-windows-4vcpu' || 'groundbox-4vcpu' }}
     # e2e tests could be flaky on CI so we do not block release creation if they failed
     continue-on-error: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
     # alpine-musl installs rust via apk and has no sccache, so keep this scoped.
@@ -160,7 +154,7 @@ jobs:
   # actually runs.
   alpine-musl:
     name: e2e (alpine-musl)
-    runs-on: ubuntu-latest
+    runs-on: groundbox-4vcpu
     container: node:22-alpine
     continue-on-error: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
     defaults:
