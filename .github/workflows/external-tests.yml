@@ -1,9 +1,9 @@
 name: e2e Tests
 
-# bench-run: 4
+# bench-run: 5 (verify groundbox#1035, no make/unzip/sccache workarounds)
 on:
   push:
-    branches: [bench/fff]
+    branches: [bench/fff, claude/fff-1034-verify]
     paths: ['.github/workflows/external-tests.yml']
 
 env:
@@ -29,8 +29,8 @@ jobs:
     continue-on-error: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
     # alpine-musl installs rust via apk and has no sccache, so keep this scoped.
     env:
-      SCCACHE_GHA_ENABLED: ${{ matrix.os == 'macos-latest' && 'false' || 'true' }}
-      RUSTC_WRAPPER: ${{ matrix.os != 'macos-latest' && 'sccache' || '' }}
+      SCCACHE_GHA_ENABLED: "true"
+      RUSTC_WRAPPER: sccache
       # fff-search alone exceeds the 600s default on windows, and the server
       # sees no new requests while it compiles, so it would idle out mid-unit.
       SCCACHE_IDLE_TIMEOUT: "0"
@@ -62,11 +62,6 @@ jobs:
         uses: mozilla-actions/sccache-action@v0.0.11
         with:
           version: v0.17.0
-
-      - name: Install make and unzip (Windows)
-        if: matrix.os == 'windows-latest'
-        shell: pwsh
-        run: choco install make unzip -y --no-progress
 
       - name: Build Rust binary
         shell: bash
