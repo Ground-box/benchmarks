@@ -1,6 +1,6 @@
 name: e2e Tests
 
-# bench-run: 1
+# bench-run: 2
 on:
   push:
     branches: [bench/fff]
@@ -29,8 +29,8 @@ jobs:
     continue-on-error: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
     # alpine-musl installs rust via apk and has no sccache, so keep this scoped.
     env:
-      SCCACHE_GHA_ENABLED: "true"
-      RUSTC_WRAPPER: sccache
+      SCCACHE_GHA_ENABLED: ${{ matrix.os == 'macos-latest' && 'false' || 'true' }}
+      RUSTC_WRAPPER: ${{ matrix.os != 'macos-latest' && 'sccache' || '' }}
       # fff-search alone exceeds the 600s default on windows, and the server
       # sees no new requests while it compiles, so it would idle out mid-unit.
       SCCACHE_IDLE_TIMEOUT: "0"
@@ -62,6 +62,11 @@ jobs:
         uses: mozilla-actions/sccache-action@v0.0.11
         with:
           version: v0.17.0
+
+      - name: Install make (Windows)
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: choco install make -y --no-progress
 
       - name: Build Rust binary
         shell: bash
